@@ -1,0 +1,22 @@
+{
+  "name": "yakovlev-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/build-albums.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/build-albums.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "albums": "node scripts/build-albums.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^8.2.2"
+  }
+}

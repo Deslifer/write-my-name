@@ -1,0 +1,131 @@
+[
+  {
+    "id": "01 Дошкольные годы",
+    "slug": "01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
+    "title": "Дошкольные годы",
+    "order": 1,
+    "photoCount": 3,
+    "cover": "/albums/01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+    "stack": [
+      "/albums/01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+      "/albums/01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/02.jpg",
+      "/albums/01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/03.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+        "caption": "Аркадий с родителями, 1978 год"
+      },
+      {
+        "src": "/albums/01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/02.jpg",
+        "caption": "Первая зима в родном Сунтаре"
+      },
+      {
+        "src": "/albums/01%20%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/03.jpg",
+        "caption": "С братьями и сёстрами"
+      }
+    ]
+  },
+  {
+    "id": "02 Школьные годы",
+    "slug": "02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
+    "title": "Школьные годы",
+    "order": 2,
+    "photoCount": 4,
+    "cover": "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+    "stack": [
+      "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+      "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/02.jpg",
+      "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/03.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/02.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/03.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/02%20%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/04.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "03 Оркестр Семенцула",
+    "slug": "03%20%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0",
+    "title": "Оркестр Семенцула",
+    "order": 3,
+    "photoCount": 2,
+    "cover": "/albums/03%20%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/01.jpg",
+    "stack": [
+      "/albums/03%20%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/01.jpg",
+      "/albums/03%20%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/02.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/03%20%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/01.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/03%20%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/02.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "04 Студенческие годы",
+    "slug": "04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
+    "title": "Студенческие годы",
+    "order": 4,
+    "photoCount": 3,
+    "cover": "/albums/04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+    "stack": [
+      "/albums/04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+      "/albums/04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/02.jpg",
+      "/albums/04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/03.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/01.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/02.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/04%20%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/03.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "Краеведы",
+    "slug": "%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B",
+    "title": "Краеведы",
+    "order": 1004,
+    "photoCount": 2,
+    "cover": "/albums/%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B/01.jpg",
+    "stack": [
+      "/albums/%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B/01.jpg",
+      "/albums/%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B/02.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B/01.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B/02.jpg",
+        "caption": ""
+      }
+    ]
+  }
+]
