@@ -1,12 +1,12 @@
 :root {
-  --color-bg: #F4EFE9;
-  --color-bg-2: #EAE4D8;
-  --color-100: #DCD7CF;
-  --color-150: #BEB6AB;
-  --color-400: #655C4F;
-  --color-600: #2C2822;
-  --color-700: #13110E;
-  --color-50: #FBF8F3;
+  --color-bg: #f4efe9;
+  --color-bg-2: #eae4d8;
+  --color-100: #dcd7cf;
+  --color-150: #beb6ab;
+  --color-400: #655c4f;
+  --color-600: #2c2822;
+  --color-700: #13110e;
+  --color-50: #fbf8f3;
 
   --font-display: 'Tenor Sans', serif;
   --font-body: 'Montserrat', sans-serif;
@@ -16,9 +16,12 @@
   --edge-pad: max(var(--side-pad), calc((100% - 1312px) / 2));
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background: var(--color-bg);
@@ -27,9 +30,19 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { max-width: 100%; display: block; }
-a { text-decoration: none; color: inherit; }
-button { font-family: inherit; cursor: pointer; border: none; }
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
 
 .page {
   width: 100%;
@@ -134,7 +147,9 @@ button { font-family: inherit; cursor: pointer; border: none; }
   z-index: 15;
   background: var(--color-bg);
   border-bottom: 0.5px solid var(--color-150);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   padding: 32px var(--edge-pad);
   display: flex;
   justify-content: center;
@@ -142,8 +157,14 @@ button { font-family: inherit; cursor: pointer; border: none; }
 }
 
 @keyframes header-dropdown-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .header__dropdown-col {
@@ -251,7 +272,9 @@ button { font-family: inherit; cursor: pointer; border: none; }
 }
 
 /* ---------- Shared section styles ---------- */
-main { background: var(--color-bg); }
+main {
+  background: var(--color-bg);
+}
 
 .section-title {
   margin: 0 0 8px;
@@ -314,7 +337,9 @@ main { background: var(--color-bg); }
   height: 48px;
   border-radius: 100px;
   background: var(--color-bg);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -377,16 +402,41 @@ main { background: var(--color-bg); }
   gap: 16px;
 }
 
+.testimonials__arrows .round-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 .testimonials__grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+  animation: testimonials-fade-in 0.35s ease;
+}
+
+@keyframes testimonials-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials__grid {
+    animation: none;
+  }
 }
 
 .quote-card {
   background: var(--color-bg);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 8px;
   padding: 32px;
   display: flex;
@@ -443,6 +493,16 @@ main { background: var(--color-bg); }
   height: 8px;
   border-radius: 100px;
   background: var(--color-150);
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dot:hover {
+  transform: scale(1.2);
 }
 
 .dot--active {
@@ -464,8 +524,15 @@ main { background: var(--color-bg); }
   max-width: 648px;
 }
 
-.heritage__head .section-title { font-size: 48px; line-height: 56px; }
-.heritage__head .section-subtitle { font-size: 18px; line-height: 26px; max-width: 648px; }
+.heritage__head .section-title {
+  font-size: 48px;
+  line-height: 56px;
+}
+.heritage__head .section-subtitle {
+  font-size: 18px;
+  line-height: 26px;
+  max-width: 648px;
+}
 
 .heritage__grid {
   display: grid;
@@ -475,7 +542,9 @@ main { background: var(--color-bg); }
 
 .heritage-card {
   background: var(--color-bg-2);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 8px;
   padding: 40px 32px;
   display: flex;
@@ -530,7 +599,9 @@ main { background: var(--color-bg); }
   gap: 80px;
   padding: 24px 24px 24px 48px;
   background: var(--color-bg-2);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 12px;
 }
 
@@ -547,6 +618,13 @@ main { background: var(--color-bg); }
   height: 498px;
   background: var(--color-100);
   border-radius: 8px;
+}
+
+.atlas-map__svg--external svg {
+  width: 100%;
+  height: 100%;
+  max-height: 600px;
+  display: block;
 }
 
 /* ---------- Publications ---------- */
@@ -576,7 +654,9 @@ main { background: var(--color-bg); }
 .book-card {
   flex: 0 0 250px;
   background: var(--color-bg-2);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 8px;
   padding: 16px;
   display: flex;
@@ -636,7 +716,10 @@ main { background: var(--color-bg); }
   max-width: 553px;
 }
 
-.gallery__text .btn { align-self: flex-start; margin-top: 16px; }
+.gallery__text .btn {
+  align-self: flex-start;
+  margin-top: 16px;
+}
 
 .gallery__collage {
   position: relative;
@@ -646,7 +729,9 @@ main { background: var(--color-bg); }
 .collage {
   position: absolute;
   background: var(--color-50);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 4px;
   padding: 10px;
   object-fit: cover;
@@ -697,7 +782,9 @@ main { background: var(--color-bg); }
   flex-wrap: wrap;
 }
 
-.encyclopedia__head .section-subtitle { max-width: 648px; }
+.encyclopedia__head .section-subtitle {
+  max-width: 648px;
+}
 
 .encyclopedia__grid {
   display: grid;
@@ -796,21 +883,57 @@ main { background: var(--color-bg); }
     flex-direction: column;
     align-items: stretch;
   }
-  .atlas__placeholder { max-width: 100%; }
-  .gallery__collage { display: none; }
+  .atlas__placeholder {
+    max-width: 100%;
+  }
+  .gallery__collage {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {
-  :root { --side-pad: 24px; }
-  .header { padding: 20px 24px; }
-  .header__nav { gap: 16px 20px; }
-  .hero { height: auto; min-height: 640px; padding-bottom: 60px; }
-  .hero__inner { height: auto; min-height: 640px; }
-  .hero__portrait { display: none; }
-  .hero__text { position: relative; left: auto; top: auto; width: auto; max-width: 100%; padding-top: 140px; padding-left: 24px; padding-right: 24px; }
-  .hero__title { font-size: 48px; line-height: 48px; }
-  .quote-banner { padding: 80px 24px; }
-  .quote-banner__text { font-size: 32px; line-height: 38px; }
+  :root {
+    --side-pad: 24px;
+  }
+  .header {
+    padding: 20px 24px;
+  }
+  .header__nav {
+    gap: 16px 20px;
+  }
+  .hero {
+    height: auto;
+    min-height: 640px;
+    padding-bottom: 60px;
+  }
+  .hero__inner {
+    height: auto;
+    min-height: 640px;
+  }
+  .hero__portrait {
+    display: none;
+  }
+  .hero__text {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    max-width: 100%;
+    padding-top: 140px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .hero__title {
+    font-size: 48px;
+    line-height: 48px;
+  }
+  .quote-banner {
+    padding: 80px 24px;
+  }
+  .quote-banner__text {
+    font-size: 32px;
+    line-height: 38px;
+  }
   .testimonials,
   .heritage,
   .publications,
@@ -818,9 +941,16 @@ main { background: var(--color-bg); }
   .encyclopedia {
     padding: 60px 24px;
   }
-  .atlas-wrap { padding: 40px 24px; }
-  .block-title { font-size: 32px; line-height: 38px; }
-  .footer { padding: 40px 24px; }
+  .atlas-wrap {
+    padding: 40px 24px;
+  }
+  .block-title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .footer {
+    padding: 40px 24px;
+  }
 }
 
 /* ==================== Atlas page ==================== */
@@ -871,7 +1001,9 @@ main { background: var(--color-bg); }
   font-weight: 600;
   font-size: 14px;
   line-height: 20px;
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   white-space: nowrap;
 }
 
@@ -894,12 +1026,146 @@ main { background: var(--color-bg); }
 .atlas-map {
   position: relative;
   margin-top: 24px;
+  padding: 0 var(--edge-pad);
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* ---------- Легенда районов ---------- */
+.atlas-legend {
+  flex: 0 0 260px;
+  width: 260px;
+  max-height: 640px;
+  overflow-y: auto;
+  background: var(--color-50);
+  border-radius: 12px;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.atlas-legend__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--color-700);
+}
+
+.atlas-legend__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atlas-legend__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-700);
+  transition: background 0.15s ease;
+}
+
+.atlas-legend__item:hover,
+.atlas-legend__item--active {
+  background: var(--color-bg-2);
+}
+
+.atlas-legend__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(19, 17, 14, 0.12);
+}
+
+.atlas-legend__name {
+  flex: 1;
+}
+
+/* ---------- Облачко-подсказка при наведении на карту ---------- */
+.atlas-tooltip {
+  position: fixed;
+  z-index: 60;
+  transform: translate(16px, -50%);
+  padding: 6px 12px;
+  background: var(--color-700);
+  color: var(--color-50);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+}
+
+/* ---------- Выделение территории при наведении ---------- */
+/* Ни при наведении на карту, ни при наведении на легенду остальные
+   территории больше не тускнеют — меняется только сама наведённая:
+   она получает тень (курсор на карте) или тень + лёгкое приподнимание
+   (наведение через легенду — курсора на самой фигуре нет, поэтому её
+   можно спокойно сдвинуть, не уводя из-под указателя). */
+.atlas-map__territory--lifted {
+  transform: translateY(-6px) scale(1.035);
+  filter: drop-shadow(0 10px 16px rgba(19, 17, 14, 0.35));
+}
+
+.atlas-map__territory--map-highlight {
+  filter: drop-shadow(0 3px 8px rgba(19, 17, 14, 0.3));
+}
+
+/* Для внешних (svgUrl) карт район на время наведения оборачивается в один
+   <g class="atlas-map__highlight">, даже если состоит из нескольких
+   фрагментов мастер-файла — так тень/подъём считаются по силуэту ВСЕЙ
+   группы разом, а не по каждому фрагменту отдельно, и стыки между
+   фрагментами одного района не "режут" тень на части (см. ExternalSvgMap). */
+.atlas-map__highlight {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s ease;
+}
+
+.atlas-map__highlight--map {
+  filter: drop-shadow(0 3px 8px rgba(19, 17, 14, 0.3));
+}
+
+.atlas-map__highlight--legend {
+  filter: drop-shadow(0 10px 16px rgba(19, 17, 14, 0.35));
+}
+
+.atlas-map__svg--external [data-territory] {
+  cursor: pointer;
+}
+
+.atlas-map__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .atlas-map__zoom {
   position: absolute;
-  left: var(--edge-pad);
-  top: 260px;
+  left: 24px;
+  top: 24px;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -911,7 +1177,9 @@ main { background: var(--color-bg); }
   height: 48px;
   border-radius: 100px;
   background: var(--color-50);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -933,17 +1201,12 @@ main { background: var(--color-bg); }
 
 .atlas-map__svg path {
   cursor: pointer;
-  transition: opacity 0.2s ease, stroke-width 0.2s ease;
-}
-
-.atlas-map__label {
-  font-family: var(--font-body);
-  font-size: 13px;
-  fill: var(--color-700);
-  pointer-events: none;
-  paint-order: stroke;
-  stroke: var(--color-bg);
-  stroke-width: 3px;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    stroke-width 0.2s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s ease;
 }
 
 /* ---------- Timeline ---------- */
@@ -1019,9 +1282,29 @@ main { background: var(--color-bg); }
 }
 
 @media (max-width: 900px) {
-  .atlas-map__zoom { top: 140px; }
-  .atlas-map__label { font-size: 10px; }
-  .timeline__year { font-size: 11px; }
+  .atlas-map {
+    flex-direction: column;
+    padding: 0 24px;
+  }
+  .atlas-legend {
+    width: 100%;
+    max-width: none;
+    max-height: 220px;
+    order: 2;
+  }
+  .atlas-map__stage {
+    width: 100%;
+    order: 1;
+  }
+  .atlas-map__zoom {
+    top: 140px;
+  }
+  .timeline__year {
+    font-size: 11px;
+  }
+  .atlas-tooltip {
+    transform: translate(-50%, -140%);
+  }
 }
 
 /* ---------- Territory info modal ---------- */
@@ -1052,13 +1335,17 @@ main { background: var(--color-bg); }
   max-width: calc(100vw - 32px);
   background: var(--color-bg);
   border-radius: 16px;
-  box-shadow: 0 12px 40px rgba(12, 12, 13, 0.18), 0 2px 8px rgba(12, 12, 13, 0.08);
+  box-shadow:
+    0 12px 40px rgba(12, 12, 13, 0.18),
+    0 2px 8px rgba(12, 12, 13, 0.08);
   z-index: 50;
   padding: 28px 24px;
   overflow-y: auto;
   transform: translateX(calc(100% + 32px));
   opacity: 0;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
 }
 
 .territory-modal--open {
@@ -1250,7 +1537,9 @@ main { background: var(--color-bg); }
 .photo-card {
   position: absolute;
   background: var(--color-50);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 4px;
   padding: 12px;
   box-sizing: border-box;
@@ -1276,15 +1565,37 @@ main { background: var(--color-bg); }
 }
 
 @media (max-width: 1100px) {
-  .photo-pair { height: auto !important; position: static; display: flex; flex-direction: column; gap: 16px; }
-  .photo-card { position: static !important; transform: none !important; width: 100% !important; max-width: 480px; }
-  .photo-card__inner { width: 100% !important; height: 260px !important; transform: none !important; }
+  .photo-pair {
+    height: auto !important;
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .photo-card {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 480px;
+  }
+  .photo-card__inner {
+    width: 100% !important;
+    height: 260px !important;
+    transform: none !important;
+  }
 }
 
 @media (max-width: 720px) {
-  .bio-page { padding: 120px 0 60px; }
-  .bio-title { font-size: 32px; line-height: 38px; }
-  .bio-text { width: 100%; }
+  .bio-page {
+    padding: 120px 0 60px;
+  }
+  .bio-title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .bio-text {
+    width: 100%;
+  }
 }
 
 /* ==================== Awards page ==================== */
@@ -1346,7 +1657,9 @@ main { background: var(--color-bg); }
   width: 100%;
   box-sizing: border-box;
   background: var(--color-bg-2);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 12px;
   padding: 40px;
   display: flex;
@@ -1633,7 +1946,9 @@ main { background: var(--color-bg); }
 .scientist-detail__photo {
   width: 100%;
   background: var(--color-50);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 4px;
   padding: 12px;
   box-sizing: border-box;
@@ -1698,11 +2013,27 @@ main { background: var(--color-bg); }
 }
 
 @media (max-width: 720px) {
-  .awards-page, .scientists-page, .scientist-detail { padding-top: 120px; }
-  .awards-page__title, .scientist-detail__title { font-size: 32px; line-height: 38px; }
-  .award-card { padding: 24px; gap: 24px; }
-  .award-card__head { flex-basis: 100%; }
-  .scientist-detail__h4 { font-size: 24px; line-height: 30px; }
+  .awards-page,
+  .scientists-page,
+  .scientist-detail {
+    padding-top: 120px;
+  }
+  .awards-page__title,
+  .scientist-detail__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .award-card {
+    padding: 24px;
+    gap: 24px;
+  }
+  .award-card__head {
+    flex-basis: 100%;
+  }
+  .scientist-detail__h4 {
+    font-size: 24px;
+    line-height: 30px;
+  }
 }
 
 /* ==================== Gallery list page ==================== */
@@ -1738,13 +2069,17 @@ main { background: var(--color-bg); }
   display: block;
   background: var(--color-bg-2);
   border-radius: 16px;
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   padding: 32px;
   height: 307px;
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .album-card:hover {
@@ -1778,7 +2113,9 @@ main { background: var(--color-bg); }
   object-fit: cover;
   border: 6px solid var(--color-50);
   border-radius: 3px;
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   box-sizing: border-box;
 }
 
@@ -1838,99 +2175,132 @@ main { background: var(--color-bg); }
   text-align: center;
 }
 
-.album-carousel {
+/* Общая координатная сцена, в которой одновременно "живут" три слайда
+   (prev/current/next). Высота фиксированная, чтобы разные пропорции фото
+   не дёргали вёрстку при переключении. */
+.album-stage {
+  position: relative;
   width: 100%;
   max-width: 1400px;
-  height: 800px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
+  height: min(64vh, 640px);
 }
 
-.album-carousel__main {
-  flex: 0 1 auto;
-  display: flex;
-  max-width: min(910px, 62vw);
-  max-height: 75vh;
+/* Каждый слайд — один и тот же DOM-узел на протяжении всей "жизни" фото
+   (см. key={index} в AlbumPage.jsx): когда фото переходит из "next" в
+   "current", у него просто меняется класс роли, а не пересоздаётся
+   элемент — поэтому transition ниже реально анимирует переход, а не
+   мгновенно подменяет картинку. */
+.album-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.album-slide--current {
+  transform: translate(-50%, -50%) translateX(0) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+.album-slide--prev {
+  transform: translate(-50%, -50%) translateX(-36vw) scale(0.55);
+  opacity: 0.55;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.album-slide--next {
+  transform: translate(-50%, -50%) translateX(36vw) scale(0.55);
+  opacity: 0.55;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.album-slide--prev:hover,
+.album-slide--next:hover {
+  opacity: 0.85;
+}
+
+/* The slide that drops out of the 3-item window (two clicks back) used to
+   just vanish. Instead it mounts exactly where the peek already was
+   (matching transform/opacity), then on the next frame gets pushed a bit
+   further out while fading to 0 — a proper exit instead of a pop. It sits
+   behind everything and never intercepts clicks. */
+.album-slide--exit-prev,
+.album-slide--exit-next {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.album-slide--exit-prev {
+  transform: translate(-50%, -50%) translateX(-36vw) scale(0.55);
+  opacity: 0.55;
+}
+
+.album-slide--exit-next {
+  transform: translate(-50%, -50%) translateX(36vw) scale(0.55);
+  opacity: 0.55;
+}
+
+.album-slide--exit-prev.album-slide--exit-active {
+  transform: translate(-50%, -50%) translateX(-52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide--exit-next.album-slide--exit-active {
+  transform: translate(-50%, -50%) translateX(52vw) scale(0.4);
+  opacity: 0;
+}
+
+/* Mirror image of the exit above: a freshly-mounted "prev"/"next" slide
+   (the new edge photo appearing after a click) starts one step further out
+   and invisible — exactly matching where the exiting slide ends up — then
+   the moment "entering" is removed it transitions in to the normal peek
+   spot via the same .album-slide transition. */
+.album-slide--prev.album-slide--entering {
+  transform: translate(-50%, -50%) translateX(-52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide--next.album-slide--entering {
+  transform: translate(-50%, -50%) translateX(52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide__frame {
+  display: inline-block;
   background: var(--color-50);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 8px;
   padding: 12px;
   box-sizing: border-box;
-  overflow: hidden;
+  line-height: 0;
 }
 
-.album-carousel__main-img {
+/* Рамка облегает реальные пропорции фото: ширина/высота auto с потолком
+   по max-width/max-height — какое ограничение сработает раньше, то и
+   определит форму. Портрет — узкая и высокая, альбомная — широкая и
+   невысокая, панорама — очень широкая. Везде одинаковый белый паддинг 12px. */
+.album-slide__img {
   display: block;
   width: auto;
   height: auto;
-  max-width: 100%;
-  max-height: 65vh;
+  max-width: min(860px, 58vw);
+  max-height: 58vh;
   object-fit: contain;
   border-radius: 4px;
-  margin: 0 auto;
-}
-
-.album-carousel__main-img--next {
-  animation: album-photo-in-next 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.album-carousel__main-img--prev {
-  animation: album-photo-in-prev 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes album-photo-in-next {
-  from { opacity: 0; transform: translateX(28px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes album-photo-in-prev {
-  from { opacity: 0; transform: translateX(-28px) scale(0.98); }
-  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .album-carousel__main-img--next,
-  .album-carousel__main-img--prev {
-    animation: none;
+  .album-slide {
+    transition: none;
   }
-}
-
-.album-carousel__peek {
-  flex: 0 0 auto;
-  width: 200px;
-  height: 300px;
-  padding: 10px;
-  box-sizing: border-box;
-  background: var(--color-50);
-  border-radius: 8px;
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.05);
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .album-carousel__peek {
-    display: block;
-  }
-}
-
-.album-carousel__peek img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 4px;
-  display: block;
-}
-
-.album-carousel__peek::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(72, 65, 56, 0.6);
 }
 
 .album-page__caption {
@@ -1952,15 +2322,821 @@ main { background: var(--color-bg); }
 }
 
 @media (max-width: 900px) {
-  .album-carousel__main {
-    max-width: 92vw;
+  /* На узких экранах боковые "подглядывающие" слайды прячем — иначе
+     translateX(36vw) уводил бы их за пределы экрана некрасиво. */
+  .album-slide--prev,
+  .album-slide--next,
+  .album-slide--exit-prev,
+  .album-slide--exit-next {
+    display: none;
+  }
+  .album-stage {
+    height: min(56vh, 560px);
+  }
+  .album-slide__img {
+    max-width: 88vw;
+    max-height: 52vh;
   }
 }
 
 @media (max-width: 720px) {
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-page { padding-top: 120px; }
-  .album-page { padding-top: 120px; }
-  .album-page__title { font-size: 32px; line-height: 38px; }
-  .album-carousel__main-img { max-height: 50vh; }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-page {
+    padding-top: 120px;
+  }
+  .album-page {
+    padding-top: 120px;
+  }
+  .album-page__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+/* ==================== Наследие краеведа (Legacy page) ==================== */
+.legacy-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.legacy-page__inner {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.legacy-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.legacy-page__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 504px;
+}
+
+.legacy-page__intro-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.legacy-page__intro-text strong {
+  font-weight: 600;
+}
+
+.legacy-page__more-btn {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legacy-page__more-btn:hover {
+  opacity: 0.75;
+}
+
+.legacy-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 16px;
+}
+
+.legacy-card {
+  width: 316px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.2s ease;
+}
+
+.legacy-card[href]:hover {
+  transform: translateY(-2px);
+}
+
+.legacy-card__collage {
+  position: relative;
+  width: 316px;
+  height: 316px;
+  background: var(--color-bg-2);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.legacy-card__photo {
+  position: absolute;
+  background: var(--color-100);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 4px solid var(--color-50);
+}
+
+.legacy-card__photo span {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-400);
+  text-align: center;
+  padding: 6px;
+}
+
+.legacy-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+  text-align: center;
+}
+
+.legacy-card--tall .legacy-card__title {
+  max-width: 292px;
+  margin: 0 auto;
+}
+
+/* ---------- Модалка "Читать полностью" ---------- */
+.legacy-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 60;
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+.legacy-modal__backdrop--open {
+  background: rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
+
+.legacy-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  width: 711px;
+  max-width: calc(100vw - 48px);
+  max-height: min(553px, calc(100vh - 96px));
+  background: var(--color-bg);
+  border-radius: 16px;
+  z-index: 61;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+  overflow: hidden;
+}
+
+.legacy-modal--open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+.legacy-modal__scroll {
+  height: 100%;
+  max-height: min(553px, calc(100vh - 96px));
+  overflow-y: auto;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.legacy-modal__title {
+  margin: 0;
+  padding-right: 32px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.legacy-modal__p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.legacy-modal__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 100px;
+  background: var(--color-bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.legacy-modal__close:hover {
+  background: var(--color-100);
+}
+
+.legacy-modal__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  background: linear-gradient(180deg, rgba(244, 239, 233, 0) 0%, var(--color-bg) 90%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .legacy-grid {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .legacy-page {
+    padding-top: 120px;
+  }
+  .legacy-card,
+  .legacy-card__collage {
+    width: 100%;
+    max-width: 340px;
+  }
+  .legacy-modal {
+    width: calc(100vw - 32px);
+  }
+  .legacy-modal__scroll {
+    padding: 28px 24px;
+  }
+}
+
+/* ==================== История войны (War History article) ==================== */
+.warhist-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.warhist-page__inner {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.warhist-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.warhist-page__note {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.warhist-page__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.warhist-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.warhist-photo {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.warhist-photo__frame {
+  width: 100%;
+  max-width: 383px;
+  aspect-ratio: 359 / 477;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 4px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warhist-photo__frame span {
+  background: var(--color-100);
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-400);
+  text-align: center;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.warhist-photo__frame--wide {
+  max-width: 679px;
+  aspect-ratio: 655 / 465;
+}
+
+.warhist-photo__caption {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+  text-align: center;
+}
+
+.bio-text__p {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-600);
+}
+
+@media (max-width: 720px) {
+  .warhist-page {
+    padding-top: 120px;
+  }
+}
+
+/* ==================== Ключевые события в истории района ==================== */
+.keyevents-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.keyevents-page__inner {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px;
+}
+
+.keyevents-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.btn--light {
+  background: var(--color-50);
+  color: var(--color-700);
+}
+
+/* ---------- Гражданская война / Коллективизация ---------- */
+.keyevents-periods {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.keyevents-period {
+  flex: 1 1 480px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 40px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.keyevents-period__img {
+  flex: none;
+  width: 249px;
+  height: 236px;
+  background: #c4c4c4;
+  border-radius: 6px;
+}
+
+.keyevents-period__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  align-self: stretch;
+}
+
+.keyevents-period__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-700);
+}
+
+.keyevents-period__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-period__btn {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* ---------- Общие section-заголовки ---------- */
+.keyevents-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.keyevents-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+  text-align: center;
+}
+
+/* ---------- ВОВ — личная история ---------- */
+.keyevents-feature {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 64px;
+  box-sizing: border-box;
+}
+
+.keyevents-feature__collage {
+  position: relative;
+  flex: 0 0 400px;
+  height: 460px;
+}
+
+.keyevents-feature__photo {
+  position: absolute;
+  background: var(--color-50);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyevents-feature__photo span {
+  background: var(--color-100);
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-400);
+  text-align: center;
+  padding: 6px;
+}
+
+.keyevents-feature__photo--main {
+  width: 230px;
+  height: 332px;
+  right: 0;
+  top: 0;
+  z-index: 3;
+}
+
+.keyevents-feature__photo--a {
+  width: 170px;
+  height: 250px;
+  left: 30px;
+  top: 20px;
+  z-index: 2;
+}
+
+.keyevents-feature__photo--b {
+  width: 250px;
+  height: 175px;
+  left: 60px;
+  bottom: 0;
+  z-index: 1;
+}
+
+.keyevents-feature__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.keyevents-feature__label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-400);
+}
+
+.keyevents-feature__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.keyevents-feature__text {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-400);
+}
+
+/* ---------- Участники ВОВ ---------- */
+.keyevents-participants {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  background: var(--color-bg-2);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.keyevents-promo {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.keyevents-promo__img {
+  width: 188px;
+  height: 257px;
+  background: var(--color-100);
+  border-radius: 8px;
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.keyevents-promo__year {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-promo__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.keyevents-promo__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-promo__btn {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.keyevents-doclist {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.keyevents-docrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-150);
+  cursor: pointer;
+}
+
+.keyevents-doclist .keyevents-docrow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.keyevents-docrow__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 100px;
+  background: var(--color-150);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyevents-docrow__title {
+  flex: 1;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.keyevents-docrow__chevron {
+  flex: none;
+  display: flex;
+}
+
+/* ---------- Жизнь района в годы войны ---------- */
+.keyevents-life-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.keyevents-life {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 278px;
+  text-align: center;
+}
+
+.keyevents-life__tag {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-life__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.keyevents-life__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.keyevents-life__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+@media (max-width: 1100px) {
+  .keyevents-life-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .keyevents-feature {
+    flex-direction: column;
+  }
+  .keyevents-feature__collage {
+    width: 100%;
+  }
+  .keyevents-participants {
+    flex-direction: column;
+  }
+  .keyevents-promo {
+    align-self: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .keyevents-page {
+    padding-top: 120px;
+  }
+  .keyevents-life-grid {
+    grid-template-columns: 1fr;
+  }
+  .keyevents-period {
+    flex-direction: column;
+    text-align: center;
+  }
+  .keyevents-period__body {
+    align-items: center;
+  }
 }

@@ -1,4 +1,4 @@
-import { Link } from './router.jsx'
+import { Link } from './router.jsx';
 
 export default function Footer() {
   return (
@@ -17,7 +17,7 @@ export default function Footer() {
           </div>
           <div className="footer__col">
             <p className="footer__col-title">Наследие</p>
-            <a href="#">Наследие краеведа</a>
+            <Link to="/legacy">Наследие краеведа</Link>
             <a href="#">Географ-историк</a>
             <a href="#">Архивист-демограф</a>
             <a href="#">Символы муниципалитета</a>
@@ -37,5 +37,5 @@ export default function Footer() {
         <span>Разработано KolyaCo</span>
       </div>
     </footer>
-  )
+  );
 }

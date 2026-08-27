@@ -1,0 +1,5229 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  albums/
+    01 Дошкольные годы/
+      captions.json
+scripts/
+  build-albums.mjs
+src/
+  data/
+    awards.json
+    scientists.json
+  AlbumPage.jsx
+  App.css
+  App.jsx
+  atlasData.js
+  AtlasPage.jsx
+  AwardsPage.jsx
+  BiographyPage.jsx
+  Footer.jsx
+  GalleryPage.jsx
+  Header.jsx
+  icons.jsx
+  main.jsx
+  router.jsx
+  ScientistDetailPage.jsx
+  ScientistsPage.jsx
+.gitignore
+.repomixignore
+index.html
+package.json
+README.md
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/albums/01 Дошкольные годы/captions.json">
+{
+  "01.jpg": "Аркадий с родителями, 1978 год",
+  "02.jpg": "Первая зима в родном Сунтаре",
+  "03.jpg": "С братьями и сёстрами"
+}
+</file>
+
+<file path=".repomixignore">
+# 1. Тяжелая векторная графика (ГЛАВНЫЙ ПОЖИРАТЕЛЬ ТОКЕНОВ)
+# Claude не нужны сырые координаты полигонов для понимания логики работы компонентов
+public/maps/**/*.svg
+src/assets/**/*.svg
+*.svg
+
+# 2. Сгенерированные файлы и промежуточные отчеты
+# albums.generated.json генерируется скриптом build-albums.mjs, дублировать его не нужно
+src/data/albums.generated.json
+public/maps/**/*-report.json
+*-report.json
+
+# 3. Медиафайлы, картинки и шрифты
+public/albums/**/*.jpg
+public/albums/**/*.jpeg
+public/albums/**/*.png
+public/albums/**/*.webp
+src/assets/**/*.jpg
+src/assets/**/*.jpeg
+src/assets/**/*.png
+src/assets/**/*.webp
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.ico
+*.woff
+*.woff2
+*.ttf
+
+# 4. Зависимости, сборки и локфайлы
+node_modules/
+dist/
+build/
+coverage/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# 5. Служебные файлы и логи
+.git/
+.vscode/
+.idea/
+.DS_Store
+*.log
+.env*
+</file>
+
+<file path="scripts/build-albums.mjs">
+// Сканирует public/albums/ и собирает src/data/albums.generated.json.
+// Запускается автоматически перед `npm run dev` и `npm run build`
+// (см. "predev"/"prebuild" в package.json) — вручную его запускать не нужно,
+// но можно через `npm run albums`, если хочется обновить список сразу,
+// не перезапуская dev-сервер.
+//
+// Как добавить альбом:
+//   1. Создайте папку внутри public/albums/, например:
+//        public/albums/Работа в архиве/
+//      Необязательный порядковый префикс "NN " (два числа и пробел) в начале
+//      имени папки задаёт порядок альбомов на странице и не показывается
+//      в заголовке, например "05 Работа в архиве" -> заголовок "Работа в архиве".
+//   2. Киньте туда фотографии (.jpg, .jpeg, .png, .webp) — сколько угодно.
+//      Имена файлов определяют порядок фото внутри альбома (можно с
+//      числовым префиксом: 01.jpg, 02.jpg...).
+//   3. (Необязательно) добавьте в папку альбома файл captions.json вида
+//        { "01.jpg": "Подпись к этому фото", "02.jpg": "..." }
+//      Фото без записи в captions.json показываются без подписи.
+//   4. Запустите `npm run dev` / `npm run build` — альбом появится сам.
+
+import { readdirSync, statSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(__dirname, '..')
+const ALBUMS_DIR = path.join(ROOT, 'public', 'albums')
+const OUT_FILE = path.join(ROOT, 'src', 'data', 'albums.generated.json')
+
+const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp'])
+
+function stripOrderPrefix(name) {
+  const m = name.match(/^(\d+)\s+(.*)$/)
+  if (m) return { order: parseInt(m[1], 10), title: m[2] }
+  return { order: null, title: name }
+}
+
+// Natural sort so "2.jpg" comes before "10.jpg"
+function naturalCompare(a, b) {
+  return a.localeCompare(b, 'ru', { numeric: true, sensitivity: 'base' })
+}
+
+function buildAlbums() {
+  if (!existsSync(ALBUMS_DIR)) {
+    console.warn('[build-albums] public/albums не найдена — альбомов нет')
+    return []
+  }
+
+  const entries = readdirSync(ALBUMS_DIR).filter((name) => {
+    const full = path.join(ALBUMS_DIR, name)
+    return statSync(full).isDirectory() && !name.startsWith('.')
+  })
+
+  const albums = entries.map((folderName, i) => {
+    const folderPath = path.join(ALBUMS_DIR, folderName)
+    const { order, title } = stripOrderPrefix(folderName)
+
+    let captions = {}
+    const captionsPath = path.join(folderPath, 'captions.json')
+    if (existsSync(captionsPath)) {
+      try {
+        captions = JSON.parse(readFileSync(captionsPath, 'utf-8'))
+      } catch (e) {
+        console.warn(`[build-albums] Не смог прочитать captions.json в "${folderName}":`, e.message)
+      }
+    }
+
+    const files = readdirSync(folderPath)
+      .filter((f) => IMAGE_EXT.has(path.extname(f).toLowerCase()))
+      .sort(naturalCompare)
+
+    const photos = files.map((file) => ({
+      src: `/albums/${encodeURIComponent(folderName)}/${encodeURIComponent(file)}`,
+      caption: captions[file] || '',
+    }))
+
+    return {
+      id: folderName,
+      slug: encodeURIComponent(folderName),
+      title,
+      order: order !== null ? order : 1000 + i,
+      photoCount: photos.length,
+      cover: photos[0]?.src || null,
+      stack: photos.slice(0, 3).map((p) => p.src),
+      photos,
+    }
+  })
+
+  albums.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'ru'))
+  return albums.filter((a) => a.photos.length > 0)
+}
+
+const albums = buildAlbums()
+
+mkdirSync(path.dirname(OUT_FILE), { recursive: true })
+writeFileSync(OUT_FILE, JSON.stringify(albums, null, 2) + '\n', 'utf-8')
+
+console.log(`[build-albums] Готово: ${albums.length} альбом(ов), ${albums.reduce((s, a) => s + a.photoCount, 0)} фото -> ${path.relative(ROOT, OUT_FILE)}`)
+</file>
+
+<file path="src/data/awards.json">
+[
+  {
+    "id": "gov",
+    "title": "Государственные и ведомственные награды",
+    "items": [
+      { "year": "2011", "icon": "medal", "text": "Отличник образования Республики Саха (Якутия)" },
+      { "year": "2018", "icon": "diploma", "text": "Почётная Грамота Министерства культуры и духовного развития РС(Я)" },
+      { "year": "2020", "icon": "mail", "text": "Благодарственное письмо Территориального органа Федеральной службы государственной статистики по РС(Я)" },
+      { "year": "2022", "icon": "mail", "text": "Благодарственное письмо Департамента по вопросам местного самоуправления Администрации Главы РС(Я) и Правительства РС(Я)" },
+      { "year": "2022", "icon": "medal", "text": "Юбилейная медаль МР «Сунтарский улус (район)» «100 лет Якутской АССР»" },
+      { "year": "2022", "icon": "diploma", "text": "Почётная грамота Федерального архивного агентства (Росархив)" }
+    ]
+  },
+  {
+    "id": "grants",
+    "title": "Гранты и премии",
+    "items": [
+      { "year": "2009", "icon": "cup", "text": "Грант Главы МО «Сунтарский наслег», посвящённого 245-летию села Сунтар, победитель в номинации «Хранители истории»)" },
+      { "year": "2012", "icon": "cup", "text": "Победитель республиканского конкурса сборников архивных документов с работой «Первые шаги Сунтарского народного театра»" },
+      { "year": "2015", "icon": "cup", "text": "Грант Главы МО «Сунтарский наслег» в номинации «Лучшее освещение в печатных изданиях о Сунтарском наслеге»" }
+    ]
+  },
+  {
+    "id": "public",
+    "title": "Общественное и муниципальное признание",
+    "items": [
+      { "year": "2013", "icon": "diploma", "text": "Благодарность от потомков и родственников М.Н.Тимофеева-Терешкина за увековечивание памяти М.Н.Тимофеева-Терешкина" },
+      { "year": "2015", "icon": "diploma", "text": "Благодарственное письмо члена Совета Федерации Федерального собрания РФ, председателя организационного комитета по проведению мероприятий, посвящённых 130-летию М.Н. Тимофеева — Терешкина" },
+      { "year": "2016", "icon": "medal", "text": "Почётный нагрудный знак «За вклад в развитие Сунтарского наслега»" },
+      { "year": "2017", "icon": "medal", "text": "Почётный знак «За вклад в развитие местного самоуправления Сунтарского улуса»" }
+    ]
+  },
+  {
+    "id": "science",
+    "title": "Научная и образовательная деятельность",
+    "items": [
+      { "icon": "diploma", "text": "Грамота научного руководителя дипломанта XIII Всероссийской олимпиады по школьному краеведению" },
+      { "year": "2011", "icon": "cup", "text": "Победитель республиканского конкурса педагогов дополнительного образования РС(Я) в номинации «Открытие конкурса»" },
+      { "icon": "cup", "text": "Научный руководитель, подготовивший призеров республиканского и всероссийского этапов Российской научно-социальной программы для молодежи и школьников «Шаг в будущее»" }
+    ]
+  },
+  {
+    "id": "culture",
+    "title": "Культурно-исторические и церковные награды",
+    "items": [
+      { "year": "2013", "icon": "cup", "text": "Лауреат II степени Первого Республиканского конкурса научных работа «Якутия Православная»" },
+      { "year": "2013", "icon": "diploma", "text": "Участник Международной научной конференции «Миссия Православия в культурном пространстве Якутии»" },
+      { "year": "2016", "icon": "diploma", "text": "Архиерейская грамота Епископа Якутского и Ленского за труды во славу Божию" }
+    ]
+  },
+  {
+    "id": "organizations",
+    "title": "Благодарности и признание организаций",
+    "description": "А.Е. Яковлев награждён почётными грамотами и благодарственными письмами государственных, научных, образовательных, архивных и муниципальных организаций",
+    "items": [
+      { "icon": "briefcase", "text": "Министерство образования" },
+      { "icon": "building", "text": "Министерство культуры и духовного развития РС(Я)" },
+      { "icon": "briefcase", "text": "Институт гуманитарных исследований и проблем малочисленных народов СО РАН" },
+      { "icon": "archive", "text": "Национальный архив РС(Я)" },
+      { "icon": "building", "text": "Республиканский Координационный совет Российской научно-социальной программы для молодёжи и школьников «Шаг в будущее»" },
+      { "icon": "flag", "text": "МР «Сунтарский улус (район)»" },
+      { "icon": "briefcase", "text": "МКУ МОУО МР «Сунтарский улус (район)»" },
+      { "icon": "building", "text": "МКУ «Управление культуры и духовности» МР «Сунтарский улус (район)»" },
+      { "icon": "flag", "text": "МО «Сунтарский наслег»" },
+      { "icon": "flag", "text": "МО «Эльгяйский наслег»" },
+      { "icon": "flag", "text": "СП «Вилючанский наслег»" },
+      { "icon": "flag", "text": "СП «Тойбохойский наслег»" },
+      { "icon": "briefcase", "text": "МБОУ ССОШ № 1 имени А.П. Павлова" },
+      { "icon": "briefcase", "text": "МБУ ДО «Сунтарский ЦДТ имени Н.М. Родионовой»" },
+      { "icon": "briefcase", "text": "МБДОУ «Кэнчээри»" },
+      { "icon": "building", "text": "Музейный комплекс имени С.А. Зверева" }
+    ]
+  }
+]
+</file>
+
+<file path="src/data/scientists.json">
+[
+  {
+    "slug": "petrov",
+    "year": "2024",
+    "name": "Пантелеймон Пантелеймонович Петров",
+    "role": "Историческай наука кандидата, ИГИиПМНС билим аҕа үлэһитэ",
+    "cardTitle": "Үрдүк сыанабыл",
+    "avatar": null,
+    "detail": {
+      "photo": null,
+      "photoCaption": "Аркадий.jpg",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Аркадий Егорович Яковлев история билимин уонна кыраайы үөрэтии уустук боппуруостарын эдэр эрдэҕиттэн кэрэхсээн, төрөөбүт дойдутун, чуолаан Сунтаар улууһун уонна Сунтаар нэһилиэгин историятын дириҥник хорутан үлэлииргэ кылгас олоҕун (хомойуох, хоргутуох иһин) анаабыт соҕотох историк уонна кыраайы үөрэтээччи буолар."
+        },
+        {
+          "type": "p",
+          "text": "А.Я. Яковлев икки үрдүк үөрэхтээх: география уонна история. Бу уопсай номуука икки салаалара ыкса сибээстээхтэрэ уруккуттан биллэр. Кини ону хара бастакыттан сатабыллаахтык дьүөрэлии тутан, билимҥэ сыһыаннаах суруйууларыгар уонна сүрүн үлэтигэр кыайа-хото туһаммыт соҕотох чинчийээччи диэн эбии чиҥэтэн этэрбит оруннаах."
+        },
+        {
+          "type": "p",
+          "text": "Кини хаалларбыт элбэх үлэлэриттэн ордук чорботон аҕыйаҕы бу кылгас бэлиэтээһиммэр киллэрэргэ күһэлинним. Бастакытынан, Аркадий Егорович туох баар үлэлэрин толору түмпүт ыйынньык суоҕа мэһэйдээтэ. Иккиһинэн, кини олоҕун илгэтин чопчулуур кинигэ эмиэ суох."
+        },
+        {
+          "type": "h4",
+          "text": "Биир улахан үлэтинэн “Напиши имя моё...” буолар"
+        },
+        {
+          "type": "p",
+          "text": "Биир улахан үлэтинэн «Напиши имя моё…» (Метрические книги Билючанской Николаевской церкви и списки жителей Вилючанского и Нахаринского наслегов Сунтарского улуса): Сборник архивных документов / Нац. архив Респ. Саха (Якутия), Сунт. улусный архив; [сост. А.Е. Яковлев, А.А. Моякунова, С.К. Григорьев]. «Напиши имя моё…» хомуурунньук Дьокуускайга «Чопчу» кинигэ кыһатыгар 2017 сыллаахха 500 ахсаанынан тахсыбыта. Кээмэйэ 60 бэчээтинэй илиис."
+        },
+        {
+          "type": "p",
+          "text": "Архыып докумуоннарын хомуурунньугун А.Е. Яковлев, А.А. Моякунова, С.К. Григорьев таҥан таһаарбыттар. Бу улахан үлэни үһүөн бары ити хайысханан идэтийэн туран үлэлээбит уоппуттаах дьон буоланнар тиһэҕэр тиийэ тиэрдэн бүтэрбиттэр."
+        },
+        {
+          "type": "p",
+          "text": "Аҕабыыттар биир сүрүн үлэлэринэн нэһилиэнньэ төрөөһүнүн уонна өлүүтүн толорутук көрдөрөр миэтирикэ диэн ааттаах испииһэги толорор эбээһинэстээхтэрэ. Кинилэр ону анал бланкаҕа суруйаллара. Аан бастаан оҕо төрөөбүтүн, сүрэхтэммитин сылын, ыйын, күнүн, ким диэн ааттаммытын, төрөппүттэрэ уонна кэрэһиттэрэ кимнээхтэрин, итэҕэллэрин, дьарыктарын ыйан туран толороллоро. Иккис салааҕа кимнээх холбоспуттарын, эмиэ сылын, ыйын, күнүн, ааттарын-суолларын, итэҕэллэрин, ханна олороллорун эбэһээт суруйаллара. Үһүс салааҕа ким хаһан, хайдах өлбүтүн, аатын-суолун, сааһын, ханна олохтооҕун, ханна көмүллүбүтүн ыйан туран бэлиэтииллэрэ."
+        },
+        {
+          "type": "p",
+          "text": "Бастакы салааҕа «Метрические книги Билючанской Никлаевской церкви» 1897 сылтан саҕалаан, 1917 сылга диэри толору киллэриллибиттэр. Манна ааҕааччы болҕомтотун төрөөбүттэр, холбоспуттар, өлбүттэр толору ааттарыгар хайаан да хатыаҕа. Аны сахалар, тоҥустар аҕа уустара, нэһилиэктэр, улуустар, буоластар ааттара дьоннорун кытта суруллубута интэриэһи эмиэ үөскэтиэҕэ."
+        },
+        {
+          "type": "p",
+          "text": "Иккис салааҕа «Списки жителей Вилючанского и Нахаринского наслегов» Мэйик нэһилиэгин дьонун 1891 сылтан саҕалаан 1920 сылга тиийэ толору испииһэгэ, Бастакы Нөөрүктээйи Крюков уонна Бикей аҕа уустарын 1897 сылтан саҕалаан, 1920 сылга диэри, Наахара нэһилиэгин Бүлүүчээн аҕа ууһун 1896 сылтан саҕалаан, 1917 сылга диэри, Марха улууһун Хаҥалас нэһилиэгин Бүлүүчээн аҕа ууһун 1917 сыллааҕы, Сунтаар-Өлүөхүмэ улууһун Таатакаан нэһилиэгин 1917 сыллааҕы, Үөһээ Мэйик нэһилиэгин 1914 уонна 1917 сылтан саҕалаан, 1927 сылга диэри, Маччаҕа нэһилиэгин 1924 уонна 1927 сыллардааҕы, 1920-с сыллар Бүлүүчээн таҥаратын дьиэтигэр итэҕэйээччилэр испииһэктэрэ киллэриллибиттэр."
+        },
+        {
+          "type": "p",
+          "text": "Хомуурунньук бу салаатыгар таҥара дьиэтигэр аҕабыыт толорбут миэтирикэлэриттэн ураты испииһэктэр киирбиттэр. Кинигэ сүрүн аатыттан тэйдэр да, бу салаа олус элбэх киһи кэрэхсиир уонна толкуйдатар да сибидиэнньэлэринэн, чахчыларынан таҥыллыбыт. Саҥардыы үөскээбит, онтон уларыйбыт нэһилиэктэр, билигин дьон өйүгэр оспут аҕа уустар ааттара-суоллара история, этнография номуукатын тутуспут чинчийээччилэргэ таайыллар-таайыллыбат таабырын буолан, билим биллибэт чахчыларын арыйан саҥа саҕахтарга сирдиэҕэ."
+        },
+        {
+          "type": "h4",
+          "text": "Аркадий Егорович үлэни салгыы ыыппыта"
+        },
+        {
+          "type": "p",
+          "text": "Таҥара дьиэлэрин аҕабыыттара толорбут миэтирикэлэрин дьоҥҥо-сэргэҕэ таһаарар үлэни Аркадий Егорович салгыы ыыппыта. Ол курдук кини утумнаах үлэтин түмүгүнэн 2019 с. тахсыбыт «Напиши имя моё…» (Метрические книги Шеинской Георгиевской церкви Сунтарского улуса): Сборник архивных документов / Муниципальный архив муниципального района «Сунтарский улус (район)» диэн кинигэни этэбит. Кинигэни Дьокуускайга «Чопчу» кинигэ кыһатыгар 2019 сыллаахха бэчээттээбиттэрэ, ахсаана 500, кээмэйэ быһа холуйан 43 бэчээтинэй илиис."
+        },
+        {
+          "type": "p",
+          "text": "А.Е. Яковлев бу саҥа үлэтигэр урут тутуспут быраабылатын уларыппатаҕа. Ол курдук Сунтаар Введенскэй таҥаратын дьиэтин, онтон Сиэйэ Георгиевскай таҥаратын дьиэтин аҕабыыттара толорбут миэтирикэлэрин 1891 сылтан саҕалаан, 1919 сылга диэри толору хомуйан киллэрбитэ."
+        },
+        {
+          "type": "p",
+          "text": "Ааҕааччы кэрэхсиир салаатынан, мэлдьи буоларын курдук, туспа салаанан киллэриллибит Приложения (Сыһыарыылар) буолар. Манна сүрэхтэммиттэр, тиһэх ырыалара ылламмыттар испииһэктэрэ Г.П. Терешкин олоҕун кылгас илгэтэ уо.д.а. киирбиттэрэ дьон болҕомтотун тардаллар."
+        },
+        {
+          "type": "h4",
+          "text": "Кинигэлэр Киирии тыллара"
+        },
+        {
+          "type": "p",
+          "text": "Ити икки кинигэлэр Киирии тылларын бастакытын Сунтаар улууһун баһылыга А.В. Григорьев, иккиһин — историческай наука доктора И.И. Юрганова суруйбуттара. А.В. Григорьев Бүлүүчээн Николаевскай таҥаратын дьиэтигэр сыһыарыллыбыт дьон миэтирэкэтин испииһэгин дьон-сэргэ бэйэтин төрүччүтүн ырытарыгар улахан олук буоларын ыйбыта, кэнэҕэс чинчийээччилэр хайаан да туһаналларыгар эрэлин биллэрбитэ. Оттон И.И. Юрганова, бэйэтэ Саха сиригэр православнай итэҕэл тарҕаммыт историятын чинчийбит учуонай, маннык диэн эппитэ: «Данное издание является очередной работой А.Е. Яковлева, стараниями и кропотливым трудом которого в серии „ Напиши имя моё…“, в научный оборот вводятся новые архивные материалы, предоставляющие возможность нахождения своих предков, составления и дополнения родословных и обретения поколенческой памяти»."
+        },
+        {
+          "type": "h4",
+          "text": "Аркадий Егорович биир сүдү үлэтинэн"
+        },
+        {
+          "type": "p",
+          "text": "Аркадий Егорович биир сүдү үлэтинэн «Үтүө дьыала ситимэ быстыбат: Сунтаар нэһилиэгин кэрчик кэмнэрэ» (“Сунтаар нэһилиэгэ“ муниципальнай тэриллии, «Сунтаар улууһа (оройуона)» муниципальнай оройуон муниципальнай архыыба) диэн икки чаастаах кинигэ ааҕыллыан ааҕыллар. Кини бу кинигэни А.И. Васильевтыын, З.В. Ивановалыын А.К. Васильевтыын бииргэ түмсэннэр, элбэх докумуоннары, ыстатыйалары, бэлиэтээһиннэри, суруйуулары хомуйан, бэлэмнээн, таҥан Дьокуускайга «Чопчу» кинигэ кыһатыгар 2018 сыллаахха 500 ахсаанынан таһаарбыттара. Кинигэ бастакы чааһын кээмэйэ 57, иккис чааһа — 54 бэчээтинэй лиистэн турар."
+        },
+        {
+          "type": "p",
+          "text": "Хомуурунньук киирии тылыгар кинигэни таҥан оҥорооччуларга анаан РФ Федерациятын Сэбиэтин чилиэнэ А.К. Акимов бу курдук бэлиэтээбитэ: «Бу үөрүүлээх кэрэ түгэҥҥэ дьон-сэргэ туһугар олоххутун анаан туран үлэлээбит үлэҕит уонна дьоҥҥо оҥорбут үтүөлэргит олоҥхо дойдута Сунтаарым олохтоохторун өйдөрүгэр-санааларыгар үйэ-саас тухары үтүө өйдөбул буолан хаалыахтара». Ити этиллибит кэс тыл А.Е. Яковлев суруйан хаалларбыт айымньылаах нэһилиэстибэтигэр, кини үтүө аатыгар толору сыһыаннаахтар."
+        },
+        {
+          "type": "p",
+          "text": "Хомуурунньук бастакы чааһыгар Сунтаар нэһилиэгин чэрчитинэн тыа хаһаайыстыбатын салаатыгар ыытыллыбыт хамсааһыннары ыраахтааҕы саҕаттан инньэ 1978 с. диэри барытын хабан, араас ис хоһоонноох архыып докумуоннарынан, хаһыат ыстатыйаларынан, ахтыыларынан хомуйааччылар толорутук көрдөрөллөр."
+        },
+        {
+          "type": "p",
+          "text": "Бүтэһик иккис чааһыгар билиҥҥи сааһырбыт көлүөнэ тыа хаһаайыстыбатын бары салааларыгар үлэлээбит-хамнаабыт эдэр кэминээҕи килбиэннээх үлэтэ-хамнаһа, этиллибитин курдук, араас докумуоннарынан, чахчыларынан киэҥник сырдатыллар."
+        },
+        {
+          "type": "p",
+          "text": "Хомуурунньук итини таһынан бэрт элбэх таблицаларынан, испииһэктэринэн, хаартыскаларынан байытыллыбыта, ааҕааччы интэриэһин күүскэ тардар. Колхуос-сопхуос салайааччыларын испииһэгин толорутук хомуйар ымпыктаах-чымпыктаах үлэтин таҥан таһаарааччылар кыайа-хото туппуттара харахха тута быраҕыллар."
+        },
+        {
+          "type": "h4",
+          "text": "Үүнэр көлүөнэ чинчийээччилэргэ"
+        },
+        {
+          "type": "p",
+          "text": "Кинигэ ис хоһоонун табатык наардаан, тутулун сатабыллаахтык таҥан, туһааннаах докумуоннар уонна суруйуулар сигэлэрин киллэрэн, кытаанах ирдэбиллэри тутуһан таһаарыллыбыта — бу билиҥҥи уонна үүнэр көлүөнэ чинчийээччилэр билимҥэ үлэлэригэр эмиэ улахан төһүү буолара чуолкай. Сунтаар нэһилиэгин дьонун-сэргэтин тыа хаһаайыстыбатыгар кыайыылаах-хотуулаах үлэлэрэ ити кинигэ чахчыларынан ырылыччы көрдөрүллэн, өрөспүүбүлүкэ үрдүнэн тарҕанан, бар дьоно ылынан, киэн туттан суон сураҕырдыа, албан ааттыа турдаҕа."
+        },
+        {
+          "type": "h4",
+          "text": "Кинигэтинэн киэн туттара"
+        },
+        {
+          "type": "p",
+          "text": "Аркадий Егорович «Улица на которой я живу. Улицы и переулки села Сунтар / составитель А.Е. Яковлев: инициатор проекта С.В. Егорова» диэн кинигэтинэн киэн туттара. Хомуурунньук 2022 сыллаахха Дьокуускайга «Чопчу» кинигэ кыһатыгар бэчээттэнэн күн сырдыгын көрбүтэ."
+        },
+        {
+          "type": "p",
+          "text": "А.Е. Яковлев бу кинигэтин бэлэмнииригэр эмиэ бэрт элбэх архыып матырыйаалларын, хаһыаттары, кинигэлэри аахпыта, суруммута, туһаммыта. Онно олоҕуран бэлэмнээбит бэртээхэй кинигэтин дьонугар-сэргэтигэр Саха өрөспүүбүлүкэтэ 100 сылын үбүлүөйүгэр түбэһиннэрэн бэлэх ууммута. Сунтаар сэлиэнньэтэ хара төрүттэммит сылыттан саҕалаан билиҥҥэ тиийэр баай историятын уулуссалар ааттарынан тыктаран көрдөрбүтэ. Бу үлэтэ уулуссалар ааттарыгар иҥпит бэйэлэрэ туспа ааттаах-суоллаах дьоннор олохторун илгэтин чопчулуурга элбэх күчүмэҕэйдэри көрсүбүтүн үрдүнэн, кини буолан, суһаллык бүтэрэн-оһорон бэчээттэппитэ миигин сөхтөрбүтэ."
+        },
+        {
+          "type": "h4",
+          "text": "Хаhыаттарга, сурунаалларга бэрт элбэҕи суруйбутуттан"
+        },
+        {
+          "type": "p",
+          "text": "Хаһыаттарга, сурунаалларга бэрт элбэҕи суруйбутуттан сылыктаатахха, Аркадий Егорович быдан эдэриттэн төрөөбүт кыраайын үөрэтэргэ дьулуһан туран үлэлээбит эбит. 2003 сыллаахха Сунтаар кииннэммит библиотеката тус туспа сиэрийэнэн, ол эрэн биир блокка киллэрэн таһаарбыт Сунтаар нэһилиэктэрин сырдатар кинигэлэригэр кини консультант аатынан киирбитэ биллэр. Ол иннинэ 1998 сыллаахха «Сунтаар сулуһа» хаһыакка хаста да төхтөрүйэн Сунтаар нэһилиэктэрин архыып докумуоннарыгар олоҕурбут ыстатыйаларын бэчээттэппитэ. Ити кэннэ научнай хабааннаах ыстатыйаларын «Якутский архив» сурунаалга таһааттарбыта билигин даҕаны билим чинчийээччилэрин болҕомтолорун тардаллар. Кинилэр А.Е. Яковлев ыстатыйаларыгар сигэнэллэр, кини аатын тэҥнээхтэрин курдук туталлар."
+        },
+        {
+          "type": "h4",
+          "text": "Ураты дьоҕурдааҕа"
+        },
+        {
+          "type": "p",
+          "text": "А.Е. Яковлев архыыптарга үлэлээн, сэдэх докумуоннары булан, туһалааҕын талан дьоҥҥо-сэргэҕэ тириэрдэр ураты дьоҕурдааҕа. Олортон иккини тоһоҕолоон туран хайаан да бэлиэтиири наадалааҕынан ааҕабын. Бастакытынан, Сунтаар оройуонун нэһилиэнньэтэ Аҕа дойду Улуу сэриитин сылларыгар сыыһа дьаһал ыытыллан аччыктаан, хоргуйан сөҕүмэр улахан сүтүктэммитин бастакынан арыйан, архыып докумуоннарынан бигэтик дакаастаан турар. Иккиһинэн, Сунтаар улууһа төрүттэммит сылын чуолкайдыыр үлэтин кини эрэ ситэритик толорбута. Архыып докумуоннарын чинчийэн суруйбут, дакаастаабыт үлэтин түмүгэр, билигин Сунтаар улууһун дьоно-сэргэтэ төрүттэммит сылларын, күннэрин өрө көтөҕүллэн туран үөрүүлээхтик бырааһынньыктыыллар."
+        },
+        {
+          "type": "h4",
+          "text": "Аркадий Егорович тиhэх үлэтэ"
+        },
+        {
+          "type": "p",
+          "text": "Аркадий Егорович тиһэх үлэтинэн «Сокращённый Катехизис, для обучения юношества Православному закону Христианскому, переведённый на Якутской язык, с приложением на переди таблицы для складов и чтения гражданской печати» Г.Я. Попов 1819 сыллааҕы тылбааһын бэчээттээһиҥҥэ кыттыһыыта буолар. Кини манна дьоһуннаахтык тыл киллэрэн этиитэ, архыып матырыйаалларын таба туһанарга баай уоппута, кинигэни бэлэмниир кэллэктиип үлэтин сүрүннээһинэ, кинигэ ис уонна тас тутулун таҥыы уталытыллыбат үлэтэ — барыта кинитэ суох сатаммат курдуга."
+        },
+        {
+          "type": "h4",
+          "text": "Кылгас үйэлэнэрин билбит курдук"
+        },
+        {
+          "type": "p",
+          "text": "Бу кылгас бэлиэтээһиммэр доҕорбут баай нэһилиэстибэтин барытын хайдах да кыайан киллэрбэтим. Кини олоҕун илгэтин сырдатар, кини айымньыларын, ыстатыйаларын, кинигэлэрин түмэ туппут, ол аата библиографический указатель уонна ахтыылар туспа кинигэнэн тахсаллара хайаан да наада. Мин ааҕыыбынан, А.Е. Яковлев аҥаардастыы бэйэтэ уонна кыттыһан таһаарбыт кинигэлэрин кээмэйэ быһа барыллаан 250 бэчээтинэй лиискэ тэҥнэстэ. Өссө бэчээт атын көрүҥнэригэр таһаарбыт ыстатыйалара, бэлиэтээһиннэрэ киллэриллибэккэ туран. Маннык сүүнэ үлэни бэйэтин тустаах үлэтин эҥкилэ суох толоро сылдьан кини суруйбута, бэлэмнээбитэ, ыыппыта. Кылгас үйэлэнэрин билбит курдук, Аркадий Егорович дьулуһан туран уоппуска диэн сынньаммакка, дойду араас архыыптарын уонна библиотекаларын кэрийэн, утуйар уутун умнан, күнүстэри-түүннэри дьаныардаахтык үлүмнэһэн туран үлэлээбитэ."
+        },
+        {
+          "type": "p",
+          "text": "Ол түмүгэ, кини кэннигэр хаалларбыт сырдык кэриэһэ — күн сирин көрдөрбүт кинигэлэрэ."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "boyakova",
+    "year": "2024",
+    "name": "Сардана Ильинична Боякова",
+    "role": "Директор ИГИиПМНС СО РАН ФИЦ ЯНЦ СО РАН в 2023–2026 гг., д. и. н., засл. деятель науки РС (Я), академик АН РС (Я)",
+    "cardTitle": "Талантливый исследователь истории родного края",
+    "avatar": null,
+    "detail": {
+      "photo": null,
+      "photoCaption": "photo.jpg",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Текст воспоминаний ещё не добавлен. Заполните поле detail.blocks для этого учёного в scientists.json — так же, как это сделано для Петрова П.П."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "nikolaev",
+    "year": "2024",
+    "name": "Егор Револьевич Николаев",
+    "role": "Тыл билим. хандьыдаата, СӨ үөрэҕириитин туйгуна, РФ суруналыыстарын сойууһун чилиэнэ, ИГИиПМНС саха тылын салаатын үлэһитэ",
+    "cardTitle": "Дьиҥнээх учуонай",
+    "avatar": null,
+    "detail": {
+      "photo": null,
+      "photoCaption": "photo.jpg",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Текст воспоминаний ещё не добавлен. Заполните поле detail.blocks для этого учёного в scientists.json — так же, как это сделано для Петрова П.П."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "taayko",
+    "year": "2024",
+    "name": "Светланна Григорьевна Таайко",
+    "role": "Кинигэ таһаарааччы",
+    "cardTitle": "Ааттаах ааптарым Аркадий...",
+    "avatar": null,
+    "detail": {
+      "photo": null,
+      "photoCaption": "photo.jpg",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Текст воспоминаний ещё не добавлен. Заполните поле detail.blocks для этого учёного в scientists.json — так же, как это сделано для Петрова П.П."
+        }
+      ]
+    }
+  }
+]
+</file>
+
+<file path="src/AlbumPage.jsx">
+import { useState, useEffect, useCallback, useRef } from 'react'
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { Link } from './router.jsx'
+import ALBUMS from './data/albums.generated.json'
+
+const ArrowLeft = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M12.5 4.5L6 10l6.5 5.5" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+const ArrowRight = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M7.5 4.5L14 10l-6.5 5.5" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const EXIT_MS = 550
+
+// Wrap any integer (negative or huge) into a valid photos[] index.
+const wrap = (n, count) => ((n % count) + count) % count
+
+// Each slide is keyed by its permanent position in the photos array (not by
+// its current role). That's what makes the animation work: when you go to
+// the next photo, the slide that WAS "next" keeps its DOM identity and just
+// gets re-styled as "current" (grows + slides to the middle), and the slide
+// that WAS "current" keeps its identity too and becomes "prev" (shrinks +
+// slides aside). Same node, new styles → the browser animates the change
+// instead of just swapping images.
+//
+// A slide that mounts fresh as "prev" or "next" (the new edge photo that
+// appears after a click) starts one step further out and invisible, then on
+// the next frame animates in to its resting peek position — the mirror
+// image of how ExitingSlide animates out. A slide never re-plays this once
+// it has entered: the effect below only runs once, on mount, so later role
+// changes (prev → current, etc.) are handled purely by the CSS transition
+// reacting to the className change, same as before.
+function Slide({ photo, role, onClick }) {
+  const [entered, setEntered] = useState(role === 'current')
+
+  useEffect(() => {
+    if (role === 'current') return
+    const id = requestAnimationFrame(() => setEntered(true))
+    return () => cancelAnimationFrame(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  return (
+    <div
+      className={`album-slide album-slide--${role} ${entered ? '' : 'album-slide--entering'}`}
+      onClick={role !== 'current' ? onClick : undefined}
+    >
+      <div className="album-slide__frame">
+        <img src={photo.src} alt={photo.caption || ''} className="album-slide__img" />
+      </div>
+    </div>
+  )
+}
+
+// The photo that falls out of the 3-slide window (two clicks back) used to
+// just vanish. This renders it for one more transition, sliding further out
+// + fading to 0 from wherever it already was, instead of popping out of
+// existence.
+function ExitingSlide({ photo, side }) {
+  const [gone, setGone] = useState(false)
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setGone(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
+
+  return (
+    <div className={`album-slide album-slide--exit-${side} ${gone ? 'album-slide--exit-active' : ''}`}>
+      <div className="album-slide__frame">
+        <img src={photo.src} alt="" className="album-slide__img" />
+      </div>
+    </div>
+  )
+}
+
+export default function AlbumPage({ slug }) {
+  const album = ALBUMS.find((a) => a.slug === slug)
+  const count = album?.photos.length || 0
+
+  // `virtual` is a plain, never-wrapped integer that only ever moves ±1 per
+  // click — think of it as your position along an endless filmstrip. Which
+  // *photo* is shown is `wrap(virtual, count)`, but prev/current/next are
+  // always virtual-1/virtual/virtual+1. Because those three numbers are
+  // never equal to each other, a slide can never be asked to jump straight
+  // from the "prev" role to the "next" role (which is what caused the
+  // jarring cross-stage teleport with 3 or fewer photos) — with few photos
+  // the same picture can legitimately appear in two slots at once, exactly
+  // like a real infinite carousel.
+  const [virtual, setVirtual] = useState(0)
+  const [exiting, setExiting] = useState([]) // [{ id, photo, side }]
+  const timersRef = useRef([])
+
+  useEffect(() => () => timersRef.current.forEach(clearTimeout), [])
+
+  const goPrev = useCallback(() => {
+    if (count < 2) return
+    const droppedVirtual = virtual + 1 // current "next" is about to fall out, on the right
+    const id = `${droppedVirtual}-${Date.now()}`
+    setExiting((ex) => [...ex, { id, photo: album.photos[wrap(droppedVirtual, count)], side: 'next' }])
+    timersRef.current.push(setTimeout(() => setExiting((ex) => ex.filter((e) => e.id !== id)), EXIT_MS))
+    setVirtual((v) => v - 1)
+  }, [count, virtual, album])
+
+  const goNext = useCallback(() => {
+    if (count < 2) return
+    const droppedVirtual = virtual - 1 // current "prev" is about to fall out, on the left
+    const id = `${droppedVirtual}-${Date.now()}`
+    setExiting((ex) => [...ex, { id, photo: album.photos[wrap(droppedVirtual, count)], side: 'prev' }])
+    timersRef.current.push(setTimeout(() => setExiting((ex) => ex.filter((e) => e.id !== id)), EXIT_MS))
+    setVirtual((v) => v + 1)
+  }, [count, virtual, album])
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'ArrowLeft') goPrev()
+      if (e.key === 'ArrowRight') goNext()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [goPrev, goNext])
+
+  if (!album) {
+    return (
+      <div className="page">
+        <Header theme="onLight" />
+        <main className="album-page album-page--missing">
+          <p>Такого альбома не нашлось.</p>
+          <Link to="/gallery" className="btn">К списку альбомов</Link>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+
+  const current = album.photos[wrap(virtual, count)]
+
+  return (
+    <div className="page page--dark-album">
+      <Header theme="onLight" />
+
+      <main className="album-page">
+        <div className="bio-breadcrumbs bio-breadcrumbs--center bio-breadcrumbs--onDark">
+          <Link to="/">О Яковлеве</Link>
+          <span>/</span>
+          <Link to="/gallery">История жизни через фотографии</Link>
+          <span>/</span>
+          <span>{album.title}</span>
+        </div>
+
+        <h1 className="album-page__title">{album.title}</h1>
+
+        <div className="album-stage">
+          {exiting.map((e) => (
+            <ExitingSlide key={e.id} photo={e.photo} side={e.side} />
+          ))}
+          {count > 1 && (
+            <Slide key={virtual - 1} photo={album.photos[wrap(virtual - 1, count)]} role="prev" onClick={goPrev} />
+          )}
+          <Slide key={virtual} photo={current} role="current" />
+          {count > 1 && (
+            <Slide key={virtual + 1} photo={album.photos[wrap(virtual + 1, count)]} role="next" onClick={goNext} />
+          )}
+        </div>
+
+        {current.caption && <p className="album-page__caption">{current.caption}</p>}
+
+        {count > 1 && (
+          <div className="album-page__nav">
+            <button className="round-btn round-btn--dark" onClick={goPrev} aria-label="Предыдущее фото">
+              <ArrowLeft />
+            </button>
+            <button className="round-btn round-btn--dark" onClick={goNext} aria-label="Следующее фото">
+              <ArrowRight />
+            </button>
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path="src/App.css">
+:root {
+  --color-bg: #F4EFE9;
+  --color-bg-2: #EAE4D8;
+  --color-100: #DCD7CF;
+  --color-150: #BEB6AB;
+  --color-400: #655C4F;
+  --color-600: #2C2822;
+  --color-700: #13110E;
+  --color-50: #FBF8F3;
+
+  --font-display: 'Tenor Sans', serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  --page-max: 1512px;
+  --side-pad: 100px;
+  --edge-pad: max(var(--side-pad), calc((100% - 1312px) / 2));
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-700);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; }
+
+.page {
+  width: 100%;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* ---------- Header + Hero wrapper ---------- */
+.hero-wrapper {
+  position: relative;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px var(--edge-pad);
+  border-bottom: 0.5px solid var(--color-150);
+  color: var(--color-50);
+}
+
+.header--onLight {
+  position: relative;
+  background: var(--color-bg);
+  color: var(--color-700);
+}
+
+.header--onLight .header__nav-item,
+.header--onLight .header__logo {
+  color: var(--color-700);
+}
+
+.header__logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 28px;
+}
+
+.header__nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.header__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: inherit;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.header__nav-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header__nav-underline {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.header__nav-item--active + .header__nav-underline {
+  background: var(--color-600);
+}
+
+.header--onImage .header__nav-item--active + .header__nav-underline {
+  background: var(--color-50);
+}
+
+.header__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  background: var(--color-bg);
+  border-bottom: 0.5px solid var(--color-150);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  padding: 32px var(--edge-pad);
+  display: flex;
+  justify-content: center;
+  animation: header-dropdown-in 0.18s ease;
+}
+
+@keyframes header-dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header__dropdown-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__dropdown-link {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.header__dropdown-link:hover {
+  opacity: 0.6;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 924px;
+  background: var(--color-700);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(47, 43, 34, 0.89) 0%,
+    rgba(47, 43, 34, 0.6319) 30.18%,
+    rgba(47, 43, 34, 0.3293) 56.17%,
+    rgba(47, 43, 34, 0) 100%
+  );
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--page-max);
+  height: 100%;
+  margin: 0 auto;
+}
+
+.hero__portrait {
+  position: absolute;
+  left: 671px;
+  top: 177px;
+  width: 703px;
+  height: auto;
+  max-width: calc(100% - 671px);
+  z-index: 2;
+}
+
+.hero__text {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 504px;
+  max-width: calc(100% - 200px);
+  left: 100px;
+  top: calc(50% - 171px + 44px);
+}
+
+.hero__years {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--color-50);
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 96px;
+  line-height: 84px;
+  color: var(--color-50);
+}
+
+.hero__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-50);
+}
+
+/* ---------- Shared section styles ---------- */
+main { background: var(--color-bg); }
+
+.section-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 38px;
+  color: var(--color-700);
+}
+
+.section-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+  max-width: 620px;
+}
+
+.block-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-700);
+}
+
+.block-desc {
+  margin: 16px 0 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-400);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: var(--color-600);
+  color: var(--color-50);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-600);
+  color: var(--color-600);
+}
+
+.round-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 100px;
+  background: var(--color-bg);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Quote banner ---------- */
+.quote-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+  padding: 192px var(--edge-pad);
+}
+
+.quote-banner__quote {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 710px;
+}
+
+.quote-banner__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 64px;
+  color: var(--color-700);
+}
+
+.quote-banner__author {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--color-400);
+}
+
+/* ---------- Testimonials ---------- */
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 100px var(--edge-pad);
+  background: var(--color-bg-2);
+}
+
+.testimonials__head {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.testimonials__arrows {
+  display: flex;
+  gap: 16px;
+}
+
+.testimonials__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.quote-card {
+  background: var(--color-bg);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 528px;
+}
+
+.quote-card__text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--color-700);
+}
+
+.quote-card__person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.quote-card__avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 100px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.quote-card__name {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+}
+
+.quote-card__role {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-400);
+}
+
+.testimonials__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 100px;
+  background: var(--color-150);
+}
+
+.dot--active {
+  background: var(--color-600);
+}
+
+/* ---------- Heritage ---------- */
+.heritage {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 100px var(--edge-pad);
+}
+
+.heritage__head {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 648px;
+}
+
+.heritage__head .section-title { font-size: 48px; line-height: 56px; }
+.heritage__head .section-subtitle { font-size: 18px; line-height: 26px; max-width: 648px; }
+
+.heritage__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.heritage-card {
+  background: var(--color-bg-2);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.heritage-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 100px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heritage-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heritage-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-700);
+}
+
+.heritage-card__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+/* ---------- Atlas ---------- */
+.atlas-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 80px var(--edge-pad);
+}
+
+.atlas {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  padding: 24px 24px 24px 48px;
+  background: var(--color-bg-2);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 12px;
+}
+
+.atlas__text {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 540px;
+}
+
+.atlas__placeholder {
+  flex: 1;
+  max-width: 648px;
+  height: 498px;
+  background: var(--color-100);
+  border-radius: 8px;
+}
+
+.atlas-map__svg--external svg {
+  width: 100%;
+  height: 100%;
+  max-height: 600px;
+  display: block;
+}
+
+/* ---------- Publications ---------- */
+.publications {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 100px var(--edge-pad);
+}
+
+.publications__head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.publications__grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.book-card {
+  flex: 0 0 250px;
+  background: var(--color-bg-2);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.book-card__cover {
+  width: 130px;
+  height: 195px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.book-card__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.book-card__authors {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.book-card__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.book-card__year {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+/* ---------- Gallery ---------- */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 100px var(--edge-pad);
+}
+
+.gallery__text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 553px;
+}
+
+.gallery__text .btn { align-self: flex-start; margin-top: 16px; }
+
+.gallery__collage {
+  position: relative;
+  height: 700px;
+}
+
+.collage {
+  position: absolute;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 4px;
+  padding: 10px;
+  object-fit: cover;
+}
+
+.collage--tall {
+  width: 313px;
+  height: 410px;
+  left: 205px;
+  top: 0;
+}
+
+.collage--small {
+  width: 258px;
+  height: 357px;
+  left: 559px;
+  top: 42px;
+}
+
+.collage--wide {
+  width: 440px;
+  height: 318px;
+  left: 0;
+  top: 303px;
+}
+
+.collage--medium {
+  width: 419px;
+  height: 286px;
+  left: 449px;
+  top: 343px;
+}
+
+/* ---------- Encyclopedia ---------- */
+.encyclopedia {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 100px var(--edge-pad);
+}
+
+.encyclopedia__head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.encyclopedia__head .section-subtitle { max-width: 648px; }
+
+.encyclopedia__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.encyclopedia__placeholder {
+  height: 530px;
+  background: var(--color-100);
+  border-radius: 8px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-600);
+  color: var(--color-50);
+  padding: 56px var(--edge-pad) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.footer__top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__logo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.footer__tag {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footer__columns {
+  display: flex;
+  gap: 71px;
+  flex-wrap: wrap;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 180px;
+}
+
+.footer__col-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.footer__col a {
+  font-size: 16px;
+  line-height: 20px;
+  opacity: 0.9;
+}
+
+.footer__line {
+  border-top: 0.5px solid var(--color-150);
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .testimonials__grid,
+  .heritage__grid,
+  .encyclopedia__grid {
+    grid-template-columns: 1fr;
+  }
+  .atlas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .atlas__placeholder { max-width: 100%; }
+  .gallery__collage { display: none; }
+}
+
+@media (max-width: 720px) {
+  :root { --side-pad: 24px; }
+  .header { padding: 20px 24px; }
+  .header__nav { gap: 16px 20px; }
+  .hero { height: auto; min-height: 640px; padding-bottom: 60px; }
+  .hero__inner { height: auto; min-height: 640px; }
+  .hero__portrait { display: none; }
+  .hero__text { position: relative; left: auto; top: auto; width: auto; max-width: 100%; padding-top: 140px; padding-left: 24px; padding-right: 24px; }
+  .hero__title { font-size: 48px; line-height: 48px; }
+  .quote-banner { padding: 80px 24px; }
+  .quote-banner__text { font-size: 32px; line-height: 38px; }
+  .testimonials,
+  .heritage,
+  .publications,
+  .gallery,
+  .encyclopedia {
+    padding: 60px 24px;
+  }
+  .atlas-wrap { padding: 40px 24px; }
+  .block-title { font-size: 32px; line-height: 38px; }
+  .footer { padding: 40px 24px; }
+}
+
+/* ==================== Atlas page ==================== */
+.atlas-page {
+  position: relative;
+  background: var(--color-bg);
+  padding-bottom: 80px;
+}
+
+.atlas-page__top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 32px var(--edge-pad) 0;
+}
+
+.atlas-page__title h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-700);
+  max-width: 420px;
+}
+
+.atlas-page__title p {
+  margin: 12px 0 0;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--color-400);
+}
+
+.atlas-page__toggle {
+  display: flex;
+  gap: 12px;
+}
+
+.pill-btn {
+  padding: 12px 16px;
+  border-radius: 100px;
+  background: var(--color-50);
+  color: var(--color-700);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  white-space: nowrap;
+}
+
+.pill-btn--active {
+  background: var(--color-600);
+  color: var(--color-50);
+}
+
+.atlas-page__notice {
+  margin: 20px var(--edge-pad) 0;
+  padding: 12px 16px;
+  background: var(--color-bg-2);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+  max-width: 760px;
+}
+
+.atlas-map {
+  position: relative;
+  margin-top: 24px;
+  padding: 0 var(--edge-pad);
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* ---------- Легенда районов ---------- */
+.atlas-legend {
+  flex: 0 0 260px;
+  width: 260px;
+  max-height: 640px;
+  overflow-y: auto;
+  background: var(--color-50);
+  border-radius: 12px;
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.atlas-legend__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--color-700);
+}
+
+.atlas-legend__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atlas-legend__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-700);
+  transition: background 0.15s ease;
+}
+
+.atlas-legend__item:hover,
+.atlas-legend__item--active {
+  background: var(--color-bg-2);
+}
+
+.atlas-legend__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(19, 17, 14, 0.12);
+}
+
+.atlas-legend__name {
+  flex: 1;
+}
+
+/* ---------- Облачко-подсказка при наведении на карту ---------- */
+.atlas-tooltip {
+  position: fixed;
+  z-index: 60;
+  transform: translate(16px, -50%);
+  padding: 6px 12px;
+  background: var(--color-700);
+  color: var(--color-50);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+}
+
+/* ---------- Булавка-местоположение при наведении на легенду ---------- */
+.atlas-map__marker,
+.atlas-marker-layer .atlas-map__marker {
+  pointer-events: none;
+}
+
+.atlas-map__marker-dot {
+  fill: var(--color-600);
+  stroke: var(--color-50);
+  stroke-width: 3;
+}
+
+.atlas-map__marker-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  fill: #2C2822;
+  stroke: #FBF8F3;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Слой булавки для внешних (svgUrl) карт — создаётся и наполняется в JS,
+   здесь только гарантируем, что он не мешает кликам по территориям под ним. */
+.atlas-marker-layer {
+  pointer-events: none;
+}
+
+.atlas-map__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.atlas-map__zoom {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.atlas-map__zoom button {
+  width: 48px;
+  height: 48px;
+  border-radius: 100px;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.atlas-map__canvas {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.atlas-map__svg {
+  width: 100%;
+  max-width: var(--page-max);
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.atlas-map__svg path {
+  cursor: pointer;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  padding: 40px var(--edge-pad) 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.timeline__track {
+  position: relative;
+  height: 48px;
+  border-top: 1px solid var(--color-150);
+}
+
+.timeline__minor {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 12px;
+  background: var(--color-400);
+  border-radius: 100px;
+  transform: translateX(-50%);
+}
+
+.timeline__major {
+  position: absolute;
+  top: -28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  padding: 0;
+}
+
+.timeline__year {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+}
+
+.timeline__tick {
+  width: 2px;
+  height: 20px;
+  background: var(--color-400);
+  border-radius: 100px;
+}
+
+.timeline__major--active .timeline__tick {
+  background: var(--color-600);
+}
+
+.timeline__major--active .timeline__year {
+  color: var(--color-600);
+}
+
+.timeline__handle {
+  position: absolute;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 100%;
+  background: var(--color-50);
+  border: 10px solid var(--color-600);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: left 0.2s ease;
+}
+
+@media (max-width: 900px) {
+  .atlas-map { flex-direction: column; padding: 0 24px; }
+  .atlas-legend { width: 100%; max-width: none; max-height: 220px; order: 2; }
+  .atlas-map__stage { width: 100%; order: 1; }
+  .atlas-map__zoom { top: 140px; }
+  .timeline__year { font-size: 11px; }
+  .atlas-tooltip { transform: translate(-50%, -140%); }
+}
+
+/* ---------- Territory info modal ---------- */
+.atlas-map__territory--clickable {
+  cursor: pointer;
+}
+
+.territory-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 17, 14, 0);
+  z-index: 40;
+  transition: background 0.35s ease;
+  pointer-events: none;
+}
+
+.territory-modal__backdrop--open {
+  background: rgba(19, 17, 14, 0.25);
+  pointer-events: auto;
+}
+
+.territory-modal {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  background: var(--color-bg);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(12, 12, 13, 0.18), 0 2px 8px rgba(12, 12, 13, 0.08);
+  z-index: 50;
+  padding: 28px 24px;
+  overflow-y: auto;
+  transform: translateX(calc(100% + 32px));
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.territory-modal--open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.territory-modal__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 100px;
+  background: var(--color-bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.territory-modal__close:hover {
+  background: var(--color-100);
+}
+
+.territory-modal__swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: inset 0 0 0 1px rgba(12, 12, 13, 0.08);
+}
+
+.territory-modal__title {
+  margin: 0 0 12px;
+  padding-right: 32px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--color-700);
+}
+
+.territory-modal__summary {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-400);
+}
+
+.territory-modal__facts {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--color-150);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.territory-modal__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.territory-modal__fact dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-400);
+}
+
+.territory-modal__fact dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--color-700);
+}
+
+@media (max-width: 640px) {
+  .territory-modal {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    max-height: 70vh;
+    border-radius: 16px 16px 0 0;
+    transform: translateY(100%);
+  }
+  .territory-modal--open {
+    transform: translateY(0);
+  }
+}
+
+/* ==================== Biography page ==================== */
+.bio-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.bio-page__inner {
+  max-width: 1232px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.bio-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.bio-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.bio-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.bio-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.bio-section--closing {
+  padding-bottom: 40px;
+}
+
+.bio-text {
+  width: 660px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bio-text p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-600);
+}
+
+.bio-text p.bio-text__bold {
+  font-weight: 600;
+}
+
+.bio-text strong {
+  font-weight: 700;
+}
+
+.bio-closing-heading {
+  margin-top: 8px;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 24px !important;
+  line-height: 28px !important;
+}
+
+.photo-pair {
+  position: relative;
+  width: 100%;
+}
+
+.photo-card {
+  position: absolute;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 4px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+}
+
+.photo-card__inner {
+  background: var(--color-100);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo-card__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-400);
+  text-align: center;
+  padding: 8px;
+}
+
+@media (max-width: 1100px) {
+  .photo-pair { height: auto !important; position: static; display: flex; flex-direction: column; gap: 16px; }
+  .photo-card { position: static !important; transform: none !important; width: 100% !important; max-width: 480px; }
+  .photo-card__inner { width: 100% !important; height: 260px !important; transform: none !important; }
+}
+
+@media (max-width: 720px) {
+  .bio-page { padding: 120px 0 60px; }
+  .bio-title { font-size: 32px; line-height: 38px; }
+  .bio-text { width: 100%; }
+}
+
+/* ==================== Awards page ==================== */
+.bio-breadcrumbs--center {
+  justify-content: center;
+}
+
+.awards-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.awards-page__inner {
+  max-width: 1232px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.awards-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+  width: 100%;
+}
+
+.awards-page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-700);
+  text-align: center;
+}
+
+.awards-page__subtitle {
+  margin: 0;
+  max-width: 504px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+}
+
+.awards-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.award-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-bg-2);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 12px;
+  padding: 40px;
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.award-card__head {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.award-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.award-card__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.award-card__list {
+  flex: 1 1 500px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.award-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-150);
+}
+
+.award-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.award-item:first-child {
+  padding-top: 0;
+}
+
+.award-item__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.award-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.award-item__year {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+}
+
+.award-item__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+/* ==================== Scientists list page ==================== */
+.scientists-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.scientists-page__inner {
+  max-width: 1232px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.scientists-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  max-width: 591px;
+}
+
+.scientists-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.scientist-card {
+  flex: 1 1 400px;
+  max-width: 426px;
+  box-sizing: border-box;
+  background: var(--color-bg-2);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 424px;
+}
+
+.scientist-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scientist-card__year {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.scientist-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.scientist-card__person {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.scientist-card__avatar {
+  flex: none;
+  width: 74px;
+  height: 74px;
+  border-radius: 100px;
+  overflow: hidden;
+  background: var(--color-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--color-400);
+}
+
+.scientist-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scientist-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+.scientist-card__name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-600);
+}
+
+.scientist-card__role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-400);
+}
+
+.scientist-card__btn {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* ==================== Scientist detail page ==================== */
+.scientist-detail {
+  background: var(--color-bg);
+  padding: 160px 24px 100px;
+}
+
+.scientist-detail--missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.scientist-detail__inner {
+  max-width: 660px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.scientist-detail__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  width: 100%;
+}
+
+.scientist-detail__title {
+  margin: 0 0 20px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+  text-align: center;
+}
+
+.scientist-detail__name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-600);
+}
+
+.scientist-detail__role {
+  margin: 8px 0 0;
+  max-width: 400px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.scientist-detail__year {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.scientist-detail__photo {
+  width: 100%;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 4px;
+  padding: 12px;
+  box-sizing: border-box;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scientist-detail__photo img {
+  width: 100%;
+  border-radius: 2px;
+  display: block;
+}
+
+.scientist-detail__photo-label {
+  background: var(--color-100);
+  border-radius: 2px;
+  width: 100%;
+  height: 419px;
+  max-height: 60vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-400);
+}
+
+.scientist-detail__content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.scientist-detail__content > * {
+  margin: 24px 0 0;
+}
+
+.scientist-detail__content > *:first-child {
+  margin-top: 0;
+}
+
+.scientist-detail__h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.scientist-detail__h4:not(:first-child) {
+  margin-top: 56px !important;
+}
+
+.scientist-detail__p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-600);
+}
+
+@media (max-width: 720px) {
+  .awards-page, .scientists-page, .scientist-detail { padding-top: 120px; }
+  .awards-page__title, .scientist-detail__title { font-size: 32px; line-height: 38px; }
+  .award-card { padding: 24px; gap: 24px; }
+  .award-card__head { flex-basis: 100%; }
+  .scientist-detail__h4 { font-size: 24px; line-height: 30px; }
+}
+
+/* ==================== Gallery list page ==================== */
+.gallery-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.gallery-page__inner {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.gallery-page__empty {
+  font-family: var(--font-body);
+  color: var(--color-400);
+  text-align: center;
+}
+
+.gallery-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.album-card {
+  display: block;
+  background: var(--color-bg-2);
+  border-radius: 16px;
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  padding: 32px;
+  height: 307px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(12, 12, 13, 0.12);
+}
+
+.album-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-700);
+  max-width: 70%;
+}
+
+.album-card__stack {
+  position: absolute;
+  left: 50%;
+  top: 108px;
+  width: 1px;
+  height: 1px;
+}
+
+.album-card__photo {
+  position: absolute;
+  width: 130px;
+  max-width: none;
+  height: 170px;
+  object-fit: cover;
+  border: 6px solid var(--color-50);
+  border-radius: 3px;
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-sizing: border-box;
+}
+
+.album-card__photo--0 {
+  left: 0.5px;
+  transform: translateX(-50%) rotate(0deg);
+  z-index: 3;
+}
+
+.album-card__photo--1 {
+  left: 27px;
+  transform: translateX(-50%) rotate(7.9deg);
+  z-index: 2;
+}
+
+.album-card__photo--2 {
+  left: -63px;
+  transform: translateX(-50%) rotate(-5.78deg);
+  z-index: 1;
+}
+
+/* ==================== Album detail page (carousel) ==================== */
+.page--dark-album {
+  background: #484138;
+}
+
+.album-page {
+  background: #484138;
+  min-height: 70vh;
+  padding: 160px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.album-page--missing {
+  color: var(--color-50);
+  gap: 24px;
+}
+
+.bio-breadcrumbs--onDark {
+  color: var(--color-150);
+}
+
+.bio-breadcrumbs--onDark a {
+  color: var(--color-150);
+}
+
+.album-page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-50);
+  text-align: center;
+}
+
+/* Общая координатная сцена, в которой одновременно "живут" три слайда
+   (prev/current/next). Высота фиксированная, чтобы разные пропорции фото
+   не дёргали вёрстку при переключении. */
+.album-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  height: min(64vh, 640px);
+}
+
+/* Каждый слайд — один и тот же DOM-узел на протяжении всей "жизни" фото
+   (см. key={index} в AlbumPage.jsx): когда фото переходит из "next" в
+   "current", у него просто меняется класс роли, а не пересоздаётся
+   элемент — поэтому transition ниже реально анимирует переход, а не
+   мгновенно подменяет картинку. */
+.album-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.album-slide--current {
+  transform: translate(-50%, -50%) translateX(0) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+.album-slide--prev {
+  transform: translate(-50%, -50%) translateX(-36vw) scale(0.55);
+  opacity: 0.55;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.album-slide--next {
+  transform: translate(-50%, -50%) translateX(36vw) scale(0.55);
+  opacity: 0.55;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.album-slide--prev:hover,
+.album-slide--next:hover {
+  opacity: 0.85;
+}
+
+/* The slide that drops out of the 3-item window (two clicks back) used to
+   just vanish. Instead it mounts exactly where the peek already was
+   (matching transform/opacity), then on the next frame gets pushed a bit
+   further out while fading to 0 — a proper exit instead of a pop. It sits
+   behind everything and never intercepts clicks. */
+.album-slide--exit-prev,
+.album-slide--exit-next {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.album-slide--exit-prev {
+  transform: translate(-50%, -50%) translateX(-36vw) scale(0.55);
+  opacity: 0.55;
+}
+
+.album-slide--exit-next {
+  transform: translate(-50%, -50%) translateX(36vw) scale(0.55);
+  opacity: 0.55;
+}
+
+.album-slide--exit-prev.album-slide--exit-active {
+  transform: translate(-50%, -50%) translateX(-52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide--exit-next.album-slide--exit-active {
+  transform: translate(-50%, -50%) translateX(52vw) scale(0.4);
+  opacity: 0;
+}
+
+/* Mirror image of the exit above: a freshly-mounted "prev"/"next" slide
+   (the new edge photo appearing after a click) starts one step further out
+   and invisible — exactly matching where the exiting slide ends up — then
+   the moment "entering" is removed it transitions in to the normal peek
+   spot via the same .album-slide transition. */
+.album-slide--prev.album-slide--entering {
+  transform: translate(-50%, -50%) translateX(-52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide--next.album-slide--entering {
+  transform: translate(-50%, -50%) translateX(52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide__frame {
+  display: inline-block;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  line-height: 0;
+}
+
+/* Рамка облегает реальные пропорции фото: ширина/высота auto с потолком
+   по max-width/max-height — какое ограничение сработает раньше, то и
+   определит форму. Портрет — узкая и высокая, альбомная — широкая и
+   невысокая, панорама — очень широкая. Везде одинаковый белый паддинг 12px. */
+.album-slide__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(860px, 58vw);
+  max-height: 58vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-slide { transition: none; }
+}
+
+.album-page__caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-150);
+  text-align: center;
+}
+
+.album-page__nav {
+  display: flex;
+  gap: 19px;
+}
+
+.round-btn--dark {
+  background: var(--color-bg);
+}
+
+@media (max-width: 900px) {
+  /* На узких экранах боковые "подглядывающие" слайды прячем — иначе
+     translateX(36vw) уводил бы их за пределы экрана некрасиво. */
+  .album-slide--prev,
+  .album-slide--next,
+  .album-slide--exit-prev,
+  .album-slide--exit-next {
+    display: none;
+  }
+  .album-stage { height: min(56vh, 560px); }
+  .album-slide__img { max-width: 88vw; max-height: 52vh; }
+}
+
+@media (max-width: 720px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-page { padding-top: 120px; }
+  .album-page { padding-top: 120px; }
+  .album-page__title { font-size: 32px; line-height: 38px; }
+}
+</file>
+
+<file path="src/App.jsx">
+import { useState } from 'react'
+import { Link } from './router.jsx'
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import heroBg from './assets/hero-bg.jpg'
+import portrait from './assets/portrait.png'
+import avatar1 from './assets/avatar1.jpg'
+import avatar2 from './assets/avatar2.jpg'
+import avatar3 from './assets/avatar3.jpg'
+import book1 from './assets/book1.jpg'
+import book2 from './assets/book2.jpg'
+import book3 from './assets/book3.jpg'
+import book4 from './assets/book4.jpg'
+import book5 from './assets/book5.jpg'
+import gallery1 from './assets/gallery1.jpg'
+import gallery2 from './assets/gallery2.jpg'
+import gallery3 from './assets/gallery3.jpg'
+import gallery4 from './assets/gallery4.jpg'
+
+const ArrowIcon = ({ dir = 'left' }) => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style={{ transform: dir === 'right' ? 'rotate(180deg)' : 'none' }} aria-hidden="true">
+    <path d="M12.5 4.5L6 10l6.5 5.5" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const IconBook = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="6" y="5" width="18" height="18" rx="2" stroke="#2C2822" strokeWidth="2" />
+    <line x1="12" y1="12" x2="21" y2="12" stroke="#2C2822" strokeWidth="2" />
+    <line x1="12" y1="17" x2="21" y2="17" stroke="#2C2822" strokeWidth="2" />
+    <line x1="12" y1="5" x2="12" y2="23" stroke="#2C2822" strokeWidth="2" />
+  </svg>
+)
+
+const IconFlag = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="8" y="4" width="9" height="12" stroke="#2C2822" strokeWidth="2" />
+    <rect x="17" y="7" width="9" height="12" stroke="#2C2822" strokeWidth="2" />
+    <line x1="8" y1="4" x2="8" y2="28" stroke="#2C2822" strokeWidth="2" />
+  </svg>
+)
+
+const IconArchive = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="4" y="4" width="24" height="24" stroke="#2C2822" strokeWidth="2" />
+  </svg>
+)
+
+const IconSnowflake = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="12.5" y="1" width="7" height="7" rx="1" transform="rotate(45 16 4.5)" stroke="#2C2822" strokeWidth="2" />
+    <rect x="12.5" y="23" width="7" height="7" rx="1" transform="rotate(45 16 26.5)" stroke="#2C2822" strokeWidth="2" />
+    <rect x="1" y="12.5" width="7" height="7" rx="1" transform="rotate(45 4.5 16)" stroke="#2C2822" strokeWidth="2" />
+    <rect x="23" y="12.5" width="7" height="7" rx="1" transform="rotate(45 27.5 16)" stroke="#2C2822" strokeWidth="2" />
+    <rect x="12.5" y="12.5" width="7" height="7" rx="1" transform="rotate(45 16 16)" stroke="#2C2822" strokeWidth="2" />
+  </svg>
+)
+
+const IconUsers = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <circle cx="16" cy="11" r="4.5" stroke="#2C2822" strokeWidth="2" />
+    <path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="#2C2822" strokeWidth="2" />
+  </svg>
+)
+
+const QUOTES = [
+  {
+    text: '«Дьон-сэргэ туһугар олохсутун анаан туран үлэлээбит үлэҕит уонна дьоҥҥо оҥорбут үтүөлэргит олоҥхо дойдута Сунтаарым олохтоохторун өйдөрүгэр-санааларыгар үйэ-саас тухары үтүө өйдөбул буолан хаалыахтара»',
+    name: 'Акимов Александр Константинович',
+    role: 'Профессор, экономическай билим доктора',
+    avatar: avatar1,
+  },
+  {
+    text: '«Архыып докумуоннарын чинньийэн суруйбут, дакаастаабыт үлэтин түмүгэр, билигин Сунтаар улууһун дьоно-сэргэтэ төрүттэммит сылларын, күннэрин өрө көтөҕүллэн туран үөрүүлээхтик бырааһынньыктыыллар. Кини кэннигэр хаалларбыт сырдык кэриэһэ — күн сирин көрдөрбүт кинигэлэрэ, айымньылаах нэһилиэстибэтэ»',
+    name: 'Петров Пантелеймон Пантелеймонович',
+    role: 'Историческай наука кандидата, ИГИиПМНС билим аҕа үлэһитэ',
+    avatar: avatar2,
+  },
+  {
+    text: 'Здесь будет другой текст',
+    name: 'Юрганова Инна Игоревна',
+    role: 'Доктор исторических наук, ведущий научный сотрудник Центра истории религии и церкви',
+    avatar: avatar3,
+  },
+]
+
+const HERITAGE_CARDS = [
+  {
+    icon: <IconBook />,
+    title: 'Наследие краеведа',
+    text: 'Статьи, летописи, исследования об истории района, его учреждениях, храмах и выдающихся земляках',
+  },
+  {
+    icon: <IconFlag />,
+    title: 'Географ-историк',
+    text: 'Карты, атласы, административное устройство, трансформация границ и истории наслегов Сунтарского улуса',
+  },
+  {
+    icon: <IconArchive />,
+    title: 'Исследователь-демограф',
+    text: 'Статистические таблицы, статьи о демографии, архивные справки о национальных группах',
+  },
+  {
+    icon: <IconSnowflake />,
+    title: 'Символы муниципалитета',
+    text: 'Герб и флаг, учреждение памятных дней, история официальной символики и правители Сунтарского улуса',
+  },
+  {
+    icon: <IconUsers />,
+    title: 'Выстраивая команды',
+    text: 'Руководство секциями «Шаг в будущее», развитие архивного дела, совместные краеведческие проекты',
+  },
+]
+
+const BOOKS = [
+  { cover: book1, authors: 'Яковлев А.Е.', title: 'Напиши имя моё…', year: '2019' },
+  { cover: book2, authors: 'Яковлев А.Е., Кузьмина Н.К.', title: 'Сунтар от века к веку', year: '2014' },
+  { cover: book3, authors: 'Администрация МР «Сунтарский улус»', title: 'Сунтар в ракурсе Времени', year: '2014' },
+  { cover: book4, authors: 'Кузьмина Н.К., Чирикова Л.В.', title: 'Михаил Николаевич Тимофеев-Терешкин', year: '2008' },
+  { cover: book5, authors: 'Яковлев А.Е.', title: 'Улица, на которой я живу', year: '2022' },
+]
+
+function Hero() {
+  return (
+    <section className="hero">
+      <div className="hero__bg" style={{ backgroundImage: `url(${heroBg})` }} />
+      <div className="hero__gradient" />
+      <div className="hero__inner">
+        <img src={portrait} alt="Аркадий Егорович Яковлев" className="hero__portrait" />
+        <div className="hero__text">
+          <span className="hero__years">1976–2024</span>
+          <h1 className="hero__title">Напишите имя мое…</h1>
+          <p className="hero__desc">
+            Сайт памяти Аркадия Егоровича Яковлева — историка, географа, педагога, архивиста, краеведа и патриота
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function QuoteBanner() {
+  return (
+    <section className="quote-banner">
+      <svg className="quote-banner__icon" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path
+          d="M22 15c-6 3-10 9-10 16 0 5 3 8 7 8s6-3 6-7c0-3-2-5-5-5-1 0-2 0-2 0 0-4 3-8 8-10l-4-2zM42 15c-6 3-10 9-10 16 0 5 3 8 7 8s6-3 6-7c0-3-2-5-5-5-1 0-2 0-2 0 0-4 3-8 8-10l-4-2z"
+          fill="#2C2822"
+        />
+      </svg>
+      <div className="quote-banner__quote">
+        <p className="quote-banner__text">…я стал строчкой книги в твоих руках.</p>
+        <span className="quote-banner__author">— М. Волошин</span>
+      </div>
+    </section>
+  )
+}
+
+function Testimonials() {
+  const [active, setActive] = useState(0)
+  const pages = [QUOTES]
+  return (
+    <section className="testimonials">
+      <div className="testimonials__head">
+        <div>
+          <h2 className="section-title">Цитаты о Яковлеве</h2>
+          <p className="section-subtitle">
+            Воспоминания коллег, ученых и земляков о жизненном пути, научном наследии и вкладе А. Е. Яковлева
+          </p>
+        </div>
+        <div className="testimonials__arrows">
+          <button className="round-btn" aria-label="Предыдущие цитаты" onClick={() => setActive((a) => Math.max(a - 1, 0))}>
+            <ArrowIcon dir="left" />
+          </button>
+          <button className="round-btn" aria-label="Следующие цитаты" onClick={() => setActive((a) => Math.min(a + 1, pages.length - 1))}>
+            <ArrowIcon dir="right" />
+          </button>
+        </div>
+      </div>
+
+      <div className="testimonials__grid">
+        {QUOTES.map((q) => (
+          <article className="quote-card" key={q.name}>
+            <p className="quote-card__text">{q.text}</p>
+            <div className="quote-card__person">
+              <img src={q.avatar} alt={q.name} className="quote-card__avatar" />
+              <div>
+                <p className="quote-card__name">{q.name}</p>
+                <p className="quote-card__role">{q.role}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="testimonials__dots">
+        <span className="dot dot--active" />
+        <span className="dot" />
+      </div>
+    </section>
+  )
+}
+
+function Heritage() {
+  return (
+    <section className="heritage">
+      <div className="heritage__head">
+        <h2 className="section-title">Наследие Яковлева А.Е.</h2>
+        <p className="section-subtitle">Исследуйте ключевые направления научной, архивной и общественной деятельности автора</p>
+      </div>
+      <div className="heritage__grid">
+        {HERITAGE_CARDS.map((card) => (
+          <article className="heritage-card" key={card.title}>
+            <div className="heritage-card__icon">{card.icon}</div>
+            <div className="heritage-card__body">
+              <h3 className="heritage-card__title">{card.title}</h3>
+              <p className="heritage-card__text">{card.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Atlas() {
+  return (
+    <section className="atlas-wrap">
+      <div className="atlas">
+        <div className="atlas__text">
+          <div>
+            <h2 className="block-title">Интерактивный атлас Сунтарского улуса</h2>
+            <p className="block-desc">
+              Интерактивная карта наглядно показывает, как менялись административные границы, исчезали и появлялись наслеги в разные исторические эпохи
+            </p>
+          </div>
+          <Link to="/atlas" className="btn">Открыть Атлас</Link>
+        </div>
+        <Link to="/atlas" className="atlas__placeholder" aria-label="Открыть интерактивный атлас" />
+      </div>
+    </section>
+  )
+}
+
+function Publications() {
+  return (
+    <section className="publications">
+      <div className="publications__head">
+        <div>
+          <h2 className="section-title">Публикаторская деятельность</h2>
+          <p className="section-subtitle">
+            Полный список книг и статей, в которых автор выступал создателем, редактором, составителем или консультантом
+          </p>
+        </div>
+        <button className="btn btn--outline">Смотреть публикации</button>
+      </div>
+      <div className="publications__grid">
+        {BOOKS.map((b) => (
+          <article className="book-card" key={b.title}>
+            <img src={b.cover} alt={b.title} className="book-card__cover" />
+            <div className="book-card__body">
+              <p className="book-card__authors">{b.authors}</p>
+              <p className="book-card__title">{b.title}</p>
+              <p className="book-card__year">{b.year}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Gallery() {
+  return (
+    <section className="gallery">
+      <div className="gallery__text">
+        <h2 className="block-title">История жизни через фотографии</h2>
+        <p className="block-desc">Хроника жизни А. Е. Яковлева в лицах, событиях и памятных моментах</p>
+        <Link to="/gallery" className="btn">Открыть Галерею</Link>
+      </div>
+      <div className="gallery__collage">
+        <img src={gallery3} alt="Яковлев А.Е. на публичном мероприятии" className="collage collage--tall" />
+        <img src={gallery1} alt="Яковлев А.Е., портрет" className="collage collage--small" />
+        <img src={gallery2} alt="Яковлев А.Е. с коллегами" className="collage collage--wide" />
+        <img src={gallery4} alt="Яковлев А.Е. вручает награду" className="collage collage--medium" />
+      </div>
+    </section>
+  )
+}
+
+function Encyclopedia() {
+  return (
+    <section className="encyclopedia">
+      <div className="encyclopedia__head">
+        <div>
+          <h2 className="section-title">Энциклопедия района</h2>
+          <p className="section-subtitle">
+            Рыбатекст поможет дизайнеру, верстальщику, вебмастеру сгенерировать несколько абзацев более менее осмысленного текста рыбы на русском языке
+          </p>
+        </div>
+        <button className="btn">Открыть Атлас</button>
+      </div>
+      <div className="encyclopedia__grid">
+        <div className="encyclopedia__placeholder" />
+        <div className="encyclopedia__placeholder" />
+        <div className="encyclopedia__placeholder" />
+      </div>
+    </section>
+  )
+}
+
+export default function App() {
+  return (
+    <div className="page">
+      <div className="hero-wrapper">
+        <Header />
+        <Hero />
+      </div>
+      <main>
+        <QuoteBanner />
+        <Testimonials />
+        <Heritage />
+        <Atlas />
+        <Publications />
+        <Gallery />
+        <Encyclopedia />
+      </main>
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path="src/atlasData.js">
+// Данные Атласа: для каждого года — ДВА независимых вида карты:
+// external (внешние границы) и internal (внутреннее устройство).
+// Год может иметь один вид, оба сразу, или ни одного (тогда подставляется
+// серая заглушка — см. getAtlasView).
+//
+// Координаты путей заданы в единой системе SVG viewBox="0 0 1512 600",
+// которая совпадает с макетом Figma (по вертикали смещена на -120px,
+// т.к. в макете 0px — это верх страницы, а у нас шапка отрисовывается
+// отдельным блоком высотой 120px над картой).
+//
+// У территории можно (необязательно) указать `info` — тогда клик по
+// границе на карте откроет мини-модалку с этими данными. Если `info`
+// не указан — клик ничего не открывает.
+//
+// Пример добавления нового года/вида (свои d-пути на общем viewBox 1512x600):
+// 1850: {
+//   external: {
+//     title: 'Название административной единицы',
+//     period: '1850 гг.',
+//     territories: [
+//       {
+//         id: 'slug',
+//         name: 'Название улуса',
+//         color: '#RRGGBB',
+//         d: 'M ... Z',
+//         info: {                      // необязательно — без info модалка не откроется
+//           summary: 'Пара предложений описания территории.',
+//           facts: [
+//             { label: 'Площадь', value: '12 300 км²' },
+//             { label: 'Адм. центр', value: 'с. Название' },
+//           ],
+//         },
+//       },
+//     ],
+//   },
+//   internal: { ... }, // такая же структура, необязательно
+// }
+//
+// --- Вид со внешним SVG-файлом (svgUrl) ---
+// Такой вид не рисует пути вручную, а подгружает готовый SVG-файл — обычно
+// это один и тот же «мастер-файл» со ВСЕМИ возможными фрагментами территорий
+// (см. /maps/fragments/*.svg), в котором дизайнер один раз разметил границы
+// самых мелких неделимых кусочков и присвоил им стабильные id (frag-001,
+// frag-002, ...), никак не связанные с делением на районы конкретного года.
+//
+// В atlasData для года просто перечисляется, какие фрагменты в этом году
+// складываются в один район — если район составлен из нескольких кусочков,
+// значит на карте у них будет один и тот же color и один и тот же id района.
+// Компонент ExternalSvgMap сам красит нужные фрагменты и вешает на них
+// общий data-territory, так что клик/наведение работают на уровне района:
+//
+// 1850: {
+//   external: {
+//     title: 'Название',
+//     period: '1850 гг.',
+//     svgUrl: '/maps/fragments/base.svg', // один и тот же файл можно переиспользовать для разных лет
+//     territories: [
+//       {
+//         id: 'suntar-1850',           // синтетический id района — свой на каждый год
+//         name: 'Сунтарский улус',
+//         color: '#C68958',
+//         fragments: ['frag-014', 'frag-015', 'frag-016'], // район из трёх фрагментов файла
+//         info: { summary: '...', facts: [{ label: 'Округ', value: '...' }] },
+//       },
+//     ],
+//   },
+// }
+//
+// Если в каком-то году границы реально другие (не просто перегруппировка
+// фрагментов, а другая территория) — для него подключается свой отдельный
+// svgUrl со своим набором фрагментов; остальной код менять не нужно.
+
+export const YEARS = [1760, 1783, 1801, 1804, 1816, 1832, 1899, 1914, 1930, 1963, 1966, 1992, 2026]
+export const EXTERNAL_YEARS = [1760, 1899, 2026]
+export const INTERNAL_YEARS = [1760, 1783, 1801, 1804, 1816, 1832, 1899, 1914, 1930, 1963, 1966, 1992, 2026]
+
+const PLACEHOLDER_D =
+  'M 500,180 L 700,150 L 900,170 L 1000,260 L 980,380 L 900,470 L 750,510 L 600,480 L 500,400 L 460,300 Z'
+
+export const ATLAS_BY_YEAR = {
+  1760: {
+    internal: {
+      title: 'Верхневилюйское комиссарство (зимовье)', // TODO: заменить на реальное
+      period: '1760 гг.',
+      svgUrl: '/maps/main/2026.svg',
+      territories: [
+   
+        {
+          id: 'raion-02',
+          name: 'Район 2',
+          color: '#C3A6BA',
+          fragments: ['frag-002',],
+        },
+        {
+          id: 'raion-04',
+          name: 'Район 4',
+          color: '#87A4A8',
+          fragments: ['frag-005'],
+        },
+        {
+          id: 'raion-05',
+          name: 'Район 5',
+          color: '#D6CC70',
+          fragments: ['frag-006'],
+        },
+        {
+          id: 'raion-08',
+          name: 'Район 8',
+          color: '#956192',
+          fragments: ['frag-009',],
+        },
+        {
+          id: 'raion-09',
+          name: 'Район 9',
+          color: '#6B9194',
+          fragments: ['frag-010', 'frag-008', 'frag-007','frag-004','frag-001', 'frag-033' ],
+        },
+        {
+          id: 'raion-10',
+          name: 'Район 10',
+          color: '#9F9190',
+          fragments: ['frag-011'],
+        },
+        {
+          id: 'raion-11',
+          name: 'Район 11',
+          color: '#ABBEC1',
+          fragments: ['frag-012', 'frag-013', 'frag-020', 'frag-034', 'frag-035', 'frag-036', 'frag-024'],
+        },
+        {
+          id: 'raion-12',
+          name: 'Район 12',
+          color: '#ECAA6D',
+          fragments: ['frag-014'],
+        },
+        {
+          id: 'raion-13',
+          name: 'Район 13',
+          color: '#AC8681',
+          fragments: ['frag-015'],
+        },
+        {
+          id: 'raion-14',
+          name: 'Район 14',
+          color: '#DBB079',
+          fragments: ['frag-016', 'frag-017'],
+        },
+        {
+          id: 'raion-15',
+          name: 'Район 15',
+          color: '#446668',
+          fragments: ['frag-018', 'frag-019'],
+        },
+        {
+          id: 'raion-17',
+          name: 'Район 17',
+          color: '#BDB268',
+          fragments: ['frag-022', 'frag-023'],
+        },
+        {
+          id: 'raion-19',
+          name: 'Район 19',
+          color: '#BE9B47',
+          fragments: ['frag-025', 'frag-026', 'frag-003','frag-021'],
+        },
+        {
+          id: 'raion-20',
+          name: 'Район 20',
+          color: '#D16F52',
+          fragments: ['frag-027', 'frag-028'],
+        },
+        {
+          id: 'raion-21',
+          name: 'Район 21',
+          color: '#C7C4E2',
+          fragments: ['frag-029'],
+        },
+        {
+          id: 'raion-22',
+          name: 'Район 22',
+          color: '#B78DA4',
+          fragments: ['frag-030'],
+        },
+        {
+          id: 'raion-23',
+          name: 'Район 23',
+          color: '#87AB8F',
+          fragments: ['frag-031'],
+        },
+        {
+          id: 'raion-24',
+          name: 'Район 24',
+          color: '#B2A091',
+          fragments: ['frag-032'],
+        },
+        {
+          id: 'raion-25',
+          name: 'Район 25',
+          color: '#C68958',
+          fragments: ['frag-037', 'frag-038', 'frag-039', 'frag-040'],
+        },
+      ],
+    },
+    external: {
+      title: 'Верхневилюйское комиссарство (зимовье)',
+      period: '1760 гг.',
+      svgUrl: '/maps/external/1760.svg',
+      territories: [
+        {
+          id: '1760-external',
+          name: 'Верхневилюйское комиссарство (зимовье)',
+          info: {
+            summary: 'Улус Вилюйского округа...',
+            facts: [{ label: 'Округ', value: 'Вилюйский округ' }],
+          },
+        },
+      ],
+    },
+  },
+  1816: {
+    internal: {
+      title: 'Верхневилюйское комиссарство',
+      period: '1816 гг.',
+      territories: [
+        { id: 'хоринский', name: 'Хоринский', color: '#7696FF', d: 'M 1001,119 L 974,119 L 970,108 L 961,113 L 950,113 L 946,119 L 930,117 L 929,111 L 906,106 L 906,111 L 894,122 L 880,122 L 877,126 L 863,129 L 859,133 L 843,133 L 834,140 L 833,158 L 821,162 L 819,174 L 837,175 L 837,183 L 833,187 L 829,202 L 800,219 L 794,219 L 791,229 L 809,239 L 810,247 L 814,247 L 822,236 L 823,228 L 831,228 L 835,233 L 849,230 L 859,222 L 868,204 L 896,201 L 921,184 L 953,178 L 957,170 L 981,169 L 994,154 L 1001,151 L 1002,142 L 998,135 Z',
+          info: {
+            summary: 'Наслег в составе Верхневилюйского комиссарства, к северо-востоку от центральных родов. Название закрепилось за территорией расселения хоринских родов.',
+            facts: [
+              { label: 'Статус в 1816 г.', value: 'Наслег' },
+              { label: 'Соседние наслеги', value: 'I Бордонский, Кангаласский' },
+            ],
+          },
+        },
+        { id: 'iii-жарханский', name: 'III Жарханский', color: '#B1A43F', d: 'M 1027,120 L 997,126 L 1003,150 L 982,171 L 958,171 L 954,179 L 941,181 L 947,199 L 958,205 L 957,221 L 945,232 L 898,244 L 842,293 L 814,288 L 817,332 L 835,349 L 836,388 L 871,416 L 875,461 L 905,455 L 922,489 L 953,503 L 959,515 L 980,527 L 992,521 L 996,476 L 1005,471 L 998,432 L 1008,422 L 1009,410 L 992,407 L 991,398 L 1006,385 L 1008,368 L 1017,360 L 1019,324 L 1031,308 L 1036,265 L 1023,246 L 1009,244 L 1008,225 L 1016,214 L 1050,217 L 1076,210 L 1065,192 L 1057,141 Z',
+          info: {
+            summary: 'Один из трёх Жарханских наслегов — самый восточный и самый крупный по площади в составе комиссарства.',
+            facts: [
+              { label: 'Статус в 1816 г.', value: 'Наслег' },
+              { label: 'Родовая группа', value: 'Жарханский род, III ветвь' },
+            ],
+          },
+        },
+        { id: 'ii-жарханский', name: 'II Жарханский', color: '#B597BD', d: 'M 330,178 L 334,196 L 365,202 L 387,231 L 387,252 L 406,269 L 437,266 L 456,278 L 456,286 L 477,292 L 467,317 L 444,308 L 413,324 L 408,355 L 445,346 L 458,353 L 469,375 L 487,379 L 494,399 L 520,401 L 548,423 L 659,393 L 673,367 L 688,362 L 708,337 L 738,344 L 763,337 L 802,342 L 816,330 L 812,285 L 788,267 L 747,276 L 734,264 L 708,261 L 708,247 L 690,246 L 662,257 L 661,273 L 629,271 L 628,280 L 618,282 L 578,260 L 577,247 L 598,202 L 563,203 L 551,188 L 534,188 L 531,179 L 508,169 L 513,153 L 492,155 L 483,142 L 463,138 L 457,126 L 392,114 L 356,145 L 355,167 Z',
+          info: {
+            summary: 'Крупнейший по площади наслег комиссарства, занимал всю западную часть территории.',
+            facts: [
+              { label: 'Статус в 1816 г.', value: 'Наслег' },
+              { label: 'Родовая группа', value: 'Жарханский род, II ветвь' },
+            ],
+          },
+        },
+        { id: 'i-жарханский', name: 'I Жарханский', color: '#FFDD75', d: 'M 793,157 L 756,152 L 751,156 L 735,156 L 726,164 L 698,170 L 673,168 L 669,176 L 655,182 L 630,206 L 628,211 L 614,211 L 609,205 L 603,205 L 596,216 L 596,220 L 591,223 L 586,233 L 583,247 L 666,247 L 670,254 L 675,254 L 689,245 L 714,246 L 718,250 L 723,250 L 746,234 L 751,225 L 758,219 L 759,204 L 770,196 L 771,184 L 792,163 Z',
+          info: {
+            summary: 'Первый из трёх Жарханских наслегов, примыкает к Кангаласскому и Хоринскому наслегам на севере комиссарства.',
+            facts: [
+              { label: 'Статус в 1816 г.', value: 'Наслег' },
+              { label: 'Родовая группа', value: 'Жарханский род, I ветвь' },
+            ],
+          },
+        },
+        { id: 'ii-бордонский', name: 'II Бордонский', color: '#99FFB8', d: 'M 757,385 L 757,390 L 764,398 L 765,406 L 767,407 L 767,416 L 761,422 L 760,428 L 762,446 L 775,451 L 795,452 L 800,455 L 806,455 L 807,453 L 820,453 L 821,455 L 825,455 L 836,449 L 845,449 L 847,451 L 852,451 L 853,453 L 860,453 L 862,459 L 873,459 L 870,417 L 857,411 L 854,408 L 853,399 L 840,393 L 836,389 L 835,350 L 829,348 L 827,343 L 824,343 L 818,336 L 812,336 L 804,342 L 804,352 L 793,367 L 786,369 L 778,375 Z' },
+        { id: 'i-бордонский', name: 'I Бордонский', color: '#78C643', d: 'M 956,207 L 953,203 L 945,201 L 938,182 L 920,187 L 895,204 L 869,205 L 861,222 L 848,233 L 833,234 L 828,227 L 823,227 L 822,239 L 819,242 L 803,240 L 798,233 L 792,233 L 788,227 L 777,233 L 767,233 L 758,225 L 753,225 L 744,237 L 727,249 L 717,250 L 709,247 L 708,260 L 735,263 L 748,276 L 789,266 L 802,270 L 812,284 L 840,293 L 846,284 L 888,254 L 898,242 L 935,236 L 937,232 L 945,231 L 956,221 Z',
+          info: {
+            summary: 'Один из двух Бордонских наслегов, расположен в центральной части комиссарства.',
+            facts: [
+              { label: 'Статус в 1816 г.', value: 'Наслег' },
+              { label: 'Родовая группа', value: 'Бордонский род, I ветвь' },
+            ],
+          },
+        },
+        { id: 'нахарский', name: 'Нахарский', color: '#DDCCFF', d: 'M 752,373 L 736,372 L 712,384 L 708,388 L 698,388 L 692,393 L 691,409 L 683,417 L 683,425 L 680,428 L 678,443 L 672,452 L 641,483 L 641,492 L 649,501 L 652,509 L 656,513 L 671,512 L 681,518 L 681,530 L 684,533 L 691,532 L 693,527 L 700,527 L 707,519 L 707,498 L 710,495 L 710,488 L 715,483 L 729,479 L 732,476 L 733,470 L 750,468 L 755,465 L 760,456 L 761,420 L 767,414 L 767,409 L 764,406 L 762,398 L 754,389 Z' },
+        { id: 'кангаласский', name: 'Кангаласский', color: '#E79FA0', d: 'M 838,132 L 818,134 L 809,140 L 803,147 L 798,158 L 769,187 L 768,199 L 764,203 L 754,203 L 754,207 L 760,209 L 760,224 L 769,233 L 777,231 L 778,228 L 783,228 L 785,225 L 788,225 L 794,218 L 799,218 L 804,214 L 820,207 L 828,201 L 832,186 L 839,179 L 839,175 L 819,175 L 818,166 L 822,160 L 832,157 L 832,141 L 838,136 Z' },
+        { id: 'нерюктяйский', name: 'Нерюктяйский', color: '#CCEBFF', d: 'M 803,344 L 764,338 L 755,344 L 735,345 L 729,338 L 709,338 L 690,356 L 686,365 L 675,366 L 669,384 L 659,394 L 649,394 L 607,410 L 578,414 L 563,423 L 562,429 L 570,431 L 576,438 L 598,435 L 609,453 L 621,453 L 630,491 L 639,491 L 641,482 L 677,443 L 682,417 L 691,408 L 692,392 L 697,388 L 706,388 L 734,372 L 752,373 L 753,389 L 758,389 L 760,382 L 791,367 L 803,352 Z' },
+      ],
+    },
+  },
+  1899: {
+    external: {
+      title: 'Хочинский и Сунтарский улус Вилюйского округа',
+      period: '1899 гг.',
+      svgUrl: '/maps/external/1899.svg',
+      territories: [
+        { id: '1760-external-suntarski', name: 'Сунтарский улус', 
+          info: {
+            summary: 'Улус Вилюйского округа, выделившийся из более крупного административного деления к концу XIX века. Занимал восточную часть современного Сунтарского района.',
+            facts: [
+              { label: 'Округ', value: 'Вилюйский округ' },
+              { label: 'Статус в 1899 г.', value: 'Улус' },
+            ],
+          },
+        },
+        { id: '1760-external-hochinski', name: 'Хочинский улус', 
+          info: {
+            summary: 'Западный сосед Сунтарского улуса, занимал территорию по левобережью в верховьях бассейна. К середине XX века вошёл в состав укрупнённого Сунтарского района.',
+            facts: [
+              { label: 'Округ', value: 'Вилюйский округ' },
+              { label: 'Статус в 1899 г.', value: 'Улус' },
+            ],
+          },
+        },
+      ],
+    },
+  },
+  1914: {
+    internal: {
+      title: 'Хочинский и Сунтарский улус Вилюйского округа',
+      period: '1914 гг.',
+      territories: [
+        { id: 'меитский', name: 'Меитский', color: '#97AEBC', d: 'M 356,145.0 L 350,198.0 L 364,201.0 L 370,215.0 L 387,231.0 L 388,254.0 L 396,254.0 L 406,269.0 L 437,266.0 L 456,278.0 L 456,286.0 L 477,292.0 L 477,303.0 L 467,317.0 L 444,308.0 L 438,316.0 L 426,316.0 L 413,324.0 L 409,356.0 L 425,356.0 L 437,346.0 L 445,346.0 L 458,353.0 L 469,375.0 L 487,379.0 L 494,399.0 L 520,401.0 L 526,412.0 L 544,417.0 L 548,423.0 L 561,423.0 L 580,412.0 L 660,393.0 L 673,367.0 L 688,362.0 L 702,343.0 L 688,323.0 L 627,288.0 L 625,282.0 L 577,259.0 L 577,248.0 L 599,211.0 L 598,202.0 L 563,203.0 L 551,188.0 L 534,188.0 L 531,179.0 L 514,176.0 L 509,170.0 L 508,158.0 L 514,153.0 L 492,155.0 L 483,149.0 L 483,142.0 L 463,138.0 L 457,126.0 L 396,114.0 L 367,135.0 L 363,144.0 Z',
+          info: {
+            summary: 'Крупнейший по площади наслег Верхневилюйского комиссарства к 1914 году, занимал всю западную часть территории.',
+            facts: [
+              { label: 'Статус в 1914 г.', value: 'Наслег' },
+              { label: 'Родовая группа', value: 'Меитский род' },
+            ],
+          } },
+        { id: 'кокоринский', name: 'Кокоринский', color: '#97AEBC', d: 'M 876,157.0 L 993,157.0 L 994,154.0 L 999,154.0 L 1001,151.0 L 1002,142.0 L 1000,141.0 L 1000,138.0 L 998,135.0 L 998,125.0 L 1001,124.0 L 1001,120.0 L 975,120.0 L 972,116.0 L 972,111.0 L 970,108.0 L 966,108.0 L 961,113.0 L 951,113.0 L 948,115.0 L 948,117.0 L 946,119.0 L 938,119.0 L 937,117.0 L 930,117.0 L 929,112.0 L 925,112.0 L 924,110.0 L 917,110.0 L 914,106.0 L 909,106.0 L 907,107.0 L 907,111.0 L 904,112.0 L 899,117.0 L 897,117.0 L 894,122.0 L 882,123.0 L 878,132.0 L 878,150.0 L 876,153.0 Z' },
+        { id: 'сунтарское-сельское-общество', name: 'Сунтарское сельское общество', color: '#FE968B', d: 'M 1057,141.0 L 1028,125.0 L 1027,120.0 L 1008,120.0 L 997,126.0 L 1002,153.0 L 996,154.0 L 981,171.0 L 957,171.0 L 954,179.0 L 942,181.0 L 943,193.0 L 958,205.0 L 957,221.0 L 936,237.0 L 898,244.0 L 888,256.0 L 848,284.0 L 841,294.0 L 816,286.0 L 813,296.0 L 817,301.0 L 817,328.0 L 846,320.0 L 850,333.0 L 859,336.0 L 870,352.0 L 886,354.0 L 906,350.0 L 911,363.0 L 924,362.0 L 941,378.0 L 1008,378.0 L 1008,368.0 L 1018,358.0 L 1019,324.0 L 1031,308.0 L 1032,276.0 L 1036,265.0 L 1023,246.0 L 1009,244.0 L 1008,225.0 L 1016,214.0 L 1026,214.0 L 1029,218.0 L 1050,217.0 L 1063,210.0 L 1076,210.0 L 1065,192.0 L 1062,153.0 Z',
+          info: {
+            summary: 'К 1914 году часть наслегов была объединена в Сунтарское сельское общество — административную единицу нового типа, пришедшую на смену родовому делению.',
+            facts: [
+              { label: 'Статус в 1914 г.', value: 'Сельское общество' },
+            ],
+          } },
+        { id: 'хаданский', name: 'Хаданский', color: '#B1A33F', d: 'M 839,321.0 L 838,328.0 L 829,329.0 L 829,338.0 L 839,340.0 L 839,348.0 L 836,351.0 L 836,388.0 L 855,399.0 L 856,408.0 L 871,416.0 L 875,461.0 L 886,461.0 L 894,455.0 L 905,455.0 L 918,476.0 L 922,489.0 L 933,493.0 L 939,500.0 L 951,502.0 L 957,507.0 L 960,516.0 L 968,518.0 L 980,527.0 L 985,527.0 L 992,521.0 L 992,514.0 L 996,510.0 L 992,502.0 L 996,476.0 L 1005,471.0 L 998,432.0 L 1004,428.0 L 1009,417.0 L 1007,408.0 L 992,406.0 L 992,397.0 L 1006,385.0 L 1007,379.0 L 940,379.0 L 922,362.0 L 907,363.0 L 904,349.0 L 900,349.0 L 897,353.0 L 868,354.0 L 857,338.0 L 847,333.0 L 846,322.0 Z',
+          info: {
+            summary: 'Наслег в юго-восточной части комиссарства, сохранял родовое название на протяжении XIX века.',
+            facts: [
+              { label: 'Статус в 1914 г.', value: 'Наслег' },
+              { label: 'Родовая группа', value: 'Хаданский род' },
+            ],
+          } },
+        { id: 'нахарский', name: 'Нахарский', color: '#DDCCFE', d: 'M 752,373.0 L 736,372.0 L 725,379.0 L 712,384.0 L 708,388.0 L 698,388.0 L 691,395.0 L 691,409.0 L 682,419.0 L 678,443.0 L 673,448.0 L 672,452.0 L 663,459.0 L 658,467.0 L 653,470.0 L 641,483.0 L 641,492.0 L 649,501.0 L 652,509.0 L 656,513.0 L 671,512.0 L 678,515.0 L 681,518.0 L 681,530.0 L 684,533.0 L 691,532.0 L 693,527.0 L 700,527.0 L 707,519.0 L 707,498.0 L 710,495.0 L 710,488.0 L 715,483.0 L 729,479.0 L 732,476.0 L 733,470.0 L 750,468.0 L 755,465.0 L 755,462.0 L 760,456.0 L 761,420.0 L 767,414.0 L 767,409.0 L 764,406.0 L 762,398.0 L 754,389.0 Z' },
+        { id: 'i-бордонский', name: 'I Бордонский', color: '#78C543', d: 'M 956,207.0 L 953,203.0 L 945,201.0 L 940,193.0 L 940,185.0 L 938,182.0 L 920,187.0 L 910,196.0 L 895,204.0 L 869,205.0 L 860,223.0 L 852,226.0 L 848,233.0 L 833,234.0 L 828,227.0 L 823,227.0 L 822,239.0 L 819,242.0 L 798,239.0 L 788,246.0 L 770,244.0 L 769,235.0 L 758,225.0 L 753,225.0 L 744,237.0 L 727,249.0 L 717,250.0 L 714,247.0 L 709,247.0 L 708,260.0 L 725,260.0 L 735,263.0 L 748,276.0 L 754,276.0 L 781,266.0 L 789,266.0 L 802,270.0 L 804,276.0 L 813,285.0 L 821,285.0 L 834,293.0 L 840,293.0 L 847,283.0 L 852,282.0 L 871,265.0 L 888,254.0 L 898,242.0 L 933,236.0 L 937,232.0 L 945,231.0 L 955,221.0 Z' },
+        { id: 'i-нерюктяйский', name: 'I Нерюктяйский', color: '#CCEBFE', d: 'M 751,346.0 L 734,345.0 L 729,341.0 L 729,338.0 L 709,338.0 L 690,356.0 L 686,365.0 L 675,366.0 L 674,371.0 L 670,375.0 L 669,384.0 L 659,394.0 L 650,394.0 L 647,397.0 L 636,398.0 L 607,410.0 L 578,414.0 L 563,423.0 L 562,429.0 L 570,431.0 L 572,436.0 L 576,438.0 L 583,438.0 L 587,435.0 L 598,435.0 L 602,445.0 L 609,453.0 L 621,453.0 L 622,462.0 L 626,465.0 L 630,491.0 L 639,491.0 L 641,482.0 L 671,452.0 L 671,449.0 L 677,443.0 L 682,418.0 L 691,408.0 L 690,395.0 L 697,388.0 L 706,388.0 L 734,372.0 L 750,372.0 L 752,364.0 Z' },
+        { id: 'ii-жарханский', name: 'II Жарханский', color: '#B597BC', d: 'M 627,280.0 L 628,286.0 L 690,322.0 L 697,338.0 L 734,335.0 L 740,326.0 L 745,325.0 L 754,317.0 L 757,310.0 L 769,309.0 L 780,303.0 L 790,302.0 L 810,288.0 L 809,282.0 L 802,276.0 L 801,271.0 L 783,267.0 L 756,277.0 L 748,277.0 L 736,265.0 L 726,262.0 L 708,261.0 L 708,247.0 L 690,246.0 L 671,257.0 L 662,257.0 L 661,273.0 L 630,271.0 Z' },
+        { id: 'ii-бордонский', name: 'II Бордонский', color: '#99FEB8', d: 'M 757,385.0 L 757,390.0 L 764,398.0 L 765,405.0 L 767,407.0 L 767,416.0 L 761,422.0 L 760,428.0 L 762,446.0 L 774,451.0 L 795,452.0 L 802,456.0 L 806,456.0 L 807,453.0 L 820,453.0 L 821,455.0 L 826,455.0 L 836,449.0 L 845,449.0 L 847,451.0 L 852,451.0 L 853,453.0 L 860,453.0 L 862,459.0 L 873,459.0 L 870,417.0 L 857,411.0 L 854,408.0 L 852,398.0 L 843,395.0 L 835,389.0 L 836,363.0 L 834,360.0 L 834,350.0 L 829,348.0 L 827,344.0 L 824,343.0 L 818,336.0 L 812,336.0 L 804,342.0 L 804,352.0 L 793,367.0 L 786,369.0 L 778,375.0 Z' },
+        { id: 'кугдарский', name: 'Кугдарский', color: '#DFC36C', d: 'M 784,155.0 L 755,153.0 L 751,156.0 L 736,156.0 L 724,165.0 L 718,165.0 L 708,169.0 L 689,171.0 L 673,169.0 L 669,176.0 L 655,182.0 L 628,211.0 L 614,211.0 L 609,205.0 L 602,205.0 L 596,216.0 L 596,220.0 L 591,223.0 L 586,233.0 L 583,247.0 L 665,247.0 L 665,242.0 L 661,242.0 L 657,238.0 L 657,229.0 L 664,223.0 L 673,221.0 L 675,216.0 L 690,207.0 L 698,207.0 L 703,204.0 L 708,196.0 L 720,195.0 L 720,191.0 L 727,188.0 L 731,183.0 L 747,183.0 L 747,169.0 L 752,164.0 L 781,163.0 L 784,160.0 Z' },
+        { id: 'хоринский', name: 'Хоринский', color: '#7696FE', d: 'M 791,228.0 L 796,234.0 L 800,234.0 L 803,238.0 L 809,239.0 L 811,247.0 L 815,247.0 L 817,241.0 L 822,235.0 L 823,227.0 L 831,227.0 L 835,233.0 L 849,230.0 L 851,225.0 L 856,225.0 L 856,223.0 L 859,222.0 L 862,213.0 L 868,204.0 L 881,201.0 L 896,201.0 L 914,191.0 L 921,184.0 L 930,183.0 L 933,180.0 L 947,180.0 L 953,178.0 L 957,170.0 L 979,170.0 L 988,163.0 L 988,158.0 L 872,158.0 L 866,163.0 L 861,175.0 L 839,180.0 L 833,187.0 L 829,202.0 L 799,219.0 L 794,219.0 L 791,223.0 Z' },
+        { id: 'тюбяйский', name: 'Тюбяйский', color: '#64A6D3', d: 'M 743,186.0 L 739,182.0 L 731,183.0 L 731,186.0 L 728,189.0 L 723,189.0 L 721,191.0 L 721,195.0 L 720,196.0 L 708,197.0 L 707,202.0 L 701,204.0 L 700,207.0 L 694,207.0 L 691,208.0 L 689,211.0 L 685,213.0 L 678,214.0 L 678,217.0 L 674,219.0 L 673,223.0 L 666,224.0 L 663,227.0 L 660,228.0 L 658,230.0 L 658,237.0 L 661,241.0 L 665,241.0 L 667,243.0 L 667,248.0 L 670,254.0 L 675,254.0 L 689,245.0 L 714,246.0 L 718,250.0 L 723,250.0 L 742,237.0 L 747,232.0 L 752,223.0 L 757,220.0 L 759,217.0 L 759,212.0 L 758,211.0 L 748,208.0 L 744,205.0 L 743,203.0 L 743,193.0 L 744,192.0 Z' },
+        { id: 'торбоховский', name: 'Торбоховский', color: '#F5F09A', d: 'M 812,291.0 L 805,292.0 L 798,299.0 L 794,300.0 L 791,303.0 L 781,304.0 L 771,310.0 L 759,310.0 L 757,312.0 L 757,314.0 L 755,318.0 L 751,322.0 L 744,327.0 L 739,328.0 L 737,330.0 L 737,333.0 L 735,336.0 L 731,336.0 L 731,341.0 L 734,343.0 L 737,343.0 L 738,344.0 L 752,344.0 L 753,343.0 L 755,343.0 L 763,337.0 L 776,337.0 L 779,340.0 L 783,340.0 L 786,342.0 L 803,342.0 L 811,336.0 L 816,330.0 L 816,324.0 L 814,321.0 L 814,313.0 L 817,308.0 L 817,304.0 L 812,297.0 Z' },
+        { id: 'кангаласский', name: 'Кангаласский', color: '#8DD0DF', d: 'M 840,175.0 L 813,175.0 L 812,176.0 L 808,176.0 L 803,181.0 L 798,188.0 L 795,194.0 L 795,199.0 L 792,201.0 L 784,201.0 L 780,203.0 L 779,205.0 L 771,205.0 L 769,203.0 L 753,204.0 L 753,208.0 L 759,211.0 L 759,224.0 L 760,224.0 L 769,233.0 L 773,233.0 L 777,231.0 L 778,228.0 L 791,228.0 L 791,222.0 L 794,219.0 L 799,218.0 L 803,215.0 L 807,214.0 L 812,210.0 L 814,210.0 L 828,202.0 L 832,190.0 L 832,187.0 L 833,185.0 L 839,179.0 L 840,179.0 Z' },
+        { id: 'омотский', name: 'Омотский', color: '#FFF876', d: 'M 877,127.0 L 872,127.0 L 870,129.0 L 864,129.0 L 859,133.0 L 843,133.0 L 836,139.0 L 835,139.0 L 834,140.0 L 834,150.0 L 833,151.0 L 833,158.0 L 829,161.0 L 823,161.0 L 821,163.0 L 820,165.0 L 820,169.0 L 819,170.0 L 819,174.0 L 859,174.0 L 861,173.0 L 861,169.0 L 863,168.0 L 864,166.0 L 864,162.0 L 865,161.0 L 867,161.0 L 871,157.0 L 871,156.0 L 874,154.0 L 876,150.0 L 876,145.0 L 877,144.0 Z' },
+      ],
+    },
+  },
+  // Заготовка сгенерирована из присланного 2026.svg: цвета фрагментов в
+  // исходном файле уже совпадали по группам, эта разбивка — просто их
+  // текущая группировка. Названия районов и id — TODO, замените на реальные,
+  // fragments менять не нужно, если геометрия не поменяется.
+  2026: {
+    external: {
+      title: 'Сунтарский улус (уточнить название)', // TODO: заменить на реальное
+      period: '2026 гг.',
+      svgUrl: '/maps/main/2026.svg',
+      territories: [
+        {
+          id: 'raion-01', // TODO: заменить на осмысленный slug
+          name: 'Район 1', // TODO: реальное название
+          color: '#779DBF',
+          fragments: ['frag-001', 'frag-033'],
+          info: {
+            summary: 'Крупнейший по площади наслег Верхневилюйского комиссарства к 1914 году, занимал всю западную часть территории.',
+            facts: [
+              { label: 'Статус в 1914 г.', value: 'Наслег' },
+              { label: 'Родовая группа', value: 'Меитский род' },
+            ],
+          }, // при желании
+        },
+        {
+          id: 'raion-02',
+          name: 'Район 2',
+          color: '#C3A6BA',
+          fragments: ['frag-002', 'frag-003'],
+        },
+        {
+          id: 'raion-03',
+          name: 'Район 3',
+          color: '#786980',
+          fragments: ['frag-004'],
+        },
+        {
+          id: 'raion-04',
+          name: 'Район 4',
+          color: '#87A4A8',
+          fragments: ['frag-005'],
+        },
+        {
+          id: 'raion-05',
+          name: 'Район 5',
+          color: '#D6CC70',
+          fragments: ['frag-006'],
+        },
+        {
+          id: 'raion-06',
+          name: 'Район 6',
+          color: '#DF8780',
+          fragments: ['frag-007'],
+        },
+        {
+          id: 'raion-07',
+          name: 'Район 7',
+          color: '#E3AE60',
+          fragments: ['frag-008'],
+        },
+        {
+          id: 'raion-08',
+          name: 'Район 8',
+          color: '#956192',
+          fragments: ['frag-009'],
+        },
+        {
+          id: 'raion-09',
+          name: 'Район 9',
+          color: '#6B9194',
+          fragments: ['frag-010'],
+        },
+        {
+          id: 'raion-10',
+          name: 'Район 10',
+          color: '#9F9190',
+          fragments: ['frag-011'],
+        },
+        {
+          id: 'raion-11',
+          name: 'Район 11',
+          color: '#ABBEC1',
+          fragments: ['frag-012', 'frag-013', 'frag-020', 'frag-034', 'frag-035', 'frag-036'],
+        },
+        {
+          id: 'raion-12',
+          name: 'Район 12',
+          color: '#ECAA6D',
+          fragments: ['frag-014'],
+        },
+        {
+          id: 'raion-13',
+          name: 'Район 13',
+          color: '#AC8681',
+          fragments: ['frag-015'],
+        },
+        {
+          id: 'raion-14',
+          name: 'Район 14',
+          color: '#DBB079',
+          fragments: ['frag-016', 'frag-017'],
+        },
+        {
+          id: 'raion-15',
+          name: 'Район 15',
+          color: '#446668',
+          fragments: ['frag-018', 'frag-019'],
+        },
+        {
+          id: 'raion-16',
+          name: 'Район 16',
+          color: '#E7978C',
+          fragments: ['frag-021'],
+        },
+        {
+          id: 'raion-17',
+          name: 'Район 17',
+          color: '#BDB268',
+          fragments: ['frag-022', 'frag-023'],
+        },
+        {
+          id: 'raion-18',
+          name: 'Район 18',
+          color: '#90BB81',
+          fragments: ['frag-024'],
+        },
+        {
+          id: 'raion-19',
+          name: 'Район 19',
+          color: '#BE9B47',
+          fragments: ['frag-025', 'frag-026'],
+        },
+        {
+          id: 'raion-20',
+          name: 'Район 20',
+          color: '#D16F52',
+          fragments: ['frag-027', 'frag-028'],
+        },
+        {
+          id: 'raion-21',
+          name: 'Район 21',
+          color: '#C7C4E2',
+          fragments: ['frag-029'],
+        },
+        {
+          id: 'raion-22',
+          name: 'Район 22',
+          color: '#B78DA4',
+          fragments: ['frag-030'],
+        },
+        {
+          id: 'raion-23',
+          name: 'Район 23',
+          color: '#87AB8F',
+          fragments: ['frag-031'],
+        },
+        {
+          id: 'raion-24',
+          name: 'Район 24',
+          color: '#B2A091',
+          fragments: ['frag-032'],
+        },
+        {
+          id: 'raion-25',
+          name: 'Район 25',
+          color: '#C68958',
+          fragments: ['frag-037', 'frag-038', 'frag-039', 'frag-040'],
+        },
+      ],
+    },
+  },
+}
+
+// Возвращает вид карты (external/internal) для конкретного года.
+// Если реальных данных для этого сочетания год+вид нет — отдаёт
+// заглушку с флагом placeholder:true, чтобы страница не ломалась.
+export function getAtlasView(year, mode) {
+  const yearEntry = ATLAS_BY_YEAR[year]
+  const view = yearEntry?.[mode]
+  if (view) return { ...view, mode, placeholder: false }
+
+  return {
+    title: 'Границы уточняются',
+    period: `${year} гг.`,
+    mode,
+    territories: [
+      { id: `placeholder-${year}-${mode}`, name: 'Данные для этого вида ещё не оцифрованы', color: '#DCD7CF', d: PLACEHOLDER_D },
+    ],
+    placeholder: true,
+  }
+}
+
+// Какие виды вообще доступны для года (нужно, чтобы понимать,
+// стоит ли предлагать переключатель, а не только для рендера).
+export function getAvailableModes(year) {
+  const yearEntry = ATLAS_BY_YEAR[year] || {}
+  return {
+    external: Boolean(yearEntry.external),
+    internal: Boolean(yearEntry.internal),
+  }
+}
+</file>
+
+<file path="src/AtlasPage.jsx">
+import { useMemo, useRef, useState, useCallback, useEffect } from 'react'
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js'
+
+// Вспомогательные функции для расчета шкалы на основе переданного массива годов
+function yearIndexToPercent(index, yearsList) {
+  if (yearsList.length <= 1) return 0
+  return (index / (yearsList.length - 1)) * 100
+}
+
+function yearToPercent(year, yearsList) {
+  const idx = yearsList.indexOf(year)
+  if (idx !== -1) return yearIndexToPercent(idx, yearsList)
+  let lo = 0
+  while (lo < yearsList.length - 1 && yearsList[lo + 1] < year) lo++
+  const hi = Math.min(lo + 1, yearsList.length - 1)
+  const [y0, y1] = [yearsList[lo], yearsList[hi]]
+  const ratio = y1 === y0 ? 0 : (year - y0) / (y1 - y0)
+  return yearIndexToPercent(lo, yearsList) + ratio * (yearIndexToPercent(hi, yearsList) - yearIndexToPercent(lo, yearsList))
+}
+
+function percentToYear(percent, yearsList) {
+  if (yearsList.length === 0) return 0
+  if (yearsList.length === 1) return yearsList[0]
+  const idx = (percent / 100) * (yearsList.length - 1)
+  const lo = Math.max(0, Math.min(yearsList.length - 1, Math.floor(idx)))
+  const hi = Math.min(yearsList.length - 1, lo + 1)
+  const frac = idx - lo
+  return yearsList[lo] + frac * (yearsList[hi] - yearsList[lo])
+}
+
+function nearestYear(year, yearsList) {
+  if (!yearsList || yearsList.length === 0) return year
+  return yearsList.reduce((best, y) => (Math.abs(y - year) < Math.abs(best - year) ? y : best), yearsList[0])
+}
+
+function buildMinorTicks(yearsList) {
+  const ticks = []
+  for (let i = 0; i < yearsList.length - 1; i++) {
+    const span = yearsList[i + 1] - yearsList[i]
+    const count = Math.min(6, Math.max(1, Math.round(span / 10)))
+    const p0 = yearIndexToPercent(i, yearsList)
+    const p1 = yearIndexToPercent(i + 1, yearsList)
+    for (let j = 1; j <= count; j++) {
+      ticks.push({ key: `${yearsList[i]}-${j}`, percent: p0 + ((p1 - p0) * j) / (count + 1) })
+    }
+  }
+  return ticks
+}
+
+const PlusIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M10 4v12M4 10h12" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+)
+const MinusIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M4 10h12" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+)
+const CloseIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <path d="M4 4l10 10M14 4L4 14" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+)
+
+function TerritoryModal({ territory, onClose }) {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (territory) {
+      const id = requestAnimationFrame(() => setOpen(true))
+      return () => cancelAnimationFrame(id)
+    }
+    setOpen(false)
+  }, [territory])
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  if (!territory) return null
+
+  return (
+    <>
+      <div
+        className={`territory-modal__backdrop ${open ? 'territory-modal__backdrop--open' : ''}`}
+        onClick={onClose}
+      />
+      <aside className={`territory-modal ${open ? 'territory-modal--open' : ''}`} role="dialog" aria-label={territory.name}>
+        <button className="territory-modal__close" onClick={onClose} aria-label="Закрыть">
+          <CloseIcon />
+        </button>
+        {territory.color && <div className="territory-modal__swatch" style={{ background: territory.color }} />}
+        <h3 className="territory-modal__title">{territory.name}</h3>
+        {territory.info?.summary && (
+          <p className="territory-modal__summary">{territory.info.summary}</p>
+        )}
+        {territory.info?.facts?.length > 0 && (
+          <dl className="territory-modal__facts">
+            {territory.info.facts.map((f) => (
+              <div className="territory-modal__fact" key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </aside>
+    </>
+  )
+}
+
+// --- Позиционирование маркера-подсказки на карте (общее для обоих режимов) ---
+//
+// Постоянных подписей на карте больше нет вообще: имя района появляется
+// только двумя способами — (1) в облачке у курсора при наведении прямо на
+// карту, (2) в виде булавки с названием, когда наводят на строку в легенде
+// слева (курсор в этот момент стоит не на карте, поэтому нужно показать,
+// где именно искать район). Ниже — только вычисление центра фигуры для
+// этой булавки.
+
+// Считает bbox по строке d (без реального парсинга кривых — берёт крайние
+// числа координат; для путей на M/L-командах этого достаточно).
+function getDBoundingBox(d) {
+  const nums = d.match(/-?\d+\.?\d*/g)?.map(Number) || []
+  const xs = nums.filter((_, i) => i % 2 === 0)
+  const ys = nums.filter((_, i) => i % 2 === 1)
+  if (!xs.length || !ys.length) return null
+  const minX = Math.min(...xs), maxX = Math.max(...xs)
+  const minY = Math.min(...ys), maxY = Math.max(...ys)
+  return { cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, width: maxX - minX, height: maxY - minY }
+}
+
+// Считает объединённый bbox набора реальных SVG-элементов (для внешних
+// файлов, где район может состоять из нескольких фрагментов).
+function getElementsBoundingBox(elements) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+  elements.forEach((el) => {
+    try {
+      const b = el.getBBox()
+      minX = Math.min(minX, b.x)
+      minY = Math.min(minY, b.y)
+      maxX = Math.max(maxX, b.x + b.width)
+      maxY = Math.max(maxY, b.y + b.height)
+    } catch {
+      // элемент ещё не отрисован — пропускаем
+    }
+  })
+  if (minX === Infinity) return null
+  return { cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, width: maxX - minX, height: maxY - minY }
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg'
+
+// Внешние SVG теперь — это «мастер-файл» со всеми возможными фрагментами
+// территорий (один и тот же файл может использоваться для нескольких годов).
+// У каждого фрагмента в файле есть свой стабильный id (frag-001, frag-002...),
+// никак не привязанный к делению на районы в конкретном году.
+//
+// Какие фрагменты в этом году образуют один район — описывается в
+// atlasData.js через territory.fragments: ['frag-001', 'frag-002', ...].
+// Компонент на лету:
+//   1) красит перечисленные фрагменты в territory.color;
+//   2) помечает их атрибутом data-territory="<id района>", чтобы клик
+//      и наведение работали на уровне района, а не отдельного фрагмента.
+function ExternalSvgMap({ url, zoom, territories, hoveredId, hoverSource, onHoverChange, onSelectTerritory }) {
+  const [svgXml, setSvgXml] = useState('')
+  const [loading, setLoading] = useState(true)
+  const containerRef = useRef(null)
+  const territoryBoxesRef = useRef(new Map()) // territoryId -> { cx, cy }
+  const markerRef = useRef(null) // { group, circle, text, radius }
+
+  useEffect(() => {
+    let active = true
+    setLoading(true)
+    fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`SVG not found: ${res.status}`)
+        return res.text()
+      })
+      .then((text) => {
+        if (active) {
+          setSvgXml(text)
+          setLoading(false)
+        }
+      })
+      .catch((err) => {
+        console.error(err)
+        if (active) setLoading(false)
+      })
+    return () => { active = false }
+  }, [url])
+
+  // Красим фрагменты текущего года, группируем их по district id и считаем
+  // центр каждого района (нужен только для булавки-маркера при наведении
+  // на легенду — постоянных подписей на карте больше нет). Поддерживаются
+  // оба паттерна:
+  //  1) territory.fragments — новый способ: список id фрагментов
+  //     мастер-файла, которые в этом году образуют один район.
+  //  2) без fragments — старый способ: файл уже содержит элемент с
+  //     id === territory.id (дизайнер сам разметил и покрасил конкретный
+  //     год), просто помечаем его для клика/наведения. color в этом
+  //     случае можно не указывать — тогда берётся заливка прямо из файла.
+  useEffect(() => {
+    const root = containerRef.current
+    if (!root || !svgXml) return
+    const svgEl = root.querySelector('svg')
+    if (!svgEl) return
+
+    // Сброс разметки предыдущего года на этом же DOM-дереве
+    root.querySelectorAll('[data-territory]').forEach((el) => {
+      el.removeAttribute('data-territory')
+      el.style.fill = ''
+    })
+
+    let markerLayer = svgEl.querySelector(':scope > .atlas-marker-layer')
+    if (!markerLayer) {
+      markerLayer = document.createElementNS(SVG_NS, 'g')
+      markerLayer.setAttribute('class', 'atlas-marker-layer')
+      svgEl.appendChild(markerLayer)
+    }
+    markerLayer.innerHTML = ''
+
+    const viewBox = svgEl.viewBox?.baseVal
+    const viewBoxMinSide = viewBox && viewBox.width && viewBox.height
+      ? Math.min(viewBox.width, viewBox.height)
+      : 600
+
+    // Создаём один переиспользуемый узел маркера — им управляет отдельный
+    // эффект ниже (просто двигает его и переключает видимость).
+    const group = document.createElementNS(SVG_NS, 'g')
+    group.setAttribute('class', 'atlas-map__marker')
+    group.style.display = 'none'
+    const radius = viewBoxMinSide * 0.012
+    const circle = document.createElementNS(SVG_NS, 'circle')
+    circle.setAttribute('r', radius)
+    circle.setAttribute('class', 'atlas-map__marker-dot')
+    const text = document.createElementNS(SVG_NS, 'text')
+    text.setAttribute('text-anchor', 'middle')
+    text.setAttribute('paint-order', 'stroke')
+    text.setAttribute('class', 'atlas-map__marker-label')
+    text.style.fontSize = `${viewBoxMinSide * 0.022}px`
+    group.appendChild(circle)
+    group.appendChild(text)
+    markerLayer.appendChild(group)
+    markerRef.current = { group, circle, text, radius }
+
+    territoryBoxesRef.current = new Map()
+
+    territories?.forEach((territory) => {
+      const hasFragments = territory.fragments && territory.fragments.length > 0
+      const fragIds = hasFragments ? territory.fragments : [territory.id]
+
+      const matchedEls = []
+      fragIds.forEach((fragId) => {
+        const el = root.querySelector(`#${CSS.escape(fragId)}`)
+        if (!el) {
+          // Для старого паттерна (без fragments) отсутствие элемента —
+          // норма для территорий, у которых на этот год просто нет
+          // геометрии в файле; предупреждаем только когда fragments
+          // заданы явно и явно на них рассчитывали.
+          if (hasFragments) {
+            console.warn(`Атлас: фрагмент "${fragId}" не найден в ${url} (район «${territory.name}»)`)
+          }
+          return
+        }
+        el.setAttribute('data-territory', territory.id)
+        // Красим, только если цвет явно задан в конфиге — иначе оставляем
+        // заливку, которая уже зашита дизайнером в сам SVG-файл.
+        if (territory.color) el.style.fill = territory.color
+        matchedEls.push(el)
+      })
+
+      if (matchedEls.length === 0) return
+      const box = getElementsBoundingBox(matchedEls)
+      if (box) territoryBoxesRef.current.set(territory.id, box)
+    })
+  }, [svgXml, territories, url])
+
+  // Приглушаем остальные фрагменты при наведении (курсор на карте ИЛИ на
+  // строке легенды — в обоих случаях полезно видеть, где район) и отдельно
+  // показываем булавку с названием, но только когда наводят на легенду:
+  // если курсор и так стоит на самой карте, он уже указывает на район.
+  useEffect(() => {
+    const root = containerRef.current
+    if (!root) return
+    root.querySelectorAll('[data-territory]').forEach((el) => {
+      const isHovered = hoveredId && el.getAttribute('data-territory') === hoveredId
+      const isDimmed = hoveredId && !isHovered
+      el.style.opacity = isDimmed ? '0.7' : '1'
+    })
+
+    const marker = markerRef.current
+    if (!marker) return
+    const box = hoveredId ? territoryBoxesRef.current.get(hoveredId) : null
+    if (hoverSource === 'legend' && box) {
+      const territory = territories?.find((t) => t.id === hoveredId)
+      marker.text.textContent = territory?.name || ''
+      marker.circle.setAttribute('cx', box.cx)
+      marker.circle.setAttribute('cy', box.cy)
+      marker.text.setAttribute('x', box.cx)
+      marker.text.setAttribute('y', box.cy - marker.radius - 6)
+      marker.group.style.display = ''
+    } else {
+      marker.group.style.display = 'none'
+    }
+  }, [hoveredId, hoverSource, territories])
+
+  const findTerritoryEl = (target) => target.closest?.('[data-territory]') || null
+
+  const handleClick = (e) => {
+    const el = findTerritoryEl(e.target)
+    if (!el) return
+    const territory = territories?.find((t) => t.id === el.getAttribute('data-territory'))
+    if (territory?.info) onSelectTerritory(territory)
+  }
+
+  const handleMouseMove = (e) => {
+    const el = findTerritoryEl(e.target)
+    const nextId = el ? el.getAttribute('data-territory') : null
+    if (nextId !== hoveredId) onHoverChange(nextId)
+  }
+
+  const handleMouseLeave = () => onHoverChange(null)
+
+  if (loading) {
+    return <div className="atlas-map__loading">Загрузка карты...</div>
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className="atlas-map__svg atlas-map__svg--external"
+      style={{
+        transform: `scale(${zoom})`,
+        transformOrigin: 'center center',
+        width: '100%',
+        height: '100%',
+        cursor: hoveredId ? 'pointer' : 'default',
+      }}
+      onClick={handleClick}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      dangerouslySetInnerHTML={{ __html: svgXml }}
+    />
+  )
+}
+
+export default function AtlasPage() {
+  const [activeMode, setActiveMode] = useState('external')
+  
+  // Текущий список годов зависит от выбранного режима
+  const currentYears = useMemo(() => {
+    return activeMode === 'external' ? EXTERNAL_YEARS : INTERNAL_YEARS
+  }, [activeMode])
+
+  const [year, setYear] = useState(() => currentYears[0] || 1760)
+  const [zoom, setZoom] = useState(1)
+  const [hoveredId, setHoveredId] = useState(null)
+  // Откуда пришло наведение: 'map' — курсор реально на карте (тогда рядом с
+  // курсором показываем облачко с названием); 'legend' — курсор на строке
+  // легенды слева (тогда вместо облачка на карте выскакивает булавка с
+  // названием на месте района, чтобы было видно, где его искать).
+  const [hoverSource, setHoverSource] = useState(null)
+  const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 })
+  const [selected, setSelected] = useState(null)
+  const trackRef = useRef(null)
+  const dragging = useRef(false)
+
+  // Расчет промежуточных меток под текущий массив годов
+  const minorTicks = useMemo(() => buildMinorTicks(currentYears), [currentYears])
+
+  // Переключение режима: если в новом режиме текущего года нет, находим ближайший
+  const handleModeChange = (newMode) => {
+    if (newMode === activeMode) return
+    setActiveMode(newMode)
+    const newYearsList = newMode === 'external' ? EXTERNAL_YEARS : INTERNAL_YEARS
+    if (!newYearsList.includes(year)) {
+      setYear(nearestYear(year, newYearsList))
+    }
+  }
+
+  const view = useMemo(() => getAtlasView(year, activeMode), [year, activeMode])
+
+  const hoveredTerritory = useMemo(
+    () => (hoveredId ? view.territories?.find((t) => t.id === hoveredId) || null : null),
+    [hoveredId, view.territories]
+  )
+
+  useEffect(() => { setSelected(null); setHoveredId(null); setHoverSource(null) }, [year, activeMode])
+
+  const handleCanvasMouseMove = (e) => setHoverPos({ x: e.clientX, y: e.clientY })
+
+  // Наведение непосредственно на район карты (в обоих режимах отрисовки).
+  const handleMapHover = useCallback((id) => {
+    setHoveredId(id)
+    setHoverSource(id ? 'map' : null)
+  }, [])
+
+  const handleLegendEnter = (id) => {
+    setHoveredId(id)
+    setHoverSource('legend')
+  }
+  const handleLegendLeave = () => {
+    setHoveredId(null)
+    setHoverSource(null)
+  }
+
+  const selectYearFromClientX = useCallback((clientX) => {
+    const track = trackRef.current
+    if (!track) return
+    const rect = track.getBoundingClientRect()
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width))
+    const rawYear = percentToYear(ratio * 100, currentYears)
+    setYear(nearestYear(rawYear, currentYears))
+  }, [currentYears])
+
+  const handlePointerDown = (e) => {
+    dragging.current = true
+    selectYearFromClientX(e.clientX)
+  }
+  const handlePointerMove = (e) => {
+    if (dragging.current) selectYearFromClientX(e.clientX)
+  }
+  const stopDragging = () => { dragging.current = false }
+
+  return (
+    <div className="page">
+      <Header theme="onLight" />
+
+      <section className="atlas-page">
+        <div className="atlas-page__top">
+          <div className="atlas-page__title">
+            <h1>{view.title}</h1>
+            <p>{view.period}</p>
+          </div>
+          <div className="atlas-page__toggle">
+            <button
+              className={`pill-btn ${activeMode === 'external' ? 'pill-btn--active' : ''}`}
+              onClick={() => handleModeChange('external')}
+            >
+              Внешние границы
+            </button>
+            <button
+              className={`pill-btn ${activeMode === 'internal' ? 'pill-btn--active' : ''}`}
+              onClick={() => handleModeChange('internal')}
+            >
+              Внутреннее устройство
+            </button>
+          </div>
+        </div>
+
+        {view.placeholder && (
+          <p className="atlas-page__notice">
+            Для {year} года вид «{activeMode === 'external' ? 'Внешние границы' : 'Внутреннее устройство'}» ещё не оцифрован. Данные подключаются в <code>src/atlasData.js</code>.
+          </p>
+        )}
+
+        <div className="atlas-map">
+          <aside className="atlas-legend" aria-label="Легенда карты">
+            <h2 className="atlas-legend__title">Районы</h2>
+            <ul className="atlas-legend__list">
+              {view.territories?.map((t) => (
+                <li key={t.id}>
+                  <button
+                    type="button"
+                    className={`atlas-legend__item ${hoveredId === t.id ? 'atlas-legend__item--active' : ''}`}
+                    onMouseEnter={() => handleLegendEnter(t.id)}
+                    onMouseLeave={handleLegendLeave}
+                    onClick={() => { if (t.info) setSelected(t) }}
+                  >
+                    <span className="atlas-legend__swatch" style={{ background: t.color || 'var(--color-150)' }} />
+                    <span className="atlas-legend__name">{t.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          <div className="atlas-map__stage">
+            <div className="atlas-map__zoom">
+              <button aria-label="Приблизить" onClick={() => setZoom((z) => Math.min(2, +(z + 0.15).toFixed(2)))}><PlusIcon /></button>
+              <button aria-label="Отдалить" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))}><MinusIcon /></button>
+            </div>
+
+            <div className="atlas-map__canvas" onMouseMove={handleCanvasMouseMove}>
+              {view.svgUrl ? (
+                <ExternalSvgMap
+                  url={view.svgUrl}
+                  zoom={zoom}
+                  territories={view.territories}
+                  hoveredId={hoveredId}
+                  hoverSource={hoverSource}
+                  onHoverChange={handleMapHover}
+                  onSelectTerritory={setSelected}
+                />
+              ) : (
+                <svg viewBox="0 0 1512 600" className="atlas-map__svg" style={{ transform: `scale(${zoom})` }}>
+                  {view.territories?.map((t) => (
+                    <path
+                      key={t.id}
+                      d={t.d}
+                      fill={t.color}
+                      stroke="#82796A"
+                      strokeWidth={hoveredId === t.id ? 2 : 1}
+                      opacity={hoveredId && hoveredId !== t.id ? 0.75 : 1}
+                      className={t.info ? 'atlas-map__territory--clickable' : ''}
+                      onMouseEnter={() => handleMapHover(t.id)}
+                      onMouseLeave={() => handleMapHover(null)}
+                      onClick={() => { if (t.info) setSelected(t) }}
+                    />
+                  ))}
+                  {/* Булавка-подсказка: только когда наводят на легенду, а не на саму карту */}
+                  {hoverSource === 'legend' && hoveredTerritory?.d && (() => {
+                    const box = getDBoundingBox(hoveredTerritory.d)
+                    if (!box) return null
+                    const r = 8
+                    return (
+                      <g className="atlas-map__marker">
+                        <circle cx={box.cx} cy={box.cy} r={r} className="atlas-map__marker-dot" />
+                        <text x={box.cx} y={box.cy - r - 8} textAnchor="middle" className="atlas-map__marker-label">
+                          {hoveredTerritory.name}
+                        </text>
+                      </g>
+                    )
+                  })()}
+                </svg>
+              )}
+            </div>
+          </div>
+
+          {/* Облачко у курсора: только когда навели прямо на район карты */}
+          {hoverSource === 'map' && hoveredTerritory && (
+            <div
+              className="atlas-tooltip"
+              style={{ left: hoverPos.x, top: hoverPos.y }}
+              role="status"
+            >
+              {hoveredTerritory.name}
+            </div>
+          )}
+        </div>
+
+        {/* Шкала таймлайна с динамическими годами */}
+        <div
+          className="timeline"
+          ref={trackRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={stopDragging}
+          onPointerLeave={stopDragging}
+        >
+          <div className="timeline__track">
+            {minorTicks.map((t) => (
+              <span key={t.key} className="timeline__minor" style={{ left: `${t.percent}%` }} />
+            ))}
+            {currentYears.map((y) => (
+              <button
+                key={y}
+                type="button"
+                className={`timeline__major ${y === year ? 'timeline__major--active' : ''}`}
+                style={{ left: `${yearToPercent(y, currentYears)}%` }}
+                onClick={(e) => { e.stopPropagation(); setYear(y) }}
+              >
+                <span className="timeline__year">{y}</span>
+                <span className="timeline__tick" />
+              </button>
+            ))}
+            <div className="timeline__handle" style={{ left: `${yearToPercent(year, currentYears)}%` }} />
+          </div>
+        </div>
+      </section>
+
+      <TerritoryModal territory={selected} onClose={() => setSelected(null)} />
+
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path="src/AwardsPage.jsx">
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { Link } from './router.jsx'
+import AwardIcon from './icons.jsx'
+import AWARDS from './data/awards.json'
+
+function AwardCategory({ category }) {
+  return (
+    <article className="award-card">
+      <div className="award-card__head">
+        <h2 className="award-card__title">{category.title}</h2>
+        {category.description && <p className="award-card__desc">{category.description}</p>}
+      </div>
+      <div className="award-card__list">
+        {category.items.map((item, i) => (
+          <div className="award-item" key={i}>
+            <div className="award-item__icon">
+              <AwardIcon name={item.icon} />
+            </div>
+            <div className="award-item__body">
+              {item.year && <span className="award-item__year">{item.year}</span>}
+              <p className="award-item__text">{item.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </article>
+  )
+}
+
+export default function AwardsPage() {
+  return (
+    <div className="page">
+      <Header theme="onLight" />
+
+      <main className="awards-page">
+        <div className="awards-page__inner">
+          <div className="awards-page__head">
+            <div className="bio-breadcrumbs bio-breadcrumbs--center">
+              <Link to="/">О Яковлеве</Link>
+              <span>/</span>
+              <span>Награды Яковлева А.Е.</span>
+            </div>
+            <h1 className="awards-page__title">Награды Яковлева А.Е.</h1>
+            <p className="awards-page__subtitle">
+              Память о нём — не в списках наград, но за каждой наградой часы и годы кропотливого труда, его радости и печали, его открытия и труды, как дар, который остается с нами навсегда…
+            </p>
+          </div>
+
+          <div className="awards-list">
+            {AWARDS.map((category) => (
+              <AwardCategory category={category} key={category.id} />
+            ))}
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path="src/BiographyPage.jsx">
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { Link } from './router.jsx'
+
+// A rotated "photo card" placeholder — same card/shadow/rotation geometry
+// as the real design, just with a flat placeholder fill instead of a real
+// photo. Swap in a real <img src="..."> inside .photo-card__inner later.
+function PhotoCard({ left, top, width, height, rotate, innerWidth, innerHeight, label }) {
+  return (
+    <div
+      className="photo-card"
+      style={{ left, top, width, height, transform: `rotate(${rotate}deg)` }}
+    >
+      <div
+        className="photo-card__inner"
+        style={{ width: innerWidth, height: innerHeight, transform: `rotate(${rotate}deg)` }}
+      >
+        <span className="photo-card__label">{label}</span>
+      </div>
+    </div>
+  )
+}
+
+function TextBlock({ children }) {
+  return <div className="bio-text">{children}</div>
+}
+
+export default function BiographyPage() {
+  return (
+    <div className="page">
+      <Header theme="onLight" />
+
+      <main className="bio-page">
+        <div className="bio-page__inner">
+          <div className="bio-page__head">
+            <div className="bio-breadcrumbs">
+              <Link to="/">О Яковлеве</Link>
+              <span>/</span>
+              <span>Биография</span>
+            </div>
+            <h1 className="bio-title">Биография</h1>
+          </div>
+
+          {/* Section 1 — birth & school */}
+          <section className="bio-section">
+            <TextBlock>
+              <p>
+                Аркадий Егорович Яковлев родился <strong>29 августа 1976 года</strong> в селе Сунтар Сунтарского района Якутской АССР в семье Екатерины Николаевны и Егора Яковлевых.
+              </p>
+              <p className="bio-text__bold">
+                В 1983–1993 гг. учился в Сунтарской средней школе № 1 имени А.П. Павлова, также в 1987–1992 гг. учился в Сунтарской музыкальной школе по классу «духовой оркестр».
+              </p>
+            </TextBlock>
+            <div className="photo-pair" style={{ height: 651 }}>
+              <PhotoCard left={12} top={0} width={355} height={522} rotate={-3.8} innerWidth={331} innerHeight={498} label="img7.jpg" />
+              <PhotoCard left={388} top={13} width={812} height={605} rotate={1.49} innerWidth={788} innerHeight={581} label="img77.jpg" />
+            </div>
+          </section>
+
+          {/* Section 2 — education */}
+          <section className="bio-section">
+            <TextBlock>
+              <p className="bio-text__bold">
+                В 1998 году окончил биолого-географический факультет Якутского государственного университета имени М.К. Аммосова, получил специальность «Географ. Преподаватель географии».
+              </p>
+              <p className="bio-text__bold">
+                В 2005 году окончил заочное отделение исторического факультета ЯГУ, получил специальность «Учитель истории».
+              </p>
+              <p className="bio-text__bold">
+                В 2005–2009 годах учился в аспирантуре Института гуманитарных исследований и проблем малочисленных народов Севера СО АН РФ.
+              </p>
+            </TextBlock>
+            <div className="photo-pair" style={{ height: 541 }}>
+              <PhotoCard left={19} top={59} width={658} height={443} rotate={-2} innerWidth={634} innerHeight={419} label="img57.jpg" />
+              <PhotoCard left={630} top={0} width={609} height={409} rotate={1.76} innerWidth={585} innerHeight={385} label="img37.jpg" />
+            </div>
+          </section>
+
+          {/* Section 3 — career */}
+          <section className="bio-section">
+            <TextBlock>
+              <p className="bio-text__bold">
+                В 1998–2000 годах работал директором Сунтарского музея народного творчества, в 2001 году был назначен генеральным директором комплекса имени С.А. Зверева.
+              </p>
+              <p className="bio-text__bold">
+                В 1999–2000, 2001–2006, 2006–2007 годах работал учителем географии, истории и обществознания в родной Сунтарской средней школе № 1 имени А.П. Павлова.
+              </p>
+              <p className="bio-text__bold">
+                В 2001–2011 годах был педагогом дополнительного образования Сунтарского центра детского творчества, в эти годы был также методистом по музейному делу Сунтарского управления образования, курировал программу «Шаг в будущее».
+              </p>
+              <p className="bio-text__bold">
+                С 2011 года до последнего дня жизни был заведующим муниципальным архивом МР «Сунтарский улус (район)».
+              </p>
+            </TextBlock>
+            <div className="photo-pair" style={{ height: 464 }}>
+              <PhotoCard left={7} top={23} width={571} height={403} rotate={0.09} innerWidth={547} innerHeight={379} label="img22.jpg" />
+              <PhotoCard left={579} top={0} width={634} height={445} rotate={0.36} innerWidth={610} innerHeight={421} label="img17" />
+            </div>
+          </section>
+
+          {/* Section 4 — achievements */}
+          <section className="bio-section">
+            <TextBlock>
+              <p>
+                Аркадий Егорович — <strong>отличник образования Республики Саха (Якутия)</strong>, обладатель серебряного знака Государственной архивной службы Республики Саха (Якутия). Активно занимался <strong>краеведением и публикаторской деятельностью</strong>, был автором и соавтором <strong>большого количества книг</strong> по истории родного края, <strong>знатоком истории края</strong> и <strong>ярким летописцем</strong> родного Сунтарского района.
+              </p>
+              <p>
+                Упорство и трудолюбие, дотошность и вдумчивость, доказательность в исследованиях, <strong>опирающаяся только на документальную базу</strong>, архивные документы и инструменты науки, последовательность и системность в изучении истории края, тесное сотрудничество с учёными-историками и архивными работниками позволили ему стать <strong>истинным знатоком края</strong>.
+              </p>
+            </TextBlock>
+            <div className="photo-pair" style={{ height: 459 }}>
+              <PhotoCard left={549.18} top={0} width={666} height={385} rotate={0.85} innerWidth={642} innerHeight={361} label="Рисунок1.png" />
+              <PhotoCard left={16} top={10.14} width={600} height={427} rotate={-1.13} innerWidth={576} innerHeight={403} label="Rq88vvEWyzc.jpg" />
+            </div>
+          </section>
+
+          {/* Section 5 — interests & Day of Suntar ulus */}
+          <section className="bio-section">
+            <TextBlock>
+              <p className="bio-text__bold">
+                История района и наслегов, административно-территориальное устройство района и наслегов, православная церковь и метрические книги, история системы образования, уточнение биографий известных людей — круг интересов краеведа Аркадия Егоровича был обширным.
+              </p>
+              <p>
+                Краевед Аркадий Егорович вошёл в жизнь каждого жителя Сунтарского района и тем, что благодаря его поиску и настойчивости был найден документ, датированный <strong>21 сентября 1801 года</strong>, — рапорт с первым письменным упоминанием «головы Сунтарских осьми наслегов» улуса Тимофея Мокрошубова. Этот день по ходатайству Аркадия Егоровича и по решению Главы улуса Григорьева Анатолия Васильевича и Улусного Собрания депутатов <strong>в 2017 году</strong> был объявлен <strong>Днём Сунтарского улуса</strong>. С 2017 года День улуса каждый год празднуется как официальная дата муниципального района.
+              </p>
+            </TextBlock>
+            <div className="photo-pair" style={{ height: 711 }}>
+              <PhotoCard left={56.82} top={9.15} width={579} height={650} rotate={-1.71} innerWidth={555} innerHeight={626} label="AeLLvr9u784" />
+              <PhotoCard left={617.94} top={37.05} width={528} height={589} rotate={3.82} innerWidth={504} innerHeight={565} label="k6-I-ie6-NM" />
+            </div>
+          </section>
+
+          {/* Closing section — quote + dedication, no photos */}
+          <section className="bio-section bio-section--closing">
+            <TextBlock>
+              <p>
+                «Краеведческое движение в Сунтарском районе в начале XXI столетия приобрело качественно новый, более высокий уровень благодаря тому, что эту эстафету принял и практически возглавил молодой и, к сожалению, безвременно ушедший в этом году Аркадий Егорович Яковлев», — отмечает доктор исторических наук Боякова Сардана Ильинична в своих воспоминаниях о нем.
+              </p>
+              <p className="bio-text__bold">
+                Сайт памяти Аркадия Егоровича — дань его памяти, знак уважения к его творчеству. Он составлен из статей и книг, публикаций в печати и рукописей автора. Согласие на использование его интеллектуального наследства предоставила мать Аркадия Егоровича — Екатерина Николаевна. Его труд — часть духовного богатства района, которая должна быть доступна каждому его жителю, которому интересна история родного края.
+              </p>
+              <p className="bio-closing-heading">Благодарим, гордимся, помним…</p>
+            </TextBlock>
+          </section>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path="src/Footer.jsx">
+import { Link } from './router.jsx'
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer__top">
+        <div className="footer__brand">
+          <p className="footer__logo">НАПИШИТЕ ИМЯ МОЕ...</p>
+          <p className="footer__tag">Сайт памяти Яковлева А.Е.</p>
+        </div>
+        <div className="footer__columns">
+          <div className="footer__col">
+            <p className="footer__col-title">О Яковлеве</p>
+            <Link to="/biography">Биография</Link>
+            <Link to="/scientists">Ученые о Яковлеве А.Е.</Link>
+            <Link to="/awards">Награды Яковлева А.Е.</Link>
+          </div>
+          <div className="footer__col">
+            <p className="footer__col-title">Наследие</p>
+            <a href="#">Наследие краеведа</a>
+            <a href="#">Географ-историк</a>
+            <a href="#">Архивист-демограф</a>
+            <a href="#">Символы муниципалитета</a>
+            <a href="#">Выстраивая команды</a>
+          </div>
+          <div className="footer__col">
+            <p className="footer__col-title">Атлас</p>
+            <a href="#">Энциклопедия жизни района</a>
+            <a href="#">Публикаторская деятельность</a>
+            <Link to="/gallery">История жизни через фотографии</Link>
+          </div>
+        </div>
+      </div>
+      <div className="footer__line" />
+      <div className="footer__bottom">
+        <span>© 2026</span>
+        <span>Разработано KolyaCo</span>
+      </div>
+    </footer>
+  )
+}
+</file>
+
+<file path="src/GalleryPage.jsx">
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { Link } from './router.jsx'
+import ALBUMS from './data/albums.generated.json'
+
+function AlbumCard({ album }) {
+  return (
+    <Link to={`/gallery/${album.slug}`} className="album-card">
+      <h2 className="album-card__title">{album.title}</h2>
+      <div className="album-card__stack">
+        {album.stack.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className={`album-card__photo album-card__photo--${i}`}
+          />
+        ))}
+      </div>
+    </Link>
+  )
+}
+
+export default function GalleryPage() {
+  return (
+    <div className="page">
+      <Header theme="onLight" />
+
+      <main className="gallery-page">
+        <div className="gallery-page__inner">
+          <div className="bio-breadcrumbs bio-breadcrumbs--center">
+            <Link to="/">О Яковлеве</Link>
+            <span>/</span>
+            <span>История жизни через фотографии</span>
+          </div>
+          <h1 className="awards-page__title">История жизни через фотографии</h1>
+
+          {ALBUMS.length === 0 ? (
+            <p className="gallery-page__empty">
+              Альбомов пока нет — добавьте папку с фото в <code>public/albums/</code>.
+            </p>
+          ) : (
+            <div className="gallery-grid">
+              {ALBUMS.map((album) => (
+                <AlbumCard album={album} key={album.id} />
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path="src/Header.jsx">
+import { useRef, useState } from 'react'
+import { Link } from './router.jsx'
+
+const NAV_ITEMS = [
+  {
+    label: 'О Яковлеве',
+    to: '/',
+    submenu: [
+      { label: 'Биография', to: '/biography' },
+      { label: 'Ученые о Яковлеве А.Е.', to: '/scientists' },
+      { label: 'Награды Яковлева А.Е.', to: '/awards' },
+    ],
+  },
+  {
+    label: 'Наследие',
+    to: '/',
+    submenu: [
+      { label: 'Наследие краеведа', to: '/' },
+      { label: 'Географ-историк', to: '/' },
+      { label: 'Архивист-демограф', to: '/' },
+      { label: 'Символы муниципалитета', to: '/' },
+      { label: 'Выстраивая команды', to: '/' },
+    ],
+  },
+  { label: 'Интерактивный атлас', to: '/atlas' },
+  { label: 'Публикаторская деятельность', to: '/' },
+  { label: 'История жизни через фотографии', to: '/gallery' },
+  { label: 'Энциклопедия района', to: '/' },
+]
+
+const Chevron = ({ open }) => (
+  <svg
+    width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"
+    style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }}
+  >
+    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+// theme="onImage"  -> white text, sits absolutely over a photo (home hero)
+// theme="onLight"  -> dark text, sits in normal flow on the cream background (atlas page etc.)
+// Header never sticks to the viewport on scroll — it's a normal (or, on the
+// hero, absolutely-positioned-but-not-fixed) part of the page flow.
+export default function Header({ theme = 'onImage' }) {
+  const [openMenu, setOpenMenu] = useState(null)
+  const closeTimer = useRef(null)
+  const openedAt = useRef(0)
+
+  const openWithLabel = (label) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+    openedAt.current = Date.now()
+    setOpenMenu(label)
+  }
+  const scheduleClose = () => {
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 120)
+  }
+
+  const activeItem = NAV_ITEMS.find((item) => item.label === openMenu)
+
+  const handleTriggerClick = (label) => {
+    const now = Date.now()
+    if (openMenu === label && now - openedAt.current > 300) {
+      // a deliberate second tap/click on an already-open trigger closes it
+      setOpenMenu(null)
+      return
+    }
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+    openedAt.current = now
+    setOpenMenu(label)
+  }
+
+  return (
+    <header
+      className={`header header--${theme}`}
+      onMouseLeave={scheduleClose}
+    >
+      <Link to="/" className="header__logo">НАПИШИТЕ ИМЯ МОЕ...</Link>
+      <nav className="header__nav">
+        {NAV_ITEMS.map((item) => (
+          <div
+            className="header__nav-wrap"
+            key={item.label}
+            onMouseEnter={() => item.submenu && openWithLabel(item.label)}
+          >
+            {item.submenu ? (
+              <button
+                type="button"
+                className={`header__nav-item ${openMenu === item.label ? 'header__nav-item--active' : ''}`}
+                onClick={() => handleTriggerClick(item.label)}
+                aria-expanded={openMenu === item.label}
+              >
+                {item.label}
+                <Chevron open={openMenu === item.label} />
+              </button>
+            ) : (
+              <Link className="header__nav-item" to={item.to}>
+                {item.label}
+              </Link>
+            )}
+            {item.submenu && <span className="header__nav-underline" />}
+          </div>
+        ))}
+      </nav>
+
+      {activeItem && (
+        <div
+          className="header__dropdown"
+          onMouseEnter={() => openWithLabel(activeItem.label)}
+          onMouseLeave={scheduleClose}
+        >
+          <div className="header__dropdown-col">
+            {activeItem.submenu.map((sub) => (
+              <Link key={sub.label} to={sub.to} className="header__dropdown-link" onClick={() => setOpenMenu(null)}>
+                {sub.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}
+</file>
+
+<file path="src/icons.jsx">
+// Небольшой набор line-art иконок для наград и организаций.
+// Не претендуют на точное повторение векторов из Figma (там сложные
+// многослойные иконки из иконостека Iconex/Solar/Fluent) — это compact
+// стилизованные аналоги той же тематики, чтобы блоки легко было
+// продолжать наполнять через JSON без похода в дизайн-файл за каждой иконкой.
+
+const stroke = { stroke: '#2C2822', strokeWidth: 2, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }
+
+const Medal = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <circle cx="16" cy="20" r="8" />
+    <path d="M12 4l4 9 4-9" />
+    <path d="M13 12l-2 6M19 12l2 6" />
+  </svg>
+)
+
+const Diploma = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <rect x="4" y="5" width="24" height="17" rx="2" />
+    <path d="M4 9h24" />
+    <path d="M11 26l1.5-4h7L21 26" />
+    <path d="M12.5 22v4M19.5 22v4" />
+  </svg>
+)
+
+const Mail = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <rect x="4" y="7" width="24" height="18" rx="2" />
+    <path d="M4 9l12 9 12-9" />
+  </svg>
+)
+
+const Cup = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <path d="M9 5h14v9a7 7 0 0 1-14 0V5z" />
+    <path d="M9 8H5a4 4 0 0 0 4 6M23 8h4a4 4 0 0 1-4 6" />
+    <path d="M16 21v4M12 28h8" />
+  </svg>
+)
+
+const Briefcase = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <rect x="3" y="10" width="26" height="17" rx="2" />
+    <path d="M11 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" />
+    <path d="M3 17h26" />
+  </svg>
+)
+
+const Building = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <path d="M6 28V13l10-7 10 7v15" />
+    <path d="M3 28h26" />
+    <path d="M12 28v-8h8v8" />
+  </svg>
+)
+
+const Flag = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <path d="M8 4v24" />
+    <path d="M8 5h16l-4 6 4 6H8" />
+  </svg>
+)
+
+const Archive = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" {...stroke}>
+    <rect x="4" y="5" width="24" height="7" rx="1.5" />
+    <path d="M6 12v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V12" />
+    <path d="M13 17h6" />
+  </svg>
+)
+
+const ICONS = { medal: Medal, diploma: Diploma, mail: Mail, cup: Cup, briefcase: Briefcase, building: Building, flag: Flag, archive: Archive }
+
+export default function AwardIcon({ name }) {
+  const Cmp = ICONS[name] || Medal
+  return <Cmp />
+}
+</file>
+
+<file path="src/main.jsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { RouterProvider, useRoute } from './router.jsx'
+import App from './App.jsx'
+import AtlasPage from './AtlasPage.jsx'
+import BiographyPage from './BiographyPage.jsx'
+import AwardsPage from './AwardsPage.jsx'
+import ScientistsPage from './ScientistsPage.jsx'
+import ScientistDetailPage from './ScientistDetailPage.jsx'
+import GalleryPage from './GalleryPage.jsx'
+import AlbumPage from './AlbumPage.jsx'
+import './App.css'
+
+function Root() {
+  const { path } = useRoute()
+  if (path === '/atlas') return <AtlasPage />
+  if (path === '/biography') return <BiographyPage />
+  if (path === '/awards') return <AwardsPage />
+  if (path === '/scientists') return <ScientistsPage />
+  if (path.startsWith('/scientists/')) return <ScientistDetailPage slug={path.slice('/scientists/'.length)} />
+  if (path === '/gallery') return <GalleryPage />
+  if (path.startsWith('/gallery/')) return <AlbumPage slug={path.slice('/gallery/'.length)} />
+  return <App />
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <RouterProvider>
+      <Root />
+    </RouterProvider>
+  </React.StrictMode>,
+)
+</file>
+
+<file path="src/router.jsx">
+import { createContext, useContext, useEffect, useState, useCallback } from 'react'
+
+const RouterContext = createContext(null)
+
+export function RouterProvider({ children }) {
+  const [path, setPath] = useState(window.location.pathname)
+
+  useEffect(() => {
+    const onPop = () => setPath(window.location.pathname)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const navigate = useCallback((to) => {
+    if (to !== window.location.pathname) {
+      window.history.pushState({}, '', to)
+      setPath(to)
+      window.scrollTo(0, 0)
+    }
+  }, [])
+
+  return (
+    <RouterContext.Provider value={{ path, navigate }}>
+      {children}
+    </RouterContext.Provider>
+  )
+}
+
+export function useRoute() {
+  const ctx = useContext(RouterContext)
+  if (!ctx) throw new Error('useRoute must be used within a RouterProvider')
+  return ctx
+}
+
+// Minimal <Link> — behaves like a real link (ctrl/cmd-click, middle-click still
+// open in a new tab) but does a client-side navigation on a plain left click.
+export function Link({ to, className, children, onClick, ...rest }) {
+  const { navigate } = useRoute()
+  const handleClick = (e) => {
+    onClick?.(e)
+    if (e.defaultPrevented) return
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    navigate(to)
+  }
+  return (
+    <a href={to} className={className} onClick={handleClick} {...rest}>
+      {children}
+    </a>
+  )
+}
+</file>
+
+<file path="src/ScientistDetailPage.jsx">
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { Link } from './router.jsx'
+import SCIENTISTS from './data/scientists.json'
+
+function ContentBlock({ block }) {
+  if (block.type === 'h4') return <h2 className="scientist-detail__h4">{block.text}</h2>
+  return <p className="scientist-detail__p">{block.text}</p>
+}
+
+export default function ScientistDetailPage({ slug }) {
+  const s = SCIENTISTS.find((x) => x.slug === slug)
+
+  if (!s) {
+    return (
+      <div className="page">
+        <Header theme="onLight" />
+        <main className="scientist-detail scientist-detail--missing">
+          <p>Такой страницы учёного не нашлось.</p>
+          <Link to="/scientists" className="btn">К списку учёных</Link>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+
+  return (
+    <div className="page">
+      <Header theme="onLight" />
+
+      <main className="scientist-detail">
+        <div className="bio-breadcrumbs bio-breadcrumbs--center">
+          <Link to="/">О Яковлеве</Link>
+          <span>/</span>
+          <Link to="/scientists">Воспоминания ученых</Link>
+          <span>/</span>
+          <span>{s.cardTitle.toUpperCase()}</span>
+        </div>
+
+        <div className="scientist-detail__inner">
+          <div className="scientist-detail__head">
+            <h1 className="scientist-detail__title">{s.cardTitle}</h1>
+            <div className="scientist-detail__author">
+              <p className="scientist-detail__name">{s.name}</p>
+              <p className="scientist-detail__role">{s.role}</p>
+            </div>
+            <span className="scientist-detail__year">{s.year} г.</span>
+          </div>
+
+          <div className="scientist-detail__photo">
+            {s.detail.photo ? (
+              <img src={s.detail.photo} alt={s.name} />
+            ) : (
+              <span className="scientist-detail__photo-label">{s.detail.photoCaption}</span>
+            )}
+          </div>
+
+          <div className="scientist-detail__content">
+            {s.detail.blocks.map((block, i) => (
+              <ContentBlock block={block} key={i} />
+            ))}
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path="src/ScientistsPage.jsx">
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { Link } from './router.jsx'
+import SCIENTISTS from './data/scientists.json'
+
+function ScientistCard({ s }) {
+  return (
+    <article className="scientist-card">
+      <div className="scientist-card__top">
+        <span className="scientist-card__year">{s.year}</span>
+        <h3 className="scientist-card__title">{s.cardTitle}</h3>
+      </div>
+      <div className="scientist-card__person">
+        <div className="scientist-card__avatar">
+          {s.avatar ? <img src={s.avatar} alt={s.name} /> : <span>{s.name[0]}</span>}
+        </div>
+        <div className="scientist-card__info">
+          <p className="scientist-card__name">{s.name}</p>
+          <p className="scientist-card__role">{s.role}</p>
+        </div>
+      </div>
+      <Link to={`/scientists/${s.slug}`} className="btn scientist-card__btn">Читать</Link>
+    </article>
+  )
+}
+
+export default function ScientistsPage() {
+  return (
+    <div className="page">
+      <Header theme="onLight" />
+
+      <main className="scientists-page">
+        <div className="scientists-page__inner">
+          <div className="bio-breadcrumbs bio-breadcrumbs--center">
+            <Link to="/">О Яковлеве</Link>
+            <span>/</span>
+            <span>Воспоминания ученых</span>
+          </div>
+
+          <div className="scientists-page__head">
+            <h1 className="awards-page__title">Ученые о Яковлеве А.Е.</h1>
+            <p className="awards-page__subtitle">
+              Он не имел учёных званий, но был исследователем, собиравшим знания о родном крае с той тщательностью и добросовестностью, которые и есть суть науки
+            </p>
+          </div>
+
+          <div className="scientists-grid">
+            {SCIENTISTS.map((s) => (
+              <ScientistCard s={s} key={s.slug} />
+            ))}
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.vscode
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+
+dist*
+
+# misc
+.DS_Store
+.env.local
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+
+# package-lock.json
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+.dockerignore
+dockerfile
+docker-compose.yml
+dockerfile
+
+default.conf
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Напишите имя мое… — сайт памяти А. Е. Яковлева</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "yakovlev-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/build-albums.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/build-albums.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "albums": "node scripts/build-albums.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^8.2.2"
+  }
+}
+</file>
+
+<file path="README.md">
+# Напишите имя мое... — сайт памяти А. Е. Яковлева
+
+React + Vite, чистый фронтенд, без бэкенда.
+
+## Запуск
+
+```bash
+npm install
+npm run dev
+```
+
+Откроется http://localhost:5173
+
+## Сборка
+
+```bash
+npm run build
+```
+
+Готовые файлы появятся в `dist/`, их можно залить на любой статический хостинг (Netlify, Vercel, GitHub Pages и т.п.).
+
+## Что внутри
+
+- `src/App.jsx` — главная страница (Header, Hero, блок цитаты, отзывы, «Наследие», Атлас-тизер, «Публикаторская деятельность», Галерея, «Энциклопедия района», Footer).
+- `src/AtlasPage.jsx` — страница `/atlas`: интерактивная карта с переключателем года (таймлайн снизу), тумблером «Внешние границы» / «Внутреннее устройство» и зумом.
+- `src/atlasData.js` — данные атласа по годам (см. ниже).
+- `src/Header.jsx`, `src/Footer.jsx` — общие шапка и подвал для обеих страниц. У Header есть `theme="onImage"` (белый текст поверх фото хиро на главной) и `theme="onLight"` (тёмный текст на светлом фоне, атлас).
+- `src/router.jsx` — крошечный роутер без зависимостей (на History API): `<Link>` и `useRoute()`. Специально не стал подключать `react-router-dom`, чтобы не тянуть в проект пакет, который я не мог протестировать без доступа к npm-реестру в своей среде — этот роутер я собрал и прогнал сам. Если хотите — можно безболезненно заменить на `react-router-dom`, компонент `<Link to="...">` устроен максимально похоже.
+- `src/App.css` — стили, значения (цвета, шрифты, отступы, размеры) взяты из присланного Figma CSS.
+- `src/assets/*.jpg` — изображения (портрет/фон хиро, аватары в цитатах, обложки книг, фото в галерее) — аккуратно вырезаны из присланного скриншота, так как исходных PNG/JPG-файлов из Figma не было, только имена в комментариях CSS.
+
+## Атлас: как добавить границы для нового года
+
+Все данные лежат в `src/atlasData.js`, в объекте `ATLAS_BY_YEAR`. На сегодня в нём реально оцифрованы (не заглушки) два года — **1899** (внешние границы Хочинского/Сунтарского улуса) и **1816** (внутреннее устройство, 9 наслегов) — контуры я извлёк напрямую из присланных скриншотов через компьютерное зрение (OpenCV: кластеризация цветов + трассировка контуров), так что это не приблизительные, а настоящие границы с ваших картинок.
+
+Чтобы добавить ещё один год, допишите в `ATLAS_BY_YEAR` объект вида:
+
+```js
+1850: {
+  title: 'Название административной единицы',
+  period: '1850 гг.',
+  mode: 'external', // или 'internal'
+  territories: [
+    { id: 'slug', name: 'Название улуса', color: '#RRGGBB', d: 'M ... Z' },
+    // ...
+  ],
+},
+```
+
+`d` — это обычный SVG path в системе координат `viewBox="0 0 1512 600"`. Для годов, которых ещё нет в `ATLAS_BY_YEAR`, страница сама подставляет серую заглушку с пояснением — сайт не ломается, просто ждёт данные.
+
+Если пришлёте новые скриншоты карт (по образцу двух присланных) — я таким же способом оцифрую границы и подключу дополнительные годы.
+
+## Известные упрощения (не пиксель-в-пиксель)
+
+1. **Иконки в блоке «Наследие».** В CSS они описаны как наборы SVG-примитивов (прямоугольники/линии) — я нарисовал близкие по смыслу, но не идентичные иконки (книга, флаг, архив, «снежинка», люди).
+3. **Карусель «Цитаты о Яковлеве».** В присланном CSS был текст только для 3 карточек и 2 точки-индикатора (значит, слайдов больше, чем показано). Сделал 3 карточки статично + стрелки/точки как задел под пагинацию — добавьте вторую группу цитат в массив `QUOTES`, когда пришлёте остальной текст.
+4. **Плейсхолдеры карты и «Энциклопедии района».** В Figma это просто залитые прямоугольники (`#DCD7CF`), как и в макете — реальной карты/контента там не было, оставил так же.
+5. **Атлас — таймлайн.** В присланном CSS у ползунка годов было неравномерное распределение делений (плотнее — где годы близко друг к другу). Я сделал деления равномерными по индексу года (не по фактическому интервалу лет) — иначе подписи близких годов (1801/1804, 1963/1966) накладывались друг на друга. Визуально почти то же самое, но без наложений.
+6. **Атлас — года без данных.** Реальные границы оцифрованы только для 1899 и 1816 (см. раздел выше про атлас). Остальные года на таймлайне кликабельны, но показывают серую заглушку с пояснением, пока не пришлёте больше карт.
+5. **Шрифты.** Подключены через Google Fonts (`Tenor Sans`, `Montserrat`) — нужен интернет при первой загрузке страницы.
+6. **Адаптив.** В присланном CSS был только десктопный макет (1512px). Я добавил базовую адаптивность (планшет/телефон), но она не описана в исходнике — только моё дополнение для юзабилити.
+
+## Почему React (Vite), а не Nuxt
+
+- Задача — статичная одностраничная витрина без бэкенда: SSR/файловый роутинг Nuxt тут не нужен.
+- Vite + React даёт минимальный, быстрый и понятный сетап (без лишней структуры pages/layouts/store, которую диктует Nuxt).
+- Экосистема React немного шире для точечной кастомной вёрстки такого рода.
+Если в будущем сайт вырастет (несколько страниц, блог, поисковая оптимизация критична) — Nuxt со своим SSR/SSG был бы более уместен.
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+</files>

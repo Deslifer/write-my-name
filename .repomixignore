@@ -1,0 +1,48 @@
+# 1. Тяжелая векторная графика (ГЛАВНЫЙ ПОЖИРАТЕЛЬ ТОКЕНОВ)
+# Claude не нужны сырые координаты полигонов для понимания логики работы компонентов
+public/maps/**/*.svg
+src/assets/**/*.svg
+*.svg
+
+# 2. Сгенерированные файлы и промежуточные отчеты
+# albums.generated.json генерируется скриптом build-albums.mjs, дублировать его не нужно
+src/data/albums.generated.json
+public/maps/**/*-report.json
+*-report.json
+
+# 3. Медиафайлы, картинки и шрифты
+public/albums/**/*.jpg
+public/albums/**/*.jpeg
+public/albums/**/*.png
+public/albums/**/*.webp
+src/assets/**/*.jpg
+src/assets/**/*.jpeg
+src/assets/**/*.png
+src/assets/**/*.webp
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.ico
+*.woff
+*.woff2
+*.ttf
+
+# 4. Зависимости, сборки и локфайлы
+node_modules/
+dist/
+build/
+coverage/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# 5. Служебные файлы и логи
+.git/
+.vscode/
+.idea/
+.DS_Store
+*.log
+.env*

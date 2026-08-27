@@ -1,8 +1,8 @@
-import Header from './Header.jsx'
-import Footer from './Footer.jsx'
-import { Link } from './router.jsx'
-import AwardIcon from './icons.jsx'
-import AWARDS from './data/awards.json'
+import Header from './Header.jsx';
+import Footer from './Footer.jsx';
+import { Link } from './router.jsx';
+import AwardIcon from './icons.jsx';
+import AWARDS from './data/awards.json';
 
 function AwardCategory({ category }) {
   return (
@@ -25,7 +25,7 @@ function AwardCategory({ category }) {
         ))}
       </div>
     </article>
-  )
+  );
 }
 
 export default function AwardsPage() {
@@ -43,7 +43,9 @@ export default function AwardsPage() {
             </div>
             <h1 className="awards-page__title">Награды Яковлева А.Е.</h1>
             <p className="awards-page__subtitle">
-              Память о нём — не в списках наград, но за каждой наградой часы и годы кропотливого труда, его радости и печали, его открытия и труды, как дар, который остается с нами навсегда…
+              Память о нём — не в списках наград, но за каждой наградой часы и годы кропотливого
+              труда, его радости и печали, его открытия и труды, как дар, который остается с нами
+              навсегда…
             </p>
           </div>
 
@@ -57,5 +59,5 @@ export default function AwardsPage() {
 
       <Footer />
     </div>
-  )
+  );
 }

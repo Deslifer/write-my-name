@@ -1,15 +1,15 @@
-import Header from './Header.jsx'
-import Footer from './Footer.jsx'
-import { Link } from './router.jsx'
-import SCIENTISTS from './data/scientists.json'
+import Header from './Header.jsx';
+import Footer from './Footer.jsx';
+import { Link } from './router.jsx';
+import SCIENTISTS from './data/scientists.json';
 
 function ContentBlock({ block }) {
-  if (block.type === 'h4') return <h2 className="scientist-detail__h4">{block.text}</h2>
-  return <p className="scientist-detail__p">{block.text}</p>
+  if (block.type === 'h4') return <h2 className="scientist-detail__h4">{block.text}</h2>;
+  return <p className="scientist-detail__p">{block.text}</p>;
 }
 
 export default function ScientistDetailPage({ slug }) {
-  const s = SCIENTISTS.find((x) => x.slug === slug)
+  const s = SCIENTISTS.find((x) => x.slug === slug);
 
   if (!s) {
     return (
@@ -17,11 +17,13 @@ export default function ScientistDetailPage({ slug }) {
         <Header theme="onLight" />
         <main className="scientist-detail scientist-detail--missing">
           <p>Такой страницы учёного не нашлось.</p>
-          <Link to="/scientists" className="btn">К списку учёных</Link>
+          <Link to="/scientists" className="btn">
+            К списку учёных
+          </Link>
         </main>
         <Footer />
       </div>
-    )
+    );
   }
 
   return (
@@ -65,5 +67,5 @@ export default function ScientistDetailPage({ slug }) {
 
       <Footer />
     </div>
-  )
+  );
 }

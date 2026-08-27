@@ -1,0 +1,242 @@
+[
+  {
+    "id": "frag-001",
+    "origColor": "#779DBF",
+    "cx": 210.6,
+    "cy": 250.3
+  },
+  {
+    "id": "frag-002",
+    "origColor": "#C3A6BA",
+    "cx": 192.7,
+    "cy": 186.8
+  },
+  {
+    "id": "frag-003",
+    "origColor": "#C3A6BA",
+    "cx": 279.8,
+    "cy": 181.3
+  },
+  {
+    "id": "frag-004",
+    "origColor": "#786980",
+    "cx": 267.0,
+    "cy": 311.6
+  },
+  {
+    "id": "frag-005",
+    "origColor": "#87A4A8",
+    "cx": 152.0,
+    "cy": 357.9
+  },
+  {
+    "id": "frag-006",
+    "origColor": "#D6CC70",
+    "cx": 210.6,
+    "cy": 364.2
+  },
+  {
+    "id": "frag-007",
+    "origColor": "#DF8780",
+    "cx": 240.2,
+    "cy": 300.9
+  },
+  {
+    "id": "frag-008",
+    "origColor": "#E3AE60",
+    "cx": 165.8,
+    "cy": 275.2
+  },
+  {
+    "id": "frag-009",
+    "origColor": "#956192",
+    "cx": 146.2,
+    "cy": 309.1
+  },
+  {
+    "id": "frag-010",
+    "origColor": "#6B9194",
+    "cx": 93.2,
+    "cy": 146.0
+  },
+  {
+    "id": "frag-011",
+    "origColor": "#9F9190",
+    "cx": 234.1,
+    "cy": 324.1
+  },
+  {
+    "id": "frag-012",
+    "origColor": "#ABBEC1",
+    "cx": 329.8,
+    "cy": 492.2
+  },
+  {
+    "id": "frag-013",
+    "origColor": "#ABBEC1",
+    "cx": 325.0,
+    "cy": 389.0
+  },
+  {
+    "id": "frag-014",
+    "origColor": "#ECAA6D",
+    "cx": 243.1,
+    "cy": 382.0
+  },
+  {
+    "id": "frag-015",
+    "origColor": "#AC8681",
+    "cx": 422.4,
+    "cy": 322.4
+  },
+  {
+    "id": "frag-016",
+    "origColor": "#DBB079",
+    "cx": 357.6,
+    "cy": 250.4
+  },
+  {
+    "id": "frag-017",
+    "origColor": "#DBB079",
+    "cx": 441.5,
+    "cy": 261.2
+  },
+  {
+    "id": "frag-018",
+    "origColor": "#446668",
+    "cx": 316.9,
+    "cy": 232.2
+  },
+  {
+    "id": "frag-019",
+    "origColor": "#446668",
+    "cx": 367.3,
+    "cy": 227.9
+  },
+  {
+    "id": "frag-020",
+    "origColor": "#ABBEC1",
+    "cx": 278.3,
+    "cy": 248.9
+  },
+  {
+    "id": "frag-021",
+    "origColor": "#E7978C",
+    "cx": 307.7,
+    "cy": 204.4
+  },
+  {
+    "id": "frag-022",
+    "origColor": "#BDB268",
+    "cx": 331.7,
+    "cy": 221.9
+  },
+  {
+    "id": "frag-023",
+    "origColor": "#BDB268",
+    "cx": 351.0,
+    "cy": 206.0
+  },
+  {
+    "id": "frag-024",
+    "origColor": "#90BB81",
+    "cx": 244.0,
+    "cy": 250.0
+  },
+  {
+    "id": "frag-025",
+    "origColor": "#BE9B47",
+    "cx": 250.9,
+    "cy": 199.6
+  },
+  {
+    "id": "frag-026",
+    "origColor": "#BE9B47",
+    "cx": 256.0,
+    "cy": 219.5
+  },
+  {
+    "id": "frag-027",
+    "origColor": "#D16F52",
+    "cx": 260.2,
+    "cy": 240.0
+  },
+  {
+    "id": "frag-028",
+    "origColor": "#D16F52",
+    "cx": 282.0,
+    "cy": 268.6
+  },
+  {
+    "id": "frag-029",
+    "origColor": "#C7C4E2",
+    "cx": 338.2,
+    "cy": 320.9
+  },
+  {
+    "id": "frag-030",
+    "origColor": "#B78DA4",
+    "cx": 355.2,
+    "cy": 287.0
+  },
+  {
+    "id": "frag-031",
+    "origColor": "#87AB8F",
+    "cx": 369.6,
+    "cy": 370.7
+  },
+  {
+    "id": "frag-032",
+    "origColor": "#B2A091",
+    "cx": 290.9,
+    "cy": 314.3
+  },
+  {
+    "id": "frag-033",
+    "origColor": "#779DBF",
+    "cx": 296.9,
+    "cy": 256.1
+  },
+  {
+    "id": "frag-034",
+    "origColor": "#ABBEC1",
+    "cx": 296.9,
+    "cy": 256.1
+  },
+  {
+    "id": "frag-035",
+    "origColor": "#ABBEC1",
+    "cx": 273.8,
+    "cy": 256.3
+  },
+  {
+    "id": "frag-036",
+    "origColor": "#ABBEC1",
+    "cx": 301.6,
+    "cy": 257.0
+  },
+  {
+    "id": "frag-037",
+    "origColor": "#C68958",
+    "cx": 315.0,
+    "cy": 305.2
+  },
+  {
+    "id": "frag-038",
+    "origColor": "#C68958",
+    "cx": 304.6,
+    "cy": 305.2
+  },
+  {
+    "id": "frag-039",
+    "origColor": "#C68958",
+    "cx": 304.6,
+    "cy": 310.2
+  },
+  {
+    "id": "frag-040",
+    "origColor": "#C68958",
+    "cx": 310.1,
+    "cy": 319.0
+  }
+]
