@@ -970,6 +970,15 @@ main {
   padding: 32px var(--edge-pad) 0;
 }
 
+.atlas-page__title {
+  /* Заголовок бывает в одну строку ("Сунтарский улус (район)") и в две
+     ("Верхневилюйское комиссарство (зимовье)") — без резерва высоты вся
+     карта с легендой ниже подпрыгивала при переключении года. Считаем
+     под худший случай: h1 до 2 строк (28px*2) + подпись-период (margin
+     12px + 28px строка). */
+  min-height: 96px;
+}
+
 .atlas-page__title h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -1036,7 +1045,11 @@ main {
 .atlas-legend {
   flex: 0 0 260px;
   width: 260px;
-  max-height: 640px;
+  /* Раньше был max-height — бокс сжимался под содержимое, и когда у года
+     мало районов (единицы в ранних веках) вместо 26 как в 2026-м, легенда
+     визуально "прыгала" в размере при переключении года. Теперь высота
+     всегда одна и та же, список внутри просто скроллится при переполнении. */
+  height: 640px;
   overflow-y: auto;
   background: var(--color-50);
   border-radius: 12px;
@@ -1239,9 +1252,25 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
+  height: 48px;
   background: none;
   padding: 0;
+}
+
+/* Без цифры-подписи блок короче — justify-content: flex-end выше держит
+   саму засечку на той же высоте, что и у подписанных годов, просто над
+   ней пусто вместо текста. Здесь только чуть приглушаем сам штрих, чтобы
+   центр внимания оставался на подписанных "опорных" годах. */
+.timeline__major--unlabeled .timeline__tick {
+  background: var(--color-150);
+  height: 14px;
+}
+
+.timeline__major--unlabeled.timeline__major--active .timeline__tick {
+  background: var(--color-600);
+  height: 20px;
 }
 
 .timeline__year {
@@ -1281,6 +1310,25 @@ main {
   transition: left 0.2s ease;
 }
 
+/* Показывается только когда у активного года нет постоянной подписи на
+   шкале — иначе непонятно, на какой именно год сейчас переключились. */
+.timeline__handle-year {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  background: var(--color-600);
+  color: var(--color-50);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
   .atlas-map {
     flex-direction: column;
@@ -1289,7 +1337,7 @@ main {
   .atlas-legend {
     width: 100%;
     max-width: none;
-    max-height: 220px;
+    height: 220px;
     order: 2;
   }
   .atlas-map__stage {
@@ -1449,7 +1497,7 @@ main {
 }
 
 .bio-page__inner {
-  max-width: 1232px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -1609,7 +1657,7 @@ main {
 }
 
 .awards-page__inner {
-  max-width: 1232px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -1757,7 +1805,7 @@ main {
 }
 
 .scientists-page__inner {
-  max-width: 1232px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -2043,9 +2091,7 @@ main {
 }
 
 .gallery-page__inner {
-  max-width: 1312px;
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--edge-pad);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2361,9 +2407,7 @@ main {
 }
 
 .legacy-page__inner {
-  max-width: 1312px;
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--edge-pad);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2617,7 +2661,7 @@ main {
 }
 
 .warhist-page__inner {
-  max-width: 660px;
+  max-width: 708px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -2732,9 +2776,7 @@ main {
 }
 
 .keyevents-page__inner {
-  max-width: 1312px;
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--edge-pad);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3139,4 +3181,1315 @@ main {
   .keyevents-period__body {
     align-items: center;
   }
+}
+/* ==================== Article template (Учреждения и др. детальные страницы) ==================== */
+.article-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.article-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.article-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.article-breadcrumb-sep {
+  color: var(--color-400);
+}
+
+.article-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  max-width: 660px;
+}
+
+.article-layout {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 56px;
+  margin-top: 24px;
+}
+
+/* ---------- Сайдбар "Содержание" ---------- */
+.article-toc {
+  flex: 0 0 320px;
+  width: 320px;
+  position: sticky;
+  top: 140px;
+  background: var(--color-bg-2);
+  border-radius: 8px;
+  padding: 20px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+
+.article-toc__title {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.article-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.article-toc__link {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  background: none;
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+  border-radius: 6px;
+  transition: color 0.15s ease;
+}
+
+.article-toc__num {
+  flex: none;
+  color: var(--color-400);
+}
+
+.article-toc__link:hover {
+  color: var(--color-600);
+}
+
+.article-toc__link--active {
+  color: var(--color-600);
+  font-weight: 600;
+}
+
+/* ---------- Колонка контента ---------- */
+.article-content {
+  flex: 0 1 660px;
+  width: 660px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.article-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  scroll-margin-top: 140px;
+}
+
+.article-section__title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.article-section__p {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.article-section__byline {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-600);
+}
+
+.article-section__source {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-400);
+}
+
+.article-image {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4 / 3;
+  background: var(--color-100);
+  border-radius: 4px;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.article-image--wide {
+  max-width: 100%;
+  aspect-ratio: 660 / 465;
+}
+
+@media (max-width: 1100px) {
+  .article-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .article-toc {
+    position: static;
+    width: 100%;
+    max-width: 660px;
+    max-height: none;
+  }
+  .article-content {
+    width: 100%;
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 720px) {
+  .article-page {
+    padding-top: 120px;
+  }
+}
+
+/* ==================== Учреждения и организации района (hub) ==================== */
+.institutions-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.institutions-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.institutions-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 20px;
+}
+
+.institution-card {
+  position: relative;
+  width: 313px;
+  height: 411px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-600);
+  display: block;
+}
+
+.institution-card__photo {
+  position: absolute;
+  inset: 0;
+  background: var(--color-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-bg);
+  text-align: center;
+  padding: 20px;
+}
+
+.institution-card__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  background: linear-gradient(
+    360deg,
+    #2f2b22 0%,
+    rgba(47, 43, 34, 0.88) 57%,
+    rgba(47, 43, 34, 0) 100%
+  );
+}
+
+.institution-card__title {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 24px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-50);
+}
+
+@media (max-width: 720px) {
+  .institutions-page {
+    padding-top: 120px;
+  }
+  .institutions-grid {
+    justify-content: center;
+  }
+}
+
+/* ==================== Времен связующая нить (hub) ==================== */
+.timethread-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.timethread-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.timethread-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  max-width: 615px;
+}
+
+.timethread-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timethread-tabs__btn {
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border: 1px solid var(--color-600);
+  border-radius: 100px;
+  background: none;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-600);
+  white-space: nowrap;
+}
+
+.timethread-tabs__btn--active {
+  background: var(--color-600);
+  color: var(--color-50);
+}
+
+.timethread-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.timethread-section__title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+  text-align: center;
+}
+
+.timethread-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 20px;
+}
+
+/* карточка персонажа — тот же формфактор, что у institution-card (313x411,
+   тёмный фон, скрим-градиент снизу), плюс вторая строка (роль/описание)
+   под именем и вариант без фото — крупные инициалы по центру. */
+.person-card {
+  position: relative;
+  width: 313px;
+  height: 411px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-600);
+  display: block;
+}
+
+.person-card__photo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.person-card__initials {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 75px;
+  color: var(--color-400);
+}
+
+.person-card__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  background: linear-gradient(
+    360deg,
+    #2f2b22 0%,
+    rgba(47, 43, 34, 0.88) 57%,
+    rgba(47, 43, 34, 0) 100%
+  );
+}
+
+.person-card__text {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.person-card__name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-50);
+}
+
+.person-card__role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-50);
+}
+
+@media (max-width: 720px) {
+  .timethread-page {
+    padding-top: 120px;
+  }
+  .timethread-grid {
+    justify-content: center;
+  }
+}
+
+/* ==================== Person detail (Времен связующая нить — персоналии) ==================== */
+.person-detail {
+  background: var(--color-bg);
+  padding-top: 120px;
+}
+
+.person-detail__hero {
+  position: relative;
+  height: 564px;
+  background: var(--color-bg-2);
+  overflow: hidden;
+}
+
+.person-detail__hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-bg-2) 55%, rgba(234, 228, 216, 0) 100%);
+}
+
+.person-detail__hero-inner {
+  position: relative;
+  height: 100%;
+  padding-left: var(--edge-pad);
+  padding-right: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.person-detail__hero-inner .bio-breadcrumbs {
+  position: absolute;
+  top: 37px;
+  left: var(--edge-pad);
+}
+
+.person-detail__hero-text {
+  max-width: 591px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.person-detail__dates {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--color-400);
+}
+
+.person-detail__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.person-detail__role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-400);
+}
+
+.person-detail__hero-photo {
+  position: absolute;
+  right: var(--edge-pad);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 326px;
+  height: 392px;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.person-detail__hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.person-detail__hero-photo span {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+@media (max-width: 1100px) {
+  .person-detail__hero {
+    height: auto;
+    padding: 48px 0;
+  }
+  .person-detail__hero-photo {
+    position: static;
+    transform: none;
+    margin: 32px auto 0;
+  }
+  .person-detail__hero-inner {
+    padding-top: 40px;
+  }
+}
+
+.person-detail__body {
+  max-width: 660px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 56px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.person-detail__section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.person-detail__section-title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.person-detail__p {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.person-detail__figure {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.person-detail__figure-card {
+  width: 100%;
+  max-width: 516px;
+  aspect-ratio: 492 / 368;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.person-detail__figure-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.person-detail__figure-caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+/* ==================== Person detail — расширения: сайдбар-оглавление и полноширинное фото ==================== */
+.person-detail__layout {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 56px;
+  padding: 56px var(--edge-pad) 100px;
+  box-sizing: border-box;
+}
+
+.person-detail__layout .article-toc {
+  margin-top: 0;
+}
+
+.person-detail__layout .person-detail__body {
+  /* внутри двухколоночной раскладки контент — обычная колонка фикс.
+     ширины, а не центрированный блок сам по себе (центрирование и так
+     обеспечивает flex-раскладка .person-detail__layout) */
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  width: 660px;
+  flex: 0 1 660px;
+  align-items: flex-start;
+}
+
+.person-detail__figure-full {
+  width: 100%;
+  aspect-ratio: 660 / 623;
+  background: var(--color-100);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.person-detail__figure-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .person-detail__layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .person-detail__layout .article-toc {
+    position: static;
+    width: 100%;
+    max-width: 660px;
+    max-height: none;
+  }
+  .person-detail__layout .person-detail__body {
+    width: 100%;
+    max-width: 660px;
+  }
+}
+
+/* ==================== Person detail — карточка-вложение (скачать файл) ==================== */
+.person-detail__attachment {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  gap: 24px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+}
+
+.person-detail__attachment-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.person-detail__attachment-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  background: var(--color-150);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.person-detail__attachment-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.person-detail__attachment-download {
+  flex: none;
+  font-size: 18px;
+  color: var(--color-300, var(--color-400));
+}
+
+/* ==================== Народный театр — уникальный лендинг ==================== */
+.theatre-page {
+  background: var(--color-bg);
+}
+
+/* --- Hero --- */
+.theatre-hero {
+  position: relative;
+  padding-top: 120px;
+  min-height: 684px;
+  background: var(--color-bg-2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.theatre-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-bg-2) 55%, rgba(234, 228, 216, 0) 100%);
+}
+
+.theatre-hero__crumbs {
+  position: absolute;
+  top: 37px;
+  left: var(--edge-pad);
+  z-index: 1;
+}
+
+.theatre-hero__inner {
+  position: relative;
+  padding: 100px var(--edge-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  box-sizing: border-box;
+}
+
+.theatre-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 576px;
+}
+
+.theatre-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.theatre-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.theatre-badge__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.theatre-badge__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theatre-badge__text p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+}
+
+.theatre-badge__more {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.theatre-hero__collage {
+  position: relative;
+  flex: 1;
+  min-height: 480px;
+  margin-right: var(--edge-pad);
+  display: none;
+}
+
+.theatre-photo-card {
+  position: absolute;
+  background: var(--color-50);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.theatre-photo-card--1 {
+  width: 232px;
+  height: 320px;
+  left: 0;
+  top: 60px;
+}
+.theatre-photo-card--2 {
+  width: 320px;
+  height: 190px;
+  right: 0;
+  top: 0;
+}
+.theatre-photo-card--3 {
+  width: 292px;
+  height: 210px;
+  right: 20px;
+  bottom: 0;
+}
+
+@media (min-width: 1280px) {
+  .theatre-hero__collage {
+    display: block;
+  }
+}
+
+/* --- Сквозь время и архивы --- */
+.theatre-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.theatre-section-title--center {
+  text-align: center;
+}
+
+.theatre-stages {
+  background: var(--color-bg);
+  padding: 80px var(--edge-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.theatre-stages__lead {
+  max-width: 508px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+}
+
+.theatre-stages__row {
+  width: 100%;
+  max-width: 1312px;
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.theatre-stage-card {
+  flex: 1 1 280px;
+  max-width: 426px;
+  height: 200px;
+  box-sizing: border-box;
+  background: var(--color-bg-2);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.theatre-stage-card__text {
+  flex: 1 1 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.theatre-stage-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.theatre-stage-card__cta {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.theatre-stage-card__photo {
+  flex: none;
+  width: 45%;
+  background: var(--color-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-400);
+}
+
+.theatre-stage-card__photo--tinted {
+  background: #b78e7a;
+  color: var(--color-50);
+}
+
+.theatre-thread {
+  width: 100%;
+  max-width: 1312px;
+  height: 20px;
+  position: relative;
+  border-top: 1px solid var(--color-150);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15%;
+  box-sizing: border-box;
+}
+
+.theatre-thread__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-150);
+  transform: translateY(-10px);
+}
+
+/* --- Архивные материалы --- */
+.theatre-archive {
+  background: var(--color-bg-2);
+  padding: 80px var(--edge-pad);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.theatre-archive__inner {
+  max-width: 1312px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.theatre-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theatre-tabs__btn {
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border: 1px solid var(--color-600);
+  border-radius: 100px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-600);
+  white-space: nowrap;
+}
+
+.theatre-tabs__btn--active {
+  background: var(--color-600);
+  color: var(--color-50);
+}
+
+.theatre-gallery {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.theatre-gallery__photo {
+  flex: 1 1 280px;
+  max-width: 316px;
+  aspect-ratio: 316 / 211;
+  background: var(--color-50);
+  border: 1px solid var(--color-150);
+  border-radius: 4px;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.theatre-gallery__photo:hover {
+  box-shadow: 0px 4px 12px rgba(12, 12, 13, 0.12);
+  transform: translateY(-2px);
+}
+
+.theatre-gallery__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+/* --- Сборник документов --- */
+.theatre-collection-wrap {
+  background: var(--color-bg);
+  padding: 80px var(--edge-pad) 100px;
+  max-width: 1512px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.theatre-collection {
+  background: var(--color-bg-2);
+  border-radius: 16px;
+  padding: 56px;
+  box-sizing: border-box;
+  display: flex;
+  gap: 56px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.theatre-collection__book {
+  flex: none;
+  width: 220px;
+  aspect-ratio: 220 / 320;
+  background: linear-gradient(160deg, #5b6f8c, #3f4f66);
+  border-radius: 4px;
+  box-shadow: 0px 8px 24px rgba(12, 12, 13, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-50);
+}
+
+.theatre-collection__text {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.theatre-collection__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--color-600);
+}
+
+.theatre-collection__year {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-400);
+}
+
+.theatre-collection__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+}
+
+.theatre-collection__cta {
+  align-self: flex-start;
+  box-sizing: border-box;
+  padding: 16px 24px;
+  background: var(--color-600);
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-50);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .theatre-hero {
+    padding-top: 100px;
+    min-height: auto;
+  }
+  .theatre-stages,
+  .theatre-archive,
+  .theatre-collection-wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .theatre-stage-card {
+    height: auto;
+    flex-direction: column;
+  }
+  .theatre-stage-card__photo {
+    width: 100%;
+    height: 160px;
+  }
+  .theatre-collection {
+    padding: 32px;
+  }
+}
+
+/* ==================== Единый плейсхолдер для отсутствующих фото ==================== */
+.placeholder-photo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-150);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.placeholder-photo svg {
+  width: 32%;
+  max-width: 48px;
+  min-width: 24px;
+  height: auto;
+}
+
+.placeholder-photo__label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-400);
+  text-align: center;
+  max-width: 90%;
+}
+
+/* --- Лайтбокс: фото в полный размер (клик по архивным материалам) --- */
+.theatre-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(19, 17, 14, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  box-sizing: border-box;
+  animation: theatre-lightbox-fade 0.15s ease;
+}
+
+@keyframes theatre-lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.theatre-lightbox__close {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-50);
+  color: var(--color-600);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theatre-lightbox__frame {
+  max-width: min(640px, 90vw);
+  max-height: 85vh;
+  background: var(--color-50);
+  border-radius: 8px;
+  box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theatre-lightbox__frame:has(.placeholder-photo) {
+  width: min(560px, 90vw);
+  aspect-ratio: 3 / 4;
+}
+
+.theatre-lightbox__frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }

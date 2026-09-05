@@ -29,6 +29,7 @@ const TOPICS = [
   {
     id: 'institutions',
     title: 'Учреждения и организации района',
+    to: '/institutions',
     photos: [
       { label: 'РДК, фото театра', w: 198, h: 129, left: 32, top: 38.16, rot: -5.28 },
       { label: 'image', w: 196, h: 131, left: 88.71, top: 144, rot: 2.06 },
@@ -61,6 +62,7 @@ const TOPICS = [
   {
     id: 'memory-thread',
     title: 'Времен связующая нить. Да возродится имя сие',
+    to: '/legacy/time-thread',
     tall: true,
     photos: [
       {

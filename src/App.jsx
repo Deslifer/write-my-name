@@ -264,10 +264,6 @@ function Testimonials() {
       <div className="testimonials__head">
         <div>
           <h2 className="section-title">О жизненном пути и наследии А. Е. Яковлева</h2>
-          <p className="section-subtitle">
-            Воспоминания коллег, ученых и земляков о жизненном пути, научном наследии и вкладе А. Е.
-            Яковлева
-          </p>
         </div>
         {pages.length > 1 && (
           <div className="testimonials__arrows">

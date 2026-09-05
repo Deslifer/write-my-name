@@ -41,19 +41,16 @@ function nearestYear(year, yearsList) {
   );
 }
 
-function buildMinorTicks(yearsList) {
-  const ticks = [];
-  for (let i = 0; i < yearsList.length - 1; i++) {
-    const span = yearsList[i + 1] - yearsList[i];
-    const count = Math.min(6, Math.max(1, Math.round(span / 10)));
-    const p0 = yearIndexToPercent(i, yearsList);
-    const p1 = yearIndexToPercent(i + 1, yearsList);
-    for (let j = 1; j <= count; j++) {
-      ticks.push({ key: `${yearsList[i]}-${j}`, percent: p0 + ((p1 - p0) * j) / (count + 1) });
-    }
-  }
-  return ticks;
-}
+// Какие годы на шкале подписываются числом — просто список, а не расчёт.
+// Раньше подпись получал КАЖДЫЙ год (при 35+ годах сливалось в кашу), потом
+// пробовали жадный алгоритм по расстоянию между точками — решили, что явный
+// список удобнее: его можно поправить руками в любой момент (добавить/убрать
+// конкретный год), не гадая, как на это отреагирует формула. Год, которого
+// нет в этом списке, всё равно кликабелен — просто у его засечки нет цифры
+// под ней (см. рендер .timeline__major и .timeline__major--unlabeled).
+export const LABELED_YEARS = [
+  1760, 1783, 1801, 1804, 1816, 1832, 1899, 1914, 1930, 1963, 1966, 1992, 2026,
+];
 
 const PlusIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -413,8 +410,13 @@ export default function AtlasPage() {
   const trackRef = useRef(null);
   const dragging = useRef(false);
 
-  // Расчет промежуточных меток под текущий массив годов
-  const minorTicks = useMemo(() => buildMinorTicks(currentYears), [currentYears]);
+  // Множество для быстрой проверки — и сразу отфильтровано по реально
+  // существующим в этом режиме годам (LABELED_YEARS общий на оба режима,
+  // мало ли там окажется год, которого в EXTERNAL_YEARS вообще нет).
+  const labeledYears = useMemo(
+    () => new Set(LABELED_YEARS.filter((y) => currentYears.includes(y))),
+    [currentYears],
+  );
 
   // Переключение режима: если в новом режиме текущего года нет, находим ближайший
   const handleModeChange = (newMode) => {
@@ -470,13 +472,20 @@ export default function AtlasPage() {
 
   const handlePointerDown = (e) => {
     dragging.current = true;
+    // Захватываем указатель на этом элементе — все последующие pointermove
+    // будут приходить сюда же, даже если курсор уйдёт за пределы шкалы (а
+    // так и бывает: после клика меняется год → меняется высота заголовка/
+    // списка территорий над шкалой → сама шкала подскакивает по Y прямо
+    // посреди перетаскивания, и без capture драг мог "потерять" курсор).
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     selectYearFromClientX(e.clientX);
   };
   const handlePointerMove = (e) => {
     if (dragging.current) selectYearFromClientX(e.clientX);
   };
-  const stopDragging = () => {
+  const stopDragging = (e) => {
     dragging.current = false;
+    e?.currentTarget?.releasePointerCapture?.(e.pointerId);
   };
 
   return (
@@ -623,33 +632,42 @@ export default function AtlasPage() {
         {/* Шкала таймлайна с динамическими годами */}
         <div
           className="timeline"
-          ref={trackRef}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={stopDragging}
           onPointerLeave={stopDragging}>
-          <div className="timeline__track">
-            {minorTicks.map((t) => (
-              <span key={t.key} className="timeline__minor" style={{ left: `${t.percent}%` }} />
-            ))}
-            {currentYears.map((y) => (
-              <button
-                key={y}
-                type="button"
-                className={`timeline__major ${y === year ? 'timeline__major--active' : ''}`}
-                style={{ left: `${yearToPercent(y, currentYears)}%` }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setYear(y);
-                }}>
-                <span className="timeline__year">{y}</span>
-                <span className="timeline__tick" />
-              </button>
-            ))}
+          {/* Замеряем именно этот трек, а не внешний .timeline с паддингами —
+              все left:X% у меток посчитаны относительно его ширины, а не
+              внешнего контейнера. Раньше ref стоял на .timeline (с паддингом
+              --edge-pad, обычно 100px+), из-за чего клик "мимо" по краям и
+              вообще неточно попадал в год — координаты считались в разных
+              системах отсчёта. */}
+          <div className="timeline__track" ref={trackRef}>
+            {currentYears.map((y) => {
+              const hasLabel = labeledYears.has(y);
+              return (
+                <button
+                  key={y}
+                  type="button"
+                  className={`timeline__major ${y === year ? 'timeline__major--active' : ''} ${hasLabel ? '' : 'timeline__major--unlabeled'}`}
+                  style={{ left: `${yearToPercent(y, currentYears)}%` }}
+                  aria-label={`${y} год`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setYear(y);
+                  }}>
+                  {hasLabel && <span className="timeline__year">{y}</span>}
+                  <span className="timeline__tick" />
+                </button>
+              );
+            })}
             <div
               className="timeline__handle"
-              style={{ left: `${yearToPercent(year, currentYears)}%` }}
-            />
+              style={{ left: `${yearToPercent(year, currentYears)}%` }}>
+              {/* Текущий год виден всегда, даже если у его засечки нет
+                  постоянной подписи — иначе непонятно, куда именно попали. */}
+              {!labeledYears.has(year) && <span className="timeline__handle-year">{year}</span>}
+            </div>
           </div>
         </div>
       </section>
