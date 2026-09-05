@@ -1,10 +1,20 @@
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import SCIENTISTS from './data/scientists.json';
 
 function ContentBlock({ block }) {
   if (block.type === 'h4') return <h2 className="scientist-detail__h4">{block.text}</h2>;
+  if (block.type === 'list') {
+    return (
+      <ul className="scientist-detail__list">
+        {block.items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+    );
+  }
   return <p className="scientist-detail__p">{block.text}</p>;
 }
 
@@ -53,7 +63,7 @@ export default function ScientistDetailPage({ slug }) {
             {s.detail.photo ? (
               <img src={s.detail.photo} alt={s.name} />
             ) : (
-              <span className="scientist-detail__photo-label">{s.detail.photoCaption}</span>
+              <PlaceholderPhoto label={s.detail.photoCaption} />
             )}
           </div>
 

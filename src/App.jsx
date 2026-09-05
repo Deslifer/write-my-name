@@ -16,6 +16,7 @@ import gallery1 from './assets/gallery1.jpg';
 import gallery2 from './assets/gallery2.jpg';
 import gallery3 from './assets/gallery3.jpg';
 import gallery4 from './assets/gallery4.jpg';
+import naslegiMap from './assets/images/atlas/naslegi-map.png';
 
 const ArrowIcon = ({ dir = 'left' }) => (
   <svg
@@ -27,7 +28,7 @@ const ArrowIcon = ({ dir = 'left' }) => (
     aria-hidden="true">
     <path
       d="M12.5 4.5L6 10l6.5 5.5"
-      stroke="#2C2822"
+      stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -37,24 +38,24 @@ const ArrowIcon = ({ dir = 'left' }) => (
 
 const IconBook = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect x="6" y="5" width="18" height="18" rx="2" stroke="#2C2822" strokeWidth="2" />
-    <line x1="12" y1="12" x2="21" y2="12" stroke="#2C2822" strokeWidth="2" />
-    <line x1="12" y1="17" x2="21" y2="17" stroke="#2C2822" strokeWidth="2" />
-    <line x1="12" y1="5" x2="12" y2="23" stroke="#2C2822" strokeWidth="2" />
+    <rect x="6" y="5" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
+    <line x1="12" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="2" />
+    <line x1="12" y1="17" x2="21" y2="17" stroke="currentColor" strokeWidth="2" />
+    <line x1="12" y1="5" x2="12" y2="23" stroke="currentColor" strokeWidth="2" />
   </svg>
 );
 
 const IconFlag = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect x="8" y="4" width="9" height="12" stroke="#2C2822" strokeWidth="2" />
-    <rect x="17" y="7" width="9" height="12" stroke="#2C2822" strokeWidth="2" />
-    <line x1="8" y1="4" x2="8" y2="28" stroke="#2C2822" strokeWidth="2" />
+    <rect x="8" y="4" width="9" height="12" stroke="currentColor" strokeWidth="2" />
+    <rect x="17" y="7" width="9" height="12" stroke="currentColor" strokeWidth="2" />
+    <line x1="8" y1="4" x2="8" y2="28" stroke="currentColor" strokeWidth="2" />
   </svg>
 );
 
 const IconArchive = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect x="4" y="4" width="24" height="24" stroke="#2C2822" strokeWidth="2" />
+    <rect x="4" y="4" width="24" height="24" stroke="currentColor" strokeWidth="2" />
   </svg>
 );
 
@@ -67,7 +68,7 @@ const IconSnowflake = () => (
       height="7"
       rx="1"
       transform="rotate(45 16 4.5)"
-      stroke="#2C2822"
+      stroke="currentColor"
       strokeWidth="2"
     />
     <rect
@@ -77,7 +78,7 @@ const IconSnowflake = () => (
       height="7"
       rx="1"
       transform="rotate(45 16 26.5)"
-      stroke="#2C2822"
+      stroke="currentColor"
       strokeWidth="2"
     />
     <rect
@@ -87,7 +88,7 @@ const IconSnowflake = () => (
       height="7"
       rx="1"
       transform="rotate(45 4.5 16)"
-      stroke="#2C2822"
+      stroke="currentColor"
       strokeWidth="2"
     />
     <rect
@@ -97,7 +98,7 @@ const IconSnowflake = () => (
       height="7"
       rx="1"
       transform="rotate(45 27.5 16)"
-      stroke="#2C2822"
+      stroke="currentColor"
       strokeWidth="2"
     />
     <rect
@@ -107,7 +108,7 @@ const IconSnowflake = () => (
       height="7"
       rx="1"
       transform="rotate(45 16 16)"
-      stroke="#2C2822"
+      stroke="currentColor"
       strokeWidth="2"
     />
   </svg>
@@ -115,8 +116,8 @@ const IconSnowflake = () => (
 
 const IconUsers = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <circle cx="16" cy="11" r="4.5" stroke="#2C2822" strokeWidth="2" />
-    <path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="#2C2822" strokeWidth="2" />
+    <circle cx="16" cy="11" r="4.5" stroke="currentColor" strokeWidth="2" />
+    <path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="currentColor" strokeWidth="2" />
   </svg>
 );
 
@@ -357,7 +358,12 @@ function Atlas() {
             Открыть Атлас
           </Link>
         </div>
-        <Link to="/atlas" className="atlas__placeholder" aria-label="Открыть интерактивный атлас" />
+        <Link
+          to="/atlas"
+          className="atlas__placeholder"
+          style={{ backgroundImage: `url(${naslegiMap})` }}
+          aria-label="Открыть интерактивный атлас"
+        />
       </div>
     </section>
   );
@@ -374,7 +380,9 @@ function Publications() {
             составителем или консультантом
           </p>
         </div>
-        <button className="btn btn--outline">Смотреть публикации</button>
+        <Link to="/publications" className="btn btn--outline">
+          Смотреть публикации
+        </Link>
       </div>
       <div className="publications__grid">
         {BOOKS.map((b) => (
@@ -422,28 +430,6 @@ function Gallery() {
   );
 }
 
-function Encyclopedia() {
-  return (
-    <section className="encyclopedia">
-      <div className="encyclopedia__head">
-        <div>
-          <h2 className="section-title">Энциклопедия района</h2>
-          <p className="section-subtitle">
-            Рыбатекст поможет дизайнеру, верстальщику, вебмастеру сгенерировать несколько абзацев
-            более менее осмысленного текста рыбы на русском языке
-          </p>
-        </div>
-        <button className="btn">Открыть Атлас</button>
-      </div>
-      <div className="encyclopedia__grid">
-        <div className="encyclopedia__placeholder" />
-        <div className="encyclopedia__placeholder" />
-        <div className="encyclopedia__placeholder" />
-      </div>
-    </section>
-  );
-}
-
 export default function App() {
   return (
     <div className="page">
@@ -458,7 +444,6 @@ export default function App() {
         <Atlas />
         <Publications />
         <Gallery />
-        <Encyclopedia />
       </main>
       <Footer />
     </div>

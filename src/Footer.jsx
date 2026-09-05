@@ -25,7 +25,6 @@ export default function Footer() {
           </div>
           <div className="footer__col">
             <p className="footer__col-title">Атлас</p>
-            <a href="#">Энциклопедия жизни района</a>
             <a href="#">Публикаторская деятельность</a>
             <Link to="/gallery">История жизни через фотографии</Link>
           </div>

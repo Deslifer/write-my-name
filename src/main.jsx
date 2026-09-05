@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider, useRoute } from './router.jsx';
 import App from './App.jsx';
+import PublicationsPage from './PublicationsPage.jsx';
+import PublicationDetailPage from './PublicationDetailPage.jsx';
 import AtlasPage from './AtlasPage.jsx';
 import BiographyPage from './BiographyPage.jsx';
 import AwardsPage from './AwardsPage.jsx';
@@ -110,6 +112,9 @@ function Root() {
   if (path === '/institutions/archive') return <ArticlePage {...archive} />;
   if (path === '/institutions/museums') return <ArticlePage {...museums} />;
   if (path === '/institutions/theatre') return <TheatrePage />;
+  if (path === '/publications') return <PublicationsPage />;
+  if (path.startsWith('/publications/'))
+    return <PublicationDetailPage id={path.slice('/publications/'.length)} />;
   return <App />;
 }
 

@@ -7,6 +7,7 @@ src/assets/**/*.svg
 # 2. Сгенерированные файлы и промежуточные отчеты
 # albums.generated.json генерируется скриптом build-albums.mjs, дублировать его не нужно
 src/data/albums.generated.json
+src/atlasData.js
 public/maps/**/*-report.json
 *-report.json
 
