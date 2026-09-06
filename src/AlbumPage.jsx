@@ -165,7 +165,7 @@ export default function AlbumPage({ slug }) {
 
   return (
     <div className="page page--dark-album">
-      <Header theme="onLight" />
+      <Header theme="onDark" />
 
       <main className="album-page">
         <div className="bio-breadcrumbs bio-breadcrumbs--center bio-breadcrumbs--onDark">

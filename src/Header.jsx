@@ -25,7 +25,6 @@ const NAV_ITEMS = [
   { label: 'Интерактивный атлас', to: '/atlas' },
   { label: 'Публикаторская деятельность', to: '/publications' },
   { label: 'История жизни через фотографии', to: '/gallery' },
-  { label: 'Энциклопедия района', to: '/' },
 ];
 
 const Chevron = ({ open }) => (
@@ -88,7 +87,7 @@ export default function Header({ theme = 'onImage' }) {
           <div
             className="header__nav-wrap"
             key={item.label}
-            onMouseEnter={() => item.submenu && openWithLabel(item.label)}>
+            onMouseEnter={() => (item.submenu ? openWithLabel(item.label) : setOpenMenu(null))}>
             {item.submenu ? (
               <button
                 type="button"
@@ -103,7 +102,7 @@ export default function Header({ theme = 'onImage' }) {
                 {item.label}
               </Link>
             )}
-            {item.submenu && <span className="header__nav-underline" />}
+            <span className="header__nav-underline" />
           </div>
         ))}
       </nav>

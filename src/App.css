@@ -82,6 +82,22 @@ button {
   color: var(--color-700);
 }
 
+/* Тёмная тема хедера — сплошной тёмно-коричневый фон (как на странице
+   альбома), светлый текст. В отличие от onImage не абсолютно
+   спозиционирован поверх фото, а обычный блок в потоке страницы, со своим
+   собственным фоном — используется там, где под хедером нет фотографии,
+   но страница сама по себе тёмная. */
+.header--onDark {
+  position: relative;
+  background: #484138;
+  color: var(--color-50);
+}
+
+.header--onDark .header__nav-item,
+.header--onDark .header__logo {
+  color: var(--color-50);
+}
+
 .header__logo {
   font-family: var(--font-display);
   font-size: 20px;
@@ -131,11 +147,18 @@ button {
   transition: background 0.2s ease;
 }
 
-.header__nav-item--active + .header__nav-underline {
+.header__nav-item--active + .header__nav-underline,
+.header__nav-wrap:hover .header__nav-underline {
   background: var(--color-600);
 }
 
-.header--onImage .header__nav-item--active + .header__nav-underline {
+.header--onImage .header__nav-item--active + .header__nav-underline,
+.header--onImage .header__nav-wrap:hover .header__nav-underline {
+  background: var(--color-50);
+}
+
+.header--onDark .header__nav-item--active + .header__nav-underline,
+.header--onDark .header__nav-wrap:hover .header__nav-underline {
   background: var(--color-50);
 }
 
@@ -186,6 +209,32 @@ button {
 
 .header__dropdown-link:hover {
   opacity: 0.6;
+}
+
+/* Тёмная тема выпадающего меню — используется вместе с header--onDark */
+.header--onDark .header__dropdown {
+  background: #484138;
+  border-bottom-color: rgba(251, 248, 243, 0.15);
+}
+
+.header--onDark .header__dropdown-link {
+  color: var(--color-50);
+}
+
+/* onImage — хедер прозрачный и лежит поверх фото, поэтому сплошную
+   светлую панель туда не поставить (будет спорить с фото под ней).
+   Вместо этого — тёмное полупрозрачное "стекло" со светлым текстом,
+   читаемое на любом фоне снизу. */
+.header--onImage .header__dropdown {
+  background: rgba(19, 17, 14, 0);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom-color: rgba(251, 248, 243, 0.15);
+  box-shadow: none;
+}
+
+.header--onImage .header__dropdown-link {
+  color: var(--color-50);
 }
 
 /* ---------- Hero ---------- */
@@ -551,7 +600,9 @@ main {
   flex-direction: column;
   gap: 32px;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .heritage-card:hover {
@@ -577,7 +628,9 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .heritage-card__body {
@@ -3380,7 +3433,9 @@ main {
   aspect-ratio: 4 / 3;
   background: var(--color-100);
   border-radius: 4px;
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3423,7 +3478,9 @@ main {
 }
 
 @media (max-width: 720px) {
-  .article-page { padding-top: 120px; }
+  .article-page {
+    padding-top: 120px;
+  }
 }
 
 /* ==================== Учреждения и организации района (hub) ==================== */
@@ -3477,7 +3534,12 @@ main {
   right: 0;
   bottom: 0;
   height: 60%;
-  background: linear-gradient(360deg, #2f2b22 0%, rgba(47, 43, 34, 0.88) 57%, rgba(47, 43, 34, 0) 100%);
+  background: linear-gradient(
+    360deg,
+    #2f2b22 0%,
+    rgba(47, 43, 34, 0.88) 57%,
+    rgba(47, 43, 34, 0) 100%
+  );
 }
 
 .institution-card__title {
@@ -3494,8 +3556,12 @@ main {
 }
 
 @media (max-width: 720px) {
-  .institutions-page { padding-top: 120px; }
-  .institutions-grid { justify-content: center; }
+  .institutions-page {
+    padding-top: 120px;
+  }
+  .institutions-grid {
+    justify-content: center;
+  }
 }
 
 /* ==================== Времен связующая нить (hub) ==================== */
@@ -3611,7 +3677,12 @@ main {
   right: 0;
   bottom: 0;
   height: 60%;
-  background: linear-gradient(360deg, #2f2b22 0%, rgba(47, 43, 34, 0.88) 57%, rgba(47, 43, 34, 0) 100%);
+  background: linear-gradient(
+    360deg,
+    #2f2b22 0%,
+    rgba(47, 43, 34, 0.88) 57%,
+    rgba(47, 43, 34, 0) 100%
+  );
 }
 
 .person-card__text {
@@ -3643,8 +3714,12 @@ main {
 }
 
 @media (max-width: 720px) {
-  .timethread-page { padding-top: 120px; }
-  .timethread-grid { justify-content: center; }
+  .timethread-page {
+    padding-top: 120px;
+  }
+  .timethread-grid {
+    justify-content: center;
+  }
 }
 
 /* ==================== Person detail (Времен связующая нить — персоналии) ==================== */
@@ -4068,7 +4143,9 @@ main {
 .theatre-photo-card {
   position: absolute;
   background: var(--color-50);
-  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
   border-radius: 8px;
   padding: 12px;
   box-sizing: border-box;
@@ -4081,9 +4158,24 @@ main {
   color: var(--color-400);
 }
 
-.theatre-photo-card--1 { width: 232px; height: 320px; left: 0; top: 60px; }
-.theatre-photo-card--2 { width: 320px; height: 190px; right: 0; top: 0; }
-.theatre-photo-card--3 { width: 292px; height: 210px; right: 20px; bottom: 0; }
+.theatre-photo-card--1 {
+  width: 232px;
+  height: 320px;
+  left: 0;
+  top: 60px;
+}
+.theatre-photo-card--2 {
+  width: 320px;
+  height: 190px;
+  right: 0;
+  top: 0;
+}
+.theatre-photo-card--3 {
+  width: 292px;
+  height: 210px;
+  right: 20px;
+  bottom: 0;
+}
 
 @media (min-width: 1280px) {
   .theatre-hero__collage {
@@ -4273,7 +4365,9 @@ main {
   padding: 0;
   box-sizing: border-box;
   cursor: pointer;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 
 .theatre-gallery__photo:hover {
@@ -4372,11 +4466,27 @@ main {
 }
 
 @media (max-width: 900px) {
-  .theatre-hero { padding-top: 100px; min-height: auto; }
-  .theatre-stages, .theatre-archive, .theatre-collection-wrap { padding-left: 24px; padding-right: 24px; }
-  .theatre-stage-card { height: auto; flex-direction: column; }
-  .theatre-stage-card__photo { width: 100%; height: 160px; }
-  .theatre-collection { padding: 32px; }
+  .theatre-hero {
+    padding-top: 100px;
+    min-height: auto;
+  }
+  .theatre-stages,
+  .theatre-archive,
+  .theatre-collection-wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .theatre-stage-card {
+    height: auto;
+    flex-direction: column;
+  }
+  .theatre-stage-card__photo {
+    width: 100%;
+    height: 160px;
+  }
+  .theatre-collection {
+    padding: 32px;
+  }
 }
 
 /* ==================== Единый плейсхолдер для отсутствующих фото ==================== */
@@ -4424,8 +4534,12 @@ main {
 }
 
 @keyframes theatre-lightbox-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .theatre-lightbox__close {
