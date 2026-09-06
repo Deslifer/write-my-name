@@ -6,7 +6,7 @@ import sharp from 'sharp';
 sharp.cache(false);
 
 // 📁 Папка для сканирования
-const TARGET_DIR = './public/albums';
+const TARGET_DIR = './src/assets/images';
 
 const VALID_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp'];
 const MAX_WIDTH = 2000;

@@ -4,6 +4,7 @@
 // покажет PlaceholderPhoto.
 
 import coverNashiDostizheniya2009 from '../assets/images/books/наши достижения в юблейном году (2).jpg';
+import titlepageNashiDostizheniya2009 from '../assets/images/books/наши достижения в юблейном году данные.jpg';
 import coverNashiDostizheniya2010 from '../assets/images/books/Наши достижен 2009-2010.jpg';
 import coverOgoAymah from '../assets/images/books/Оҕо-аймах биһигэр умнуллубат сылларбыт.jpg';
 import coverNapishiImyaMoeSheya from '../assets/images/books/напиши имя моё (шеинская).jpg';
@@ -76,6 +77,78 @@ import coverNaslegi24 from '../assets/images/books/хадан нэһилиэгэ
 import coverNaslegi25 from '../assets/images/books/хоро нэһилиэгэ.jpg';
 import coverNaslegi26 from '../assets/images/books/элгээйи нэһилиэгэ.jpg';
 
+import coverNashiDostizheniya2010Data from '../assets/images/books/Наши достижен 2009-2010__nashi-dostizheniya-2010.jpg';
+import coverOgoAymahData from '../assets/images/books/Оҕо-аймах биһигэр умнуллубат сылларбыт данные.jpg';
+import coverNapishiImyaMoeSheyaData from '../assets/images/books/напиши имя моё (шеинская) данные.jpg';
+import coverHramMuzData from '../assets/images/books/Храм муз на Сунтарской земле данные.jpg';
+import coverSuntarMoyaZemlyaData from '../assets/images/books/Сунтар - моя земля данные.jpg';
+import coverSuntarOtVekaData from '../assets/images/books/СУНТАР от века к веку данные.jpg';
+import coverSuntarProshloeNastoyasheeData from '../assets/images/books/Сунтар прошлое настоящее будущее данные.jpg';
+import coverVolostnoyBiblioteke100Data from '../assets/images/books/Сунтарской волостной библиотеке - 100 лет данные.jpg';
+import coverSuntaarUluusNorotData from '../assets/images/books/Сунтаар улууһугар норуот үөрэҕэриитин сайдыыта данные.jpg';
+import coverSurahsaSuohData from '../assets/images/books/Сураҕа суох сүтүөхпүт суоҕа данные.jpg';
+import coverTimofeevTereshkinBiobiblData from '../assets/images/books/Тимофеев-Терешкин М.Н. ыйынньык данные.jpg';
+import coverPredannyeDetyamData from '../assets/images/books/преданные детям__predannye-detyam.jpg';
+import coverVestnikiPobedyData from '../assets/images/books/Вестники великой победы данные.jpg';
+import coverKyhylToloonData from '../assets/images/books/Кыһыл Толоон данные.jpg';
+import coverTimofeevTereshkinNaRubezheData from '../assets/images/books/Михаил Николаевич Тимофеев-Терешкин на рубеже двух эпох данные.jpg';
+import coverSuntarVRakurseVremeniData from '../assets/images/books/Сунтар в ракурсе времени данные.jpg';
+import coverNapishiImyaMoeBilyuchanData from '../assets/images/books/напиши имя моё (билючан) данные.jpg';
+import coverSuntarskayaNarodnayaShkolaData from '../assets/images/books/Сунтарская народная школа данные.jpg';
+import coverPutevoditelData from '../assets/images/books/путеводитель по сунтарскому улусу данные.jpg';
+import coverPervayaUlusnayaShkolaData from '../assets/images/books/Первая улусная школа Якутии данные.jpg';
+import coverUtuoDyala1Data from '../assets/images/books/Үтүө дьыала ситимэ быстыбат I данные.jpg';
+import coverUtuoDyala2Data from '../assets/images/books/Үтүө дьыала ситимэ быстыбат II данные.jpg';
+import coverYaSkazitelSlepoyData from '../assets/images/books/Я, сказитель слепой, Вижу древней земли пробуждение данные.jpg';
+import coverNarodnyTeatrSbornikData from '../assets/images/books/сунтаарга народнай театр маҥнайгы хардыылара данные.jpg';
+import coverUlitsaNaKotoroyData from '../assets/images/books/Улица, на которой я живу данные.jpg';
+import coverKalendar1Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2001-2007 данные.jpg';
+import coverKalendar2Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2008 данные.jpg';
+import coverKalendar3Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2009 данные.jpg';
+import coverKalendar4Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2010 данные.jpg';
+import coverKalendar5Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2011 данные.jpg';
+import coverKalendar6Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2012 данные.jpg';
+import coverKalendar7Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2013 данные.jpg';
+import coverKalendar8Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2014 данные.jpg';
+import coverKalendar9Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2015 данные.jpg';
+import coverKalendar10Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2016 данные.jpg';
+import coverKalendar11Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2017 данные.jpg';
+import coverKalendar12Data from '../assets/images/books/сунтаар улууһун бэлиэ күннэрэ 2018 данные.jpg';
+import coverKalendar13Data from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2019 данные.jpg';
+import coverKalendar14Data from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2020 данные.jpg';
+import coverKalendar15Data from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2021 данные.jpg';
+import coverKalendar16Data from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2022 данные.jpg';
+import coverKalendar17Data from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2023 данные.jpg';
+import coverSuntarskyUlusVPechatiData from '../assets/images/books/сунтарский улус в печати данные.jpg';
+import coverVoImyaZhizniData from '../assets/images/books/Во имя жизни данные.jpg';
+import coverSuntarskyUlusIstoriyaData from '../assets/images/books/Сунтарский улус история экономика культура фольклор данные.jpg';
+import coverKatehizisData from '../assets/images/books/Катихизис данные.jpg';
+import coverNaslegi1Data from '../assets/images/books/аллыҥа нэһилиэгэ данные.jpg';
+import coverNaslegi2Data from '../assets/images/books/арыылаах нэһилиэгэ данные.jpg';
+import coverNaslegi3Data from '../assets/images/books/бордоҥ нэһилиэгэ данные.jpg';
+import coverNaslegi4Data from '../assets/images/books/бүлүүчээн нэһилиэгэ данные.jpg';
+import coverNaslegi6Data from '../assets/images/books/илимниир нэһилиэгэ данные.jpg';
+import coverNaslegi7Data from '../assets/images/books/кириэстээх нэһилиэгэ данные.jpg';
+import coverNaslegi8Data from '../assets/images/books/куокуну нэһилиэгэ данные.jpg';
+import coverNaslegi9Data from '../assets/images/books/кутана нэһилиэгэ данные.jpg';
+import coverNaslegi10Data from '../assets/images/books/күндэйэ нэһилиэгэ данные.jpg';
+import coverNaslegi11Data from '../assets/images/books/күүкэй нэһилиэгэ данные.jpg';
+import coverNaslegi12Data from '../assets/images/books/кэмпэндээйи нэһилиэгэ данные.jpg';
+import coverNaslegi13Data from '../assets/images/books/маар-күөл нэһилиэгэ данные.jpg';
+import coverNaslegi14Data from '../assets/images/books/наахара нэһилиэгэ данные.jpg';
+import coverNaslegi15Data from '../assets/images/books/сиэйэ нэһилиэгэ данные.jpg';
+import coverNaslegi16Data from '../assets/images/books/сунтаар нэһилиэгэ данные.jpg';
+import coverNaslegi17Data from '../assets/images/books/тойбохой нэһилиэгэ данные.jpg';
+import coverNaslegi18Data from '../assets/images/books/толоон нэһилиэгэ данные.jpg';
+import coverNaslegi19Data from '../assets/images/books/туойдаах нэһилиэгэ данные.jpg';
+import coverNaslegi20Data from '../assets/images/books/түбэй нэһилиэгэ данные.jpg';
+import coverNaslegi21Data from '../assets/images/books/түбэй-дьаархаҥ нэһилиэгэ данные.jpg';
+import coverNaslegi22Data from '../assets/images/books/тэҥкэ нэһилиэгэ данные.jpg';
+import coverNaslegi23Data from '../assets/images/books/устье нэһилиэгэ данные.jpg';
+import coverNaslegi24Data from '../assets/images/books/хадан нэһилиэгэ данные.jpg';
+import coverNaslegi25Data from '../assets/images/books/хоро нэһилиэгэ данные.jpg';
+import coverNaslegi26Data from '../assets/images/books/элгээйи нэһилиэгэ данные.jpg';
+
 export const AUTHORSHIP_TYPES = [
   { id: 'author-compiler', label: 'Автор и автор-составитель' },
   { id: 'scientific-editor', label: 'Научный редактор' },
@@ -127,6 +200,7 @@ export const BOOKS = [
     publisher: 'Дани-Алмас',
     pages: 160,
     cover: coverSuntarOtVeka,
+    images: [coverSuntarOtVeka, coverSuntarOtVekaData],
   },
   {
     id: 'napishi-imya-moe-sheya',
@@ -136,13 +210,20 @@ export const BOOKS = [
     authorshipType: 'author-compiler',
     publisher: 'Муниципальный архив муниципального района «Сунтарский улус (район)»',
     cover: coverNapishiImyaMoeSheya,
+    images: [coverNapishiImyaMoeSheya, coverNapishiImyaMoeSheyaData],
   },
   {
     id: 'hram-muz',
     title: 'Храм муз на Сунтарской земле: 70 лет музейного движения в Сунтарском улусе',
     authors: 'Составитель А.Е. Яковлев',
     authorshipType: 'author-compiler',
+    year: 2006,
+    place: 'Сунтар',
+    pages: 72,
+    udk: '069.8:908(571.56)',
+    bbk: '79.1(2 Рос.Яку)',
     cover: coverHramMuz,
+    images: [coverHramMuz, coverHramMuzData],
   },
   {
     id: 'nashi-dostizheniya-2009',
@@ -151,7 +232,14 @@ export const BOOKS = [
     authors: 'Автор-составитель А.Е. Яковлев',
     authorshipType: 'author-compiler',
     seriesId: 'nashi-dostizheniya-series',
+    year: 2009,
+    place: 'Сунтар',
+    publisher: 'МОУ ДОД Сунтарский Центр детского творчества',
+    pages: 32,
+    udk: '371:374.1(571.56.-37)',
+    bbk: '74.200.587(2Рос.Яку) Н37',
     cover: coverNashiDostizheniya2009,
+    images: [coverNashiDostizheniya2009, titlepageNashiDostizheniya2009],
   },
   {
     id: 'nashi-dostizheniya-2010',
@@ -159,8 +247,14 @@ export const BOOKS = [
       'Наши достижения в 2009/10 учебном году: Достижения воспитанников Сунтарского Центра детского творчества',
     authors: 'Автор-составитель А.Е. Яковлев',
     authorshipType: 'author-compiler',
+    year: 2010,
+    place: 'Сунтар',
+    pages: 40,
+    udk: '371:374.1(571.56.-37)',
+    bbk: '74.200.587(2Рос.Яку) Н37',
     seriesId: 'nashi-dostizheniya-series',
     cover: coverNashiDostizheniya2010,
+    images: [coverNashiDostizheniya2010, coverNashiDostizheniya2010Data],
   },
   {
     id: 'ogo-aymah',
@@ -168,7 +262,13 @@ export const BOOKS = [
       'Оҕо-аймах биһигэр умнуллубат сылларбыт... (Сунтаардааҕы оҕо дьоҕурун сайыннарар киин тэриллибитэ 50 сылыгар ананар)',
     authors: 'Хомуйан оҥордо А.Е. Яковлев',
     authorshipType: 'author-compiler',
+    year: 2009,
+    place: 'Сунтаар',
+    pages: 76,
+    udk: '371:374(571.56)',
+    bbk: '74.200.587(2 Рос.Яку) О39',
     cover: coverOgoAymah,
+    images: [coverOgoAymah, coverOgoAymahData],
   },
   {
     id: 'suntar-moya-zemlya',
@@ -176,38 +276,73 @@ export const BOOKS = [
     authors:
       'Л.А. Архипова, В.П. Афанасьева, Т.Ф. Божедонова, О.М. Кривошапкина, С.Г. Мартынова, В.И. Мордовская, Т.Б. Семенова, А.Е. Яковлев',
     authorshipType: 'author-compiler',
+    year: 2010,
+    place: 'Якутск',
+    publisher: 'Офсет',
+    pages: 132,
+    udk: '908(571.56-37)(075.3)',
+    bbk: '26.89(2Рос.Яку-5)я721',
     cover: coverSuntarMoyaZemlya,
+    images: [coverSuntarMoyaZemlya, coverSuntarMoyaZemlyaData],
   },
   {
     id: 'suntar-proshloe-nastoyashee',
     title: 'Сунтар: прошлое, настоящее, будущее',
     authors: 'Сунтарская средняя общеобразовательная школа №1 имени А.П. Павлова; НОУ «Эврика»',
     authorshipType: 'scientific-editor',
+    year: 2009,
+    place: 'Якутск',
+    pages: 184,
+    udk: '908(571.56-2)',
+    bbk: '26.89(2 Рос.Яку-5)',
+    description:
+      'Научный редактор — А.Е. Яковлев. Директор школы А.С. Матвеев, руководитель проекта А.В. Антонова. Персонифицированный взгляд на историю села Сунтар — каждый период представлен через жизнь одного человека или через призму одного события.',
     cover: coverSuntarProshloeNastoyashee,
+    images: [coverSuntarProshloeNastoyashee, coverSuntarProshloeNastoyasheeData],
   },
   {
     id: 'suntaar-uluus-norot',
     title: 'Сунтаар улууһугар норуот үөрэҕириитин сайдыыта',
     authors: 'хомуйан оҥорон, бэчээккэ бэлэмнээтилэр',
     authorshipType: 'contributor',
+    year: 2009,
+    place: 'Дьокуускай',
+    publisher: 'Бичик',
+    pages: 272,
+    udk: '37(571.56-37)(091)',
+    bbk: '74(2Рос.Яку-5)',
     description: 'За помощь в поиске материалов авторы благодарят А.Е. Яковлева, Т.В. Григорьеву.',
     cover: coverSuntaarUluusNorot,
+    images: [coverSuntaarUluusNorot, coverSuntaarUluusNorotData],
   },
   {
     id: 'surahsa-suoh',
     title: '«Сураҕа суох сүтүөхпут суоҕа...»',
     authorshipType: 'contributor',
+    year: 2010,
+    place: 'Сунтаар',
+    pages: 140,
+    udk: '94.(571.56-37) «1941/1945»-054/65',
+    bbk: '63.3(2Рос.Яку) 622.7890',
     description:
       'Ахтыылары, матырыйааллары, хаартысканы көмөлөспүттэргэ, ол иһигэр А.Е. Яковлевка, библиотека коллектива махталын биллэрэр.',
     cover: coverSurahsaSuoh,
+    images: [coverSurahsaSuoh, coverSurahsaSuohData],
   },
   {
     id: 'volostnoy-biblioteke-100',
     title: 'Сунтарской волостной библиотеке – 100 лет',
     authorshipType: 'contributor',
+    year: 2020,
+    place: 'Якутск',
+    publisher: 'Чопчу',
+    pages: 184,
+    udk: '027.53(571.56-37)(091)(082)',
+    bbk: '78.33(2 Рос.Яку-5)я43',
     description:
       'За помощь в подготовке материалов благодарность муниципальному архиву Сунтарского улуса (заведующий А.Е. Яковлев).',
     cover: coverVolostnoyBiblioteke100,
+    images: [coverVolostnoyBiblioteke100, coverVolostnoyBiblioteke100Data],
   },
   {
     id: 'suntarsky-ulus-v-pechati',
@@ -220,6 +355,7 @@ export const BOOKS = [
     publisher: 'Бичик',
     pages: 416,
     cover: coverSuntarskyUlusVPechati,
+    images: [coverSuntarskyUlusVPechati, coverSuntarskyUlusVPechatiData],
   },
   {
     id: 'vestniki-pobedy',
@@ -227,7 +363,14 @@ export const BOOKS = [
       'Вестники Великой Победы – Кыайыыны ынырбыт суруктар: письма, дневники, блокноты фронтовых лет Сунтарского района',
     authors: 'Составитель Н.К. Кузьмина. Редактор А.Е. Яковлев',
     authorshipType: 'editor-compiler',
+    year: 2015,
+    place: 'Якутск',
+    publisher: 'Компания «Дани-Алмас»',
+    pages: 248,
+    udk: '94(571.56)«1941/1945»',
+    bbk: '63.3(2Рос.Яку)622.78',
     cover: coverVestnikiPobedy,
+    images: [coverVestnikiPobedy, coverVestnikiPobedyData],
   },
   {
     id: 'timofeev-tereshkin-na-rubezhe',
@@ -236,14 +379,27 @@ export const BOOKS = [
     authors:
       'Составитель Н.В. Михалева-Сайа. Редакторы: Н.К. Кузьмина, Н.С. Степанова, А.Е. Яковлев',
     authorshipType: 'editor-compiler',
+    year: 2013,
+    place: 'Якутск',
+    publisher: 'Смик-Мастер. Полиграфия',
+    pages: 616,
+    udk: '957.156(081)+929Тимофеев-Терешкин',
+    bbk: '63.3(2Рос.Яку)',
     cover: coverTimofeevTereshkinNaRubezhe,
+    images: [coverTimofeevTereshkinNaRubezhe, coverTimofeevTereshkinNaRubezheData],
   },
   {
     id: 'predannye-detyam',
     title:
       'Преданные детям. Педагоги дополнительного образования Сунтарского улуса: Биографический справочник',
     authorshipType: 'editor-compiler',
+    year: 2009,
+    place: 'Сунтар',
+    pages: 88,
+    udk: '371.12:374.31(571.56-37)',
+    bbk: '74.200.587(2Рос.Яку)',
     cover: coverPredannyeDetyam,
+    images: [coverPredannyeDetyam, coverPredannyeDetyamData],
   },
   {
     id: 'suntar-v-rakurse-vremeni',
@@ -253,6 +409,7 @@ export const BOOKS = [
     authorshipType: 'editor-compiler',
     publisher: 'Администрация МР «Сунтарский улус (район)», Администрация МО «Сунтарский наслег»',
     cover: coverSuntarVRakurseVremeni,
+    images: [coverSuntarVRakurseVremeni, coverSuntarVRakurseVremeniData],
   },
   {
     id: 'kyhyl-toloon',
@@ -263,6 +420,7 @@ export const BOOKS = [
     place: 'Дьокуускай',
     pages: 192,
     cover: coverKyhylToloon,
+    images: [coverKyhylToloon, coverKyhylToloonData],
   },
   {
     id: 'timofeev-tereshkin-biobibl',
@@ -271,6 +429,7 @@ export const BOOKS = [
     authorshipType: 'editor-compiler',
     publisher: 'Сунтаар кииннэммит библиотечнай ситимэ',
     cover: coverTimofeevTereshkinBiobibl,
+    images: [coverTimofeevTereshkinBiobibl, coverTimofeevTereshkinBiobiblData],
   },
   {
     id: 'narodny-teatr-sbornik',
@@ -278,7 +437,16 @@ export const BOOKS = [
     authors:
       'Составители: А.Е. Яковлев, А.В. Антонова, Л.П. Степанова. Редакторы: И.И. Юрганова, И.Н. Сивцева, С.Н. Максимова',
     authorshipType: 'compiler',
+    year: 2011,
+    place: 'Якутск',
+    publisher: 'Якутский край',
+    pages: 118,
+    udk: '792.2.03(571.56-37)(093)',
+    bbk: '85.334.3(2Рос.Яку-5)л6',
+    description:
+      'Серия «Муниципальные архивы Республики Саха (Якутия)». ISBN 978-5-89053-152-0. Издано Департаментом по архивному делу Республики Саха (Якутия).',
     cover: coverNarodnyTeatrSbornik,
+    images: [coverNarodnyTeatrSbornik, coverNarodnyTeatrSbornikData],
   },
   {
     id: 'utuo-dyala-1',
@@ -286,8 +454,15 @@ export const BOOKS = [
       'Үтүө дьыала ситимэ быстыбат: Сунтаар нэhилиэгэр тыа хаhаайыстыбатын сайдыытын кэрчик кэмнэрэ. Ч. 1',
     authors: 'Хомуйан оҥордулар А.Е. Яковлев, А.И. Васильев, З.В. Иванова, А.К. Васильев',
     authorshipType: 'compiler',
+    year: 2018,
+    place: 'Дьокуускай',
+    publisher: 'Чопчу',
+    pages: 488,
+    udk: '63(571.56-37)(091)',
+    bbk: '4(2Рос.Яку-5)',
     seriesId: 'utuo-dyala-series',
     cover: coverUtuoDyala1,
+    images: [coverUtuoDyala1, coverUtuoDyala1Data],
   },
   {
     id: 'utuo-dyala-2',
@@ -295,8 +470,15 @@ export const BOOKS = [
       'Үтүө дьыала ситимэ быстыбат: Сунтаар нэhилиэгэр тыа хаhаайыстыбатын сайдыытын кэрчик кэмнэрэ. Ч. 2',
     authors: 'Хомуйан оҥордулар А.Е. Яковлев, А.И. Васильев, З.В. Иванова, А.К. Васильев',
     authorshipType: 'compiler',
+    year: 2018,
+    place: 'Дьокуускай',
+    publisher: 'Чопчу',
+    pages: 432,
+    udk: '63(571.56-37)(091)',
+    bbk: '4(2Рос.Яку-5)',
     seriesId: 'utuo-dyala-series',
     cover: coverUtuoDyala2,
+    images: [coverUtuoDyala2, coverUtuoDyala2Data],
   },
   {
     id: 'ya-skazitel-slepoy',
@@ -304,7 +486,14 @@ export const BOOKS = [
       '«Я, сказитель слепой, Вижу древней земли пробуждение…»: К 130-летию М.Н. Тимофеева-Терешкина',
     authors: 'Составители: А.Е. Яковлев, Н.К. Кузьмина. Редактор: Т.Н. Иванова',
     authorshipType: 'compiler',
+    year: 2013,
+    place: 'Сунтар',
+    publisher: 'Улусная типография',
+    pages: 60,
+    udk: '929Тимофеев-Терешкин',
+    bbk: '66.3(2Рос.Яку)6-8Тимофеев-Терешкин',
     cover: coverYaSkazitelSlepoy,
+    images: [coverYaSkazitelSlepoy, coverYaSkazitelSlepoyData],
   },
   {
     id: 'kalendar-1',
@@ -314,6 +503,7 @@ export const BOOKS = [
     year: 2001,
     seriesId: 'kalendar-series',
     cover: coverKalendar1,
+    images: [coverKalendar1, coverKalendar1Data],
   },
   {
     id: 'kalendar-2',
@@ -323,6 +513,7 @@ export const BOOKS = [
     year: 2008,
     seriesId: 'kalendar-series',
     cover: coverKalendar2,
+    images: [coverKalendar2, coverKalendar2Data],
   },
   {
     id: 'kalendar-3',
@@ -332,6 +523,7 @@ export const BOOKS = [
     year: 2009,
     seriesId: 'kalendar-series',
     cover: coverKalendar3,
+    images: [coverKalendar3, coverKalendar3Data],
   },
   {
     id: 'kalendar-4',
@@ -341,6 +533,7 @@ export const BOOKS = [
     year: 2010,
     seriesId: 'kalendar-series',
     cover: coverKalendar4,
+    images: [coverKalendar4, coverKalendar4Data],
   },
   {
     id: 'kalendar-5',
@@ -350,6 +543,7 @@ export const BOOKS = [
     year: 2011,
     seriesId: 'kalendar-series',
     cover: coverKalendar5,
+    images: [coverKalendar5, coverKalendar5Data],
   },
   {
     id: 'kalendar-6',
@@ -359,6 +553,7 @@ export const BOOKS = [
     year: 2012,
     seriesId: 'kalendar-series',
     cover: coverKalendar6,
+    images: [coverKalendar6, coverKalendar6Data],
   },
   {
     id: 'kalendar-7',
@@ -368,6 +563,7 @@ export const BOOKS = [
     year: 2013,
     seriesId: 'kalendar-series',
     cover: coverKalendar7,
+    images: [coverKalendar7, coverKalendar7Data],
   },
   {
     id: 'kalendar-8',
@@ -377,6 +573,7 @@ export const BOOKS = [
     year: 2014,
     seriesId: 'kalendar-series',
     cover: coverKalendar8,
+    images: [coverKalendar8, coverKalendar8Data],
   },
   {
     id: 'kalendar-9',
@@ -386,6 +583,7 @@ export const BOOKS = [
     year: 2015,
     seriesId: 'kalendar-series',
     cover: coverKalendar9,
+    images: [coverKalendar9, coverKalendar9Data],
   },
   {
     id: 'kalendar-10',
@@ -395,6 +593,7 @@ export const BOOKS = [
     year: 2016,
     seriesId: 'kalendar-series',
     cover: coverKalendar10,
+    images: [coverKalendar10, coverKalendar10Data],
   },
   {
     id: 'kalendar-11',
@@ -404,6 +603,7 @@ export const BOOKS = [
     year: 2017,
     seriesId: 'kalendar-series',
     cover: coverKalendar11,
+    images: [coverKalendar11, coverKalendar11Data],
   },
   {
     id: 'kalendar-12',
@@ -413,6 +613,7 @@ export const BOOKS = [
     year: 2018,
     seriesId: 'kalendar-series',
     cover: coverKalendar12,
+    images: [coverKalendar12, coverKalendar12Data],
   },
   {
     id: 'kalendar-13',
@@ -422,6 +623,7 @@ export const BOOKS = [
     year: 2019,
     seriesId: 'kalendar-series',
     cover: coverKalendar13,
+    images: [coverKalendar13, coverKalendar13Data],
   },
   {
     id: 'kalendar-14',
@@ -431,6 +633,7 @@ export const BOOKS = [
     year: 2020,
     seriesId: 'kalendar-series',
     cover: coverKalendar14,
+    images: [coverKalendar14, coverKalendar14Data],
   },
   {
     id: 'kalendar-15',
@@ -440,6 +643,7 @@ export const BOOKS = [
     year: 2021,
     seriesId: 'kalendar-series',
     cover: coverKalendar15,
+    images: [coverKalendar15, coverKalendar15Data],
   },
   {
     id: 'kalendar-16',
@@ -449,6 +653,7 @@ export const BOOKS = [
     year: 2022,
     seriesId: 'kalendar-series',
     cover: coverKalendar16,
+    images: [coverKalendar16, coverKalendar16Data],
   },
   {
     id: 'kalendar-17',
@@ -458,13 +663,21 @@ export const BOOKS = [
     year: 2023,
     seriesId: 'kalendar-series',
     cover: coverKalendar17,
+    images: [coverKalendar17, coverKalendar17Data],
   },
   {
     id: 'pervaya-ulusnaya-shkola',
     title:
       'Первая улусная школа Якутии: документы, фотографии, воспоминания о Сунтарской средней школе № 1 имени А.П. Павлова (1862–2012)',
     authorshipType: 'compiler',
+    year: 2012,
+    place: 'Якутск',
+    publisher: 'Компания «Дани Алмас»',
+    pages: 496,
+    udk: '373(571.56)(091)',
+    bbk: '74.04(2Рос.Яку)',
     cover: coverPervayaUlusnayaShkola,
+    images: [coverPervayaUlusnayaShkola, coverPervayaUlusnayaShkolaData],
   },
   {
     id: 'suntarskaya-narodnaya-shkola',
@@ -473,13 +686,17 @@ export const BOOKS = [
     authorshipType: 'compiler',
     publisher: 'Сунтарский улусный архив',
     cover: coverSuntarskayaNarodnayaShkola,
+    images: [coverSuntarskayaNarodnayaShkola, coverSuntarskayaNarodnayaShkolaData],
   },
   {
     id: 'putevoditel',
     title: 'Путеводитель по Сунтарскому улусу',
     authors: 'Попова А.Ф., Иванова Т.Н., Антонова А.В., Яковлев А.Е., Афанасьев А.Н.',
     authorshipType: 'compiler',
+    year: 2006,
+    place: 'Сунтар',
     cover: coverPutevoditel,
+    images: [coverPutevoditel, coverPutevoditelData],
   },
   {
     id: 'ulitsa-na-kotoroy',
@@ -491,6 +708,7 @@ export const BOOKS = [
     publisher: '«Чопчу»',
     pages: 159,
     cover: coverUlitsaNaKotoroy,
+    images: [coverUlitsaNaKotoroy, coverUlitsaNaKotoroyData],
   },
   {
     id: 'napishi-imya-moe-bilyuchan',
@@ -502,13 +720,21 @@ export const BOOKS = [
     place: 'Якутск',
     publisher: '«Чопчу»',
     cover: coverNapishiImyaMoeBilyuchan,
+    images: [coverNapishiImyaMoeBilyuchan, coverNapishiImyaMoeBilyuchanData],
   },
   {
     id: 'vo-imya-zhizni',
     title: 'Во имя жизни. Сунтарский район в годы Великой Отечественной войны 1941–1945 гг.',
     authors: 'Поисковая экспедиция «Наследники Победы»',
     authorshipType: 'compiler',
+    year: 2015,
+    place: 'Якутск',
+    publisher: 'Компания «Дани-Алмас»',
+    pages: 440,
+    udk: '94(571.56-37)«1941/1945»(082)',
+    bbk: '63.3(2Рос.Яку-5)622.78я43',
     cover: coverVoImyaZhizni,
+    images: [coverVoImyaZhizni, coverVoImyaZhizniData],
   },
   {
     id: 'katehizis',
@@ -521,6 +747,7 @@ export const BOOKS = [
     pages: 96,
     description: 'Идея и инициатива переиздания принадлежат А.Е. Яковлеву.',
     cover: coverKatehizis,
+    images: [coverKatehizis, coverKatehizisData],
   },
   {
     id: 'suntarsky-ulus-istoriya',
@@ -533,6 +760,7 @@ export const BOOKS = [
     description:
       'В сборник вошло 5 статей А.Е. Яковлева: «Из истории административно-территориального деления улуса», «Руководители Сунтарского и Хочинского улусов (до 1917 г.)», «Сунтарский [наслег]», «Сунтарский и Хочинский улусы на рубеже ХIХ–ХХ веков», «Тенкинский [наслег]».',
     cover: coverSuntarskyUlusIstoriya,
+    images: [coverSuntarskyUlusIstoriya, coverSuntarskyUlusIstoriyaData],
   },
   {
     id: 'stati-raznyh-let',
@@ -555,6 +783,7 @@ export const BOOKS = [
     pagesNote: '28 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi1,
+    images: [coverNaslegi1, coverNaslegi1Data],
   },
   {
     id: 'naslegi-2',
@@ -568,6 +797,7 @@ export const BOOKS = [
     pagesNote: '28 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi2,
+    images: [coverNaslegi2, coverNaslegi2Data],
   },
   {
     id: 'naslegi-3',
@@ -581,6 +811,7 @@ export const BOOKS = [
     pagesNote: '28 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi3,
+    images: [coverNaslegi3, coverNaslegi3Data],
   },
   {
     id: 'naslegi-4',
@@ -594,6 +825,7 @@ export const BOOKS = [
     pagesNote: '32 с. [8] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi4,
+    images: [coverNaslegi4, coverNaslegi4Data],
   },
   {
     id: 'naslegi-5',
@@ -620,6 +852,7 @@ export const BOOKS = [
     pagesNote: '28 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi6,
+    images: [coverNaslegi6, coverNaslegi6Data],
   },
   {
     id: 'naslegi-7',
@@ -633,6 +866,7 @@ export const BOOKS = [
     pagesNote: '36 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi7,
+    images: [coverNaslegi7, coverNaslegi7Data],
   },
   {
     id: 'naslegi-8',
@@ -646,6 +880,7 @@ export const BOOKS = [
     pagesNote: '24 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi8,
+    images: [coverNaslegi8, coverNaslegi8Data],
   },
   {
     id: 'naslegi-9',
@@ -659,6 +894,7 @@ export const BOOKS = [
     pagesNote: '44 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi9,
+    images: [coverNaslegi9, coverNaslegi9Data],
   },
   {
     id: 'naslegi-10',
@@ -672,6 +908,7 @@ export const BOOKS = [
     pagesNote: '36 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi10,
+    images: [coverNaslegi10, coverNaslegi10Data],
   },
   {
     id: 'naslegi-11',
@@ -685,6 +922,7 @@ export const BOOKS = [
     pagesNote: '32 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi11,
+    images: [coverNaslegi11, coverNaslegi11Data],
   },
   {
     id: 'naslegi-12',
@@ -698,6 +936,7 @@ export const BOOKS = [
     pagesNote: '24 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi12,
+    images: [coverNaslegi12, coverNaslegi12Data],
   },
   {
     id: 'naslegi-13',
@@ -711,6 +950,7 @@ export const BOOKS = [
     pagesNote: '36 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi13,
+    images: [coverNaslegi13, coverNaslegi13Data],
   },
   {
     id: 'naslegi-14',
@@ -724,6 +964,7 @@ export const BOOKS = [
     pagesNote: '24 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi14,
+    images: [coverNaslegi14, coverNaslegi14Data],
   },
   {
     id: 'naslegi-15',
@@ -737,6 +978,7 @@ export const BOOKS = [
     pagesNote: '40 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi15,
+    images: [coverNaslegi15, coverNaslegi15Data],
   },
   {
     id: 'naslegi-16',
@@ -750,6 +992,7 @@ export const BOOKS = [
     pagesNote: '92 с. [12] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi16,
+    images: [coverNaslegi16, coverNaslegi16Data],
   },
   {
     id: 'naslegi-17',
@@ -763,6 +1006,7 @@ export const BOOKS = [
     pagesNote: '60 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi17,
+    images: [coverNaslegi17, coverNaslegi17Data],
   },
   {
     id: 'naslegi-18',
@@ -776,6 +1020,7 @@ export const BOOKS = [
     pagesNote: '32 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi18,
+    images: [coverNaslegi18, coverNaslegi18Data],
   },
   {
     id: 'naslegi-19',
@@ -789,6 +1034,7 @@ export const BOOKS = [
     pagesNote: '20 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi19,
+    images: [coverNaslegi19, coverNaslegi19Data],
   },
   {
     id: 'naslegi-20',
@@ -802,6 +1048,7 @@ export const BOOKS = [
     pagesNote: '32 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi20,
+    images: [coverNaslegi20, coverNaslegi20Data],
   },
   {
     id: 'naslegi-21',
@@ -815,6 +1062,7 @@ export const BOOKS = [
     pagesNote: '32 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi21,
+    images: [coverNaslegi21, coverNaslegi21Data],
   },
   {
     id: 'naslegi-22',
@@ -828,6 +1076,7 @@ export const BOOKS = [
     pagesNote: '24 с. [8] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi22,
+    images: [coverNaslegi22, coverNaslegi22Data],
   },
   {
     id: 'naslegi-23',
@@ -841,6 +1090,7 @@ export const BOOKS = [
     pagesNote: '16 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi23,
+    images: [coverNaslegi23, coverNaslegi23Data],
   },
   {
     id: 'naslegi-24',
@@ -854,6 +1104,7 @@ export const BOOKS = [
     pagesNote: '32 с. [8] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi24,
+    images: [coverNaslegi24, coverNaslegi24Data],
   },
   {
     id: 'naslegi-25',
@@ -867,6 +1118,7 @@ export const BOOKS = [
     pagesNote: '24 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi25,
+    images: [coverNaslegi25, coverNaslegi25Data],
   },
   {
     id: 'naslegi-26',
@@ -880,6 +1132,7 @@ export const BOOKS = [
     pagesNote: '56 с. [4] ил.',
     seriesId: 'naslegi-series',
     cover: coverNaslegi26,
+    images: [coverNaslegi26, coverNaslegi26Data],
   },
   {
     id: 'gazeta-1',

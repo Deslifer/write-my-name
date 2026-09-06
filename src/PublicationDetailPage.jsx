@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
@@ -16,6 +17,14 @@ const META_LABELS = {
 
 export default function PublicationDetailPage({ id }) {
   const book = BOOKS.find((b) => b.id === id);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // При переходе на другую книгу (например, из блока "Все публикации серии")
+  // компонент переиспользуется, но выбранная картинка должна сброситься на
+  // первую заново, а не остаться от предыдущей книги.
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [id]);
 
   if (!book) {
     return (
@@ -46,6 +55,15 @@ export default function PublicationDetailPage({ id }) {
 
   const series = book.seriesId ? BOOKS.filter((b) => b.seriesId === book.seriesId) : [];
 
+  // У некоторых книг в архиве по два фото — сама обложка и снимок титульного
+  // листа с выходными данными. Если задан только cover — просто одна большая
+  // картинка; если есть ещё и images — слева появляется полоска миниатюр,
+  // клик по любой из них делает её главной.
+  const images =
+    book.images && book.images.length > 0 ? book.images : book.cover ? [book.cover] : [];
+  const safeIndex = activeIndex < images.length ? activeIndex : 0;
+  const mainImage = images[safeIndex] || null;
+
   return (
     <div className="page">
       <Header theme="onLight" />
@@ -58,31 +76,61 @@ export default function PublicationDetailPage({ id }) {
         </div>
 
         <div className="pub-detail__top">
-          <div className="pub-detail__cover">
-            {book.cover ? <img src={book.cover} alt={book.title} /> : <PlaceholderPhoto label={book.title} />}
+          <div className="pub-detail__gallery">
+            {images.length > 1 && (
+              <div className="pub-detail__thumbs">
+                {images.map((src, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    className={`pub-detail__thumb ${i === safeIndex ? 'pub-detail__thumb--active' : ''}`}
+                    onClick={() => setActiveIndex(i)}
+                    aria-label={`Показать фото ${i + 1}`}
+                    aria-current={i === safeIndex}>
+                    <img src={src} alt={`${book.title}, фото ${i + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="pub-detail__cover">
+              {mainImage ? (
+                <img src={mainImage} alt={book.title} />
+              ) : (
+                <PlaceholderPhoto label={book.title} />
+              )}
+            </div>
           </div>
 
           <div className="pub-detail__info">
-            <h1 className="pub-detail__title">{book.title}</h1>
-            <p className="pub-detail__authors">{book.authors}</p>
+            <div className="pub-detail__head">
+              <h1 className="pub-detail__title">{book.title}</h1>
+              <p className="pub-detail__authors">{book.authors}</p>
 
-            {book.externalUrl && (
-              <a href={book.externalUrl} target="_blank" rel="noreferrer" className="btn pub-detail__open">
-                Открыть книгу ↗
-              </a>
-            )}
+              {book.externalUrl && (
+                <a
+                  href={book.externalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn pub-detail__open">
+                  Открыть книгу ↗
+                </a>
+              )}
 
-            {book.description && <p className="pub-detail__desc">{book.description}</p>}
+              {book.description && <p className="pub-detail__desc">{book.description}</p>}
+            </div>
 
             {metaRows.length > 0 && (
-              <div className="pub-detail__meta">
-                {metaRows.map((r) => (
-                  <div className="pub-detail__meta-row" key={r.label}>
-                    <span className="pub-detail__meta-label">{r.label}:</span>
-                    <span className="pub-detail__meta-value">{r.value}</span>
-                  </div>
-                ))}
-              </div>
+              <>
+                <hr className="pub-detail__divider" />
+                <div className="pub-detail__meta">
+                  {metaRows.map((r) => (
+                    <div className="pub-detail__meta-row" key={r.label}>
+                      <span className="pub-detail__meta-label">{r.label}:</span>
+                      <span className="pub-detail__meta-value">{r.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -93,7 +141,11 @@ export default function PublicationDetailPage({ id }) {
             <div className="pub-series__grid">
               {series.map((b) => (
                 <Link to={`/publications/${b.id}`} className="pub-series__item" key={b.id}>
-                  {b.cover ? <img src={b.cover} alt={b.title} /> : <PlaceholderPhoto label={b.title} />}
+                  {b.cover ? (
+                    <img src={b.cover} alt={b.title} />
+                  ) : (
+                    <PlaceholderPhoto label={b.title} />
+                  )}
                 </Link>
               ))}
             </div>
