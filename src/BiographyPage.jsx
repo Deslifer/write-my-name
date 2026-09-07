@@ -205,7 +205,7 @@ export default function BiographyPage() {
                 rotate={0.85}
                 innerWidth={642}
                 innerHeight={361}
-                src={biography7}
+                src={biography8}
               />
               <PhotoCard
                 left={16}
@@ -215,7 +215,7 @@ export default function BiographyPage() {
                 rotate={-1.13}
                 innerWidth={576}
                 innerHeight={403}
-                src={biography8}
+                src={biography7}
               />
             </div>
           </section>
