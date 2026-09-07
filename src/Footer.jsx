@@ -20,7 +20,6 @@ export default function Footer() {
             <Link to="/legacy">Наследие краеведа</Link>
             <a href="#">Географ-историк</a>
             <a href="#">Архивист-демограф</a>
-            <a href="#">Символы муниципалитета</a>
             <a href="#">Выстраивая команды</a>
           </div>
           <div className="footer__col">
