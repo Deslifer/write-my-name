@@ -2,7 +2,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import AwardIcon from './icons.jsx';
-import AWARDS from './data/awards.json';
+import { AWARDS } from './data/awards.js';
 
 function AwardCategory({ category }) {
   return (
