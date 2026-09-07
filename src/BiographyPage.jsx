@@ -15,7 +15,7 @@ import biography10 from './assets/images/biography/biography10.jpg';
 // A rotated "photo card" placeholder — same card/shadow/rotation geometry
 // as the real design, just with a flat placeholder fill instead of a real
 // photo. Swap in a real <img src="..."> inside .photo-card__inner later.
-function PhotoCard({ left, top, width, height, rotate, innerWidth, innerHeight, src }) {
+function PhotoCard({ left, top, width, height, rotate, src }) {
   return (
     <div
       className="photo-card"
@@ -65,8 +65,6 @@ export default function BiographyPage() {
                 width={355}
                 height={522}
                 rotate={-3.8}
-                innerWidth={331}
-                innerHeight={498}
                 src={biography1}
               />
               <PhotoCard
@@ -75,8 +73,6 @@ export default function BiographyPage() {
                 width={812}
                 height={605}
                 rotate={1.49}
-                innerWidth={788}
-                innerHeight={581}
                 src={biography2}
               />
             </div>
@@ -103,24 +99,13 @@ export default function BiographyPage() {
               </p>
             </TextBlock>
             <div className="photo-pair" style={{ height: 541 }}>
-              <PhotoCard
-                left={19}
-                top={59}
-                width={658}
-                height={443}
-                rotate={-2}
-                innerWidth={634}
-                innerHeight={419}
-                src={biography3}
-              />
+              <PhotoCard left={19} top={59} width={658} height={443} rotate={-2} src={biography3} />
               <PhotoCard
                 left={630}
                 top={0}
                 width={609}
                 height={409}
                 rotate={1.76}
-                innerWidth={585}
-                innerHeight={385}
                 src={biography4}
               />
             </div>
@@ -157,8 +142,6 @@ export default function BiographyPage() {
                 width={571}
                 height={403}
                 rotate={0.09}
-                innerWidth={547}
-                innerHeight={379}
                 src={biography5}
               />
               <PhotoCard
@@ -167,8 +150,6 @@ export default function BiographyPage() {
                 width={634}
                 height={445}
                 rotate={0.36}
-                innerWidth={610}
-                innerHeight={421}
                 src={biography6}
               />
             </div>
@@ -203,8 +184,6 @@ export default function BiographyPage() {
                 width={666}
                 height={385}
                 rotate={0.85}
-                innerWidth={642}
-                innerHeight={361}
                 src={biography8}
               />
               <PhotoCard
@@ -213,8 +192,6 @@ export default function BiographyPage() {
                 width={600}
                 height={427}
                 rotate={-1.13}
-                innerWidth={576}
-                innerHeight={403}
                 src={biography7}
               />
             </div>
@@ -247,8 +224,6 @@ export default function BiographyPage() {
                 width={579}
                 height={650}
                 rotate={-1.71}
-                innerWidth={555}
-                innerHeight={626}
                 src={biography9}
               />
               <PhotoCard
@@ -257,8 +232,6 @@ export default function BiographyPage() {
                 width={528}
                 height={589}
                 rotate={3.82}
-                innerWidth={504}
-                innerHeight={565}
                 src={biography10}
               />
             </div>
