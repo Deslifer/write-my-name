@@ -2,6 +2,17 @@ import { useState, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import legacy1 from './assets/images/legacy/legacy1.jpg';
+import legacy2 from './assets/images/legacy/legacy2.jpg';
+import legacy3 from './assets/images/legacy/legacy3.jpg';
+import legacy4 from './assets/images/legacy/legacy4.jpg';
+import legacy5 from './assets/images/legacy/legacy5.jpg';
+import legacy6 from './assets/images/legacy/legacy6.jpg';
+import legacy7 from './assets/images/legacy/legacy7.jpg';
+import legacy8 from './assets/images/legacy/legacy8.jpg';
+import legacy9 from './assets/images/legacy/legacy9.jpg';
+import legacy10 from './assets/images/legacy/legacy10.jpg';
+import legacy11 from './assets/images/legacy/legacy11.jpg';
 
 const QUOTE = '«Путь, прерванный слишком рано, но навсегда вписанный в летопись края»';
 
@@ -22,8 +33,8 @@ const TOPICS = [
     title: 'Ключевые события в истории района',
     to: '/key-events',
     photos: [
-      { label: 'Я участник ВОВ', w: 157, h: 220, left: 112.17, top: 33.71, rot: 0.96 },
-      { label: 'Яковлев Х.Н.', w: 101, h: 153, left: 53.88, top: 116.98, rot: -2.37 },
+      { image: legacy2, w: 157, h: 220, left: 112.17, top: 33.71, rot: 0.96 },
+      { image: legacy1, w: 101, h: 153, left: 53.88, top: 116.98, rot: -2.37 },
     ],
   },
   {
@@ -31,8 +42,8 @@ const TOPICS = [
     title: 'Учреждения и организации района',
     to: '/institutions',
     photos: [
-      { label: 'РДК, фото театра', w: 198, h: 129, left: 32, top: 38.16, rot: -5.28 },
-      { label: 'image', w: 196, h: 131, left: 88.71, top: 144, rot: 2.06 },
+      { image: legacy3, w: 198, h: 129, left: 32, top: 38.16, rot: -5.28 },
+      { image: legacy4, w: 196, h: 131, left: 88.71, top: 144, rot: 2.06 },
     ],
   },
   {
@@ -40,7 +51,7 @@ const TOPICS = [
     title: 'История православной церкви',
     photos: [
       {
-        label: 'ф.226и оп.16 д.267',
+        image: legacy5,
         w: 150.24,
         h: 240,
         left: 31,
@@ -49,7 +60,7 @@ const TOPICS = [
         radius: 3.16,
       },
       {
-        label: 'Эльгяйская церковь с часовней',
+        image: legacy6,
         w: 225.54,
         h: 135.76,
         left: 61,
@@ -66,7 +77,7 @@ const TOPICS = [
     tall: true,
     photos: [
       {
-        label: 'Альберт Булуйускэй',
+        image: legacy7,
         w: 115.03,
         h: 152.97,
         left: 171.26,
@@ -74,16 +85,16 @@ const TOPICS = [
         rot: 3.94,
         radius: 6.32,
       },
-      { label: 'Леонид Попов', w: 122.56, h: 190.05, left: 26, top: 34, rot: -4, radius: 6.32 },
-      { label: 'Фото', w: 139, h: 164, left: 92, top: 128, rot: 0, radius: '50%' },
+      { image: legacy9, w: 122.56, h: 190.05, left: 26, top: 34, rot: -4, radius: 6.32 },
+      { image: legacy8, w: 139, h: 164, left: 92, top: 128, rot: 0, radius: '50%' },
     ],
   },
   {
     id: 'education',
     title: 'История образования, школ',
     photos: [
-      { label: 'Рисунок 1', w: 182.14, h: 121.1, left: 97, top: 34, rot: 2.96, radius: 6.32 },
-      { label: 'DSCN9775', w: 152, h: 167, left: 35, top: 107, rot: -3.49, radius: 6.32 },
+      { image: legacy11, w: 182.14, h: 121.1, left: 97, top: 34, rot: 2.96, radius: 6.32 },
+      { image: legacy10, w: 152, h: 167, left: 35, top: 107, rot: -3.49, radius: 6.32 },
     ],
   },
 ];
@@ -103,7 +114,7 @@ function TopicCollage({ photos }) {
             transform: `rotate(${p.rot}deg)`,
             borderRadius: p.radius === '50%' ? '50%' : `${p.radius ?? 8}px`,
           }}>
-          <span>{p.label}</span>
+          <img src={p.image} />
         </div>
       ))}
     </div>
