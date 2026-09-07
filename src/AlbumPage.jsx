@@ -3,29 +3,8 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import ALBUMS from './data/albums.generated.json';
-
-const ArrowLeft = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <path
-      d="M12.5 4.5L6 10l6.5 5.5"
-      stroke="#2C2822"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-const ArrowRight = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <path
-      d="M7.5 4.5L14 10l-6.5 5.5"
-      stroke="#2C2822"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
+import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
 
 const EXIT_MS = 550;
 
@@ -209,13 +188,13 @@ export default function AlbumPage({ slug }) {
               className="round-btn round-btn--dark"
               onClick={goPrev}
               aria-label="Предыдущее фото">
-              <ArrowLeft />
+              <ArrowLeft24Icon />
             </button>
             <button
               className="round-btn round-btn--dark"
               onClick={goNext}
               aria-label="Следующее фото">
-              <ArrowRight />
+              <ArrowRight24Icon />
             </button>
           </div>
         )}

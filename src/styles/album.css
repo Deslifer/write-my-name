@@ -1,10 +1,10 @@
 /* ==================== Album detail page (carousel) ==================== */
 .page--dark-album {
-  background: #484138;
+  background: var(--color-500);
 }
 
 .album-page {
-  background: #484138;
+  background: var(--color-500);
   min-height: 70vh;
   padding: 160px 24px 100px;
   display: flex;
@@ -17,8 +17,6 @@
   color: var(--color-50);
   gap: 24px;
 }
-
-
 
 .album-page__title {
   margin: 0;
@@ -207,4 +205,5 @@
   .album-page__title {
     font-size: 32px;
     line-height: 38px;
-  }}
+  }
+}

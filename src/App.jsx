@@ -2,47 +2,31 @@ import { useState } from 'react';
 import { Link } from './router.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
-import heroBg from './assets/hero-bg.jpg';
-import portrait from './assets/portrait.png';
-import avatar1 from './assets/avatar1.jpg';
-import avatar2 from './assets/avatar2.jpg';
-import avatar3 from './assets/avatar3.jpg';
-import avatar4 from './assets/avatar4.jpg';
-import avatar5 from './assets/avatar5.jpg';
-import avatar6 from './assets/avatar6.jpg';
-import book1 from './assets/book1.jpg';
-import book2 from './assets/book2.jpg';
-import book3 from './assets/book3.jpg';
-import book4 from './assets/book4.jpg';
-import book5 from './assets/book5.jpg';
-import gallery1 from './assets/gallery1.jpg';
-import gallery2 from './assets/gallery2.jpg';
-import gallery3 from './assets/gallery3.jpg';
-import gallery4 from './assets/gallery4.jpg';
+import heroBg from './assets/images/home/hero-bg.jpg';
+import portrait from './assets/images/home/portrait.png';
+import avatar1 from './assets/images/home/avatar1.jpg';
+import avatar2 from './assets/images/home/avatar2.jpg';
+import avatar3 from './assets/images/home/avatar3.jpg';
+import avatar4 from './assets/images/home/avatar4.jpg';
+import avatar5 from './assets/images/home/avatar5.jpg';
+import avatar6 from './assets/images/home/avatar6.jpg';
+import book1 from './assets/images/home/book1.jpg';
+import book2 from './assets/images/home/book2.jpg';
+import book3 from './assets/images/home/book3.jpg';
+import book4 from './assets/images/home/book4.jpg';
+import book5 from './assets/images/home/book5.jpg';
+import gallery1 from './assets/images/home/gallery1.jpg';
+import gallery2 from './assets/images/home/gallery2.jpg';
+import gallery3 from './assets/images/home/gallery3.jpg';
+import gallery4 from './assets/images/home/gallery4.jpg';
 import naslegiMap from './assets/images/atlas/naslegi-map.png';
-import { IconBook } from './assets/svg/IconBook.jsx';
-import { IconFlag } from './assets/svg/IconFlag.jsx';
-import { IconArchive } from './assets/svg/IconArchive.jsx';
-import { IconSnowflake } from './assets/svg/IconSnowflake.jsx';
-import { IconUsers } from './assets/svg/IconUsers.jsx';
-
-const ArrowIcon = ({ dir = 'left' }) => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 20 20"
-    fill="none"
-    style={{ transform: dir === 'right' ? 'rotate(180deg)' : 'none' }}
-    aria-hidden="true">
-    <path
-      d="M12.5 4.5L6 10l6.5 5.5"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
+import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
+import { Paper32Icon } from './assets/icons/Paper32Icon.jsx';
+import { Flag32Icon } from './assets/icons/Flag32Icon.jsx';
+import { Box32Icon } from './assets/icons/Box32Icon.jsx';
+import { Rhombuses32Icon } from './assets/icons/Rhombuses32Icon.jsx';
+import { People32Icon } from './assets/icons/People32Icon.jsx';
 
 const QUOTES = [
   {
@@ -86,31 +70,31 @@ const QUOTES = [
 
 const HERITAGE_CARDS = [
   {
-    icon: <IconBook />,
+    icon: <Paper32Icon />,
     title: 'Наследие краеведа',
     text: 'Статьи, летописи, исследования об истории района, его учреждениях, храмах и выдающихся земляках',
     to: '/legacy',
   },
   {
-    icon: <IconFlag />,
+    icon: <Flag32Icon />,
     title: 'Географ-историк',
     text: 'Карты, атласы, административное устройство, трансформация границ и истории наслегов Сунтарского улуса',
     to: '/legacy',
   },
   {
-    icon: <IconArchive />,
+    icon: <Box32Icon />,
     title: 'Исследователь-демограф',
     text: 'Статистические таблицы, статьи о демографии, архивные справки о национальных группах',
     to: '/legacy',
   },
   {
-    icon: <IconSnowflake />,
+    icon: <Rhombuses32Icon />,
     title: 'Символы муниципалитета',
     text: 'Герб и флаг, учреждение памятных дней, история официальной символики и правители Сунтарского улуса',
     to: '/legacy',
   },
   {
-    icon: <IconUsers />,
+    icon: <People32Icon />,
     title: 'Выстраивая команды',
     text: 'Руководство секциями «Шаг в будущее», развитие архивного дела, совместные краеведческие проекты',
     to: '/legacy',
@@ -201,14 +185,14 @@ function Testimonials() {
               aria-label="Предыдущие цитаты"
               disabled={isFirst}
               onClick={() => setActive((a) => Math.max(a - 1, 0))}>
-              <ArrowIcon dir="left" />
+              <ArrowLeft24Icon />
             </button>
             <button
               className="round-btn"
               aria-label="Следующие цитаты"
               disabled={isLast}
               onClick={() => setActive((a) => Math.min(a + 1, pages.length - 1))}>
-              <ArrowIcon dir="right" />
+              <ArrowRight24Icon />
             </button>
           </div>
         )}

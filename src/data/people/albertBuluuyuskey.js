@@ -1,5 +1,3 @@
-import book1 from '../../assets/book1.jpg';
-
 export const albertBuluuyuskey = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -10,7 +8,7 @@ export const albertBuluuyuskey = {
   dates: '1943–1979',
   role: 'Известный якутский поэт и переводчик',
   heroPhoto: 'Альберт Бүлүүйүскэй, фото',
-  heroPhotoSrc: book1,
+  heroPhotoSrc: null,
   blocks: [
     {
       type: 'section',
