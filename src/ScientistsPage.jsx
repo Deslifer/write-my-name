@@ -1,7 +1,7 @@
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
-import SCIENTISTS from './data/scientists.json';
+import { SCIENTISTS } from './data/scientists.js';
 
 function ScientistCard({ s }) {
   return (
@@ -42,8 +42,13 @@ export default function ScientistsPage() {
           <div className="scientists-page__head">
             <h1 className="awards-page__title">Ученые о Яковлеве А.Е.</h1>
             <p className="awards-page__subtitle">
-              Он не имел учёных званий, но был исследователем, собиравшим знания о родном крае с той
-              тщательностью и добросовестностью, которые и есть суть науки
+              Он не имел учёных званий, но был
+              <br />
+              исследователем, собиравшим знания о родном
+              <br />
+              крае с той тщательностью и добросовестностью,
+              <br />
+              которые и есть суть науки
             </p>
           </div>
 

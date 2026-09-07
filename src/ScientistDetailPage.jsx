@@ -2,7 +2,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
-import SCIENTISTS from './data/scientists.json';
+import { SCIENTISTS } from './data/scientists.js';
 
 function ContentBlock({ block }) {
   if (block.type === 'h4') return <h2 className="scientist-detail__h4">{block.text}</h2>;
@@ -46,7 +46,7 @@ export default function ScientistDetailPage({ slug }) {
           <span>/</span>
           <Link to="/scientists">Воспоминания ученых</Link>
           <span>/</span>
-          <span>{s.cardTitle.toUpperCase()}</span>
+          <span>{s.cardTitle}</span>
         </div>
 
         <div className="scientist-detail__inner">
