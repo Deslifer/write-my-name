@@ -4,6 +4,7 @@
   --color-100: #dcd7cf;
   --color-150: #beb6ab;
   --color-400: #655c4f;
+  --color-500: #484138;
   --color-600: #2c2822;
   --color-700: #13110e;
   --color-50: #fbf8f3;
@@ -606,7 +607,7 @@ main {
 }
 
 .heritage-card:hover {
-  background: var(--color-600);
+  background: var(--color-400);
 }
 
 .heritage-card:hover .heritage-card__title,
@@ -615,7 +616,7 @@ main {
 }
 
 .heritage-card:hover .heritage-card__icon {
-  background: rgba(251, 248, 243, 0.12);
+  background: var(--color-500);
   color: var(--color-50);
 }
 
@@ -645,6 +646,7 @@ main {
   font-size: 24px;
   line-height: 28px;
   color: var(--color-700);
+  font-weight: 400;
 }
 
 .heritage-card__text {
@@ -4560,7 +4562,7 @@ main {
 }
 
 .theatre-lightbox__frame {
-  max-width: min(640px, 90vw);
+  max-width: min(1200px, 90vw);
   max-height: 85vh;
   background: var(--color-50);
   border-radius: 8px;
@@ -4840,6 +4842,10 @@ main {
   box-shadow:
     0px 1px 4px rgba(12, 12, 13, 0.1),
     0px 1px 4px rgba(12, 12, 13, 0.05);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
 }
 
 .pub-detail__cover img {

@@ -7,6 +7,9 @@ import portrait from './assets/portrait.png';
 import avatar1 from './assets/avatar1.jpg';
 import avatar2 from './assets/avatar2.jpg';
 import avatar3 from './assets/avatar3.jpg';
+import avatar4 from './assets/avatar4.jpg';
+import avatar5 from './assets/avatar5.jpg';
+import avatar6 from './assets/avatar6.jpg';
 import book1 from './assets/book1.jpg';
 import book2 from './assets/book2.jpg';
 import book3 from './assets/book3.jpg';
@@ -17,6 +20,11 @@ import gallery2 from './assets/gallery2.jpg';
 import gallery3 from './assets/gallery3.jpg';
 import gallery4 from './assets/gallery4.jpg';
 import naslegiMap from './assets/images/atlas/naslegi-map.png';
+import { IconBook } from './assets/svg/IconBook.jsx';
+import { IconFlag } from './assets/svg/IconFlag.jsx';
+import { IconArchive } from './assets/svg/IconArchive.jsx';
+import { IconSnowflake } from './assets/svg/IconSnowflake.jsx';
+import { IconUsers } from './assets/svg/IconUsers.jsx';
 
 const ArrowIcon = ({ dir = 'left' }) => (
   <svg
@@ -36,91 +44,6 @@ const ArrowIcon = ({ dir = 'left' }) => (
   </svg>
 );
 
-const IconBook = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect x="6" y="5" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
-    <line x1="12" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="2" />
-    <line x1="12" y1="17" x2="21" y2="17" stroke="currentColor" strokeWidth="2" />
-    <line x1="12" y1="5" x2="12" y2="23" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
-
-const IconFlag = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect x="8" y="4" width="9" height="12" stroke="currentColor" strokeWidth="2" />
-    <rect x="17" y="7" width="9" height="12" stroke="currentColor" strokeWidth="2" />
-    <line x1="8" y1="4" x2="8" y2="28" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
-
-const IconArchive = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect x="4" y="4" width="24" height="24" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
-
-const IconSnowflake = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect
-      x="12.5"
-      y="1"
-      width="7"
-      height="7"
-      rx="1"
-      transform="rotate(45 16 4.5)"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <rect
-      x="12.5"
-      y="23"
-      width="7"
-      height="7"
-      rx="1"
-      transform="rotate(45 16 26.5)"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <rect
-      x="1"
-      y="12.5"
-      width="7"
-      height="7"
-      rx="1"
-      transform="rotate(45 4.5 16)"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <rect
-      x="23"
-      y="12.5"
-      width="7"
-      height="7"
-      rx="1"
-      transform="rotate(45 27.5 16)"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <rect
-      x="12.5"
-      y="12.5"
-      width="7"
-      height="7"
-      rx="1"
-      transform="rotate(45 16 16)"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-  </svg>
-);
-
-const IconUsers = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <circle cx="16" cy="11" r="4.5" stroke="currentColor" strokeWidth="2" />
-    <path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
-
 const QUOTES = [
   {
     text: '«Дьон-сэргэ туһугар олохсутун анаан туран үлэлээбит үлэҕит уонна дьоҥҥо оҥорбут үтүөлэргит олоҥхо дойдута Сунтаарым олохтоохторун өйдөрүгэр-санааларыгар үйэ-саас тухары үтүө өйдөбул буолан хаалыахтара»',
@@ -135,29 +58,29 @@ const QUOTES = [
     avatar: avatar2,
   },
   {
-    text: 'Здесь будет другой текст',
-    name: 'Юрганова Инна Игоревна',
-    role: 'Доктор исторических наук, ведущий научный сотрудник Центра истории религии и церкви',
+    text: '«Аркадий Егорович архыып алыбар ылларан, өбүгэ ситимэ быстыбатын диэн, инники кэскилбит силистээх-мутуктаах баараҕай мастыы силигилии үүнэрин туһугар үлэлээн-хамсаан ааста.. Аркадий олус элбэх эбээһинэстээҕэ, киһиэхэ бары туһалааҕа... Аймахтара, доҕотторо, биир дойдулаахтара, архыыптар, учуонайдар, сурук-бичик эйгэтин дьоно - улаханнык суохтуур киһилэрэ...»',
+    name: 'Светлана Григорьевна Таайко',
+    role: 'Кинигэ таһаарааччы, киносценарист, филолог',
     avatar: avatar3,
   },
   {
-    text: '«Архыып докумуоннарын чинньийэн суруйбут, дакаастаабыт үлэтин түмүгэр, билигин Сунтаар улууһун дьоно-сэргэтэ төрүттэммит сылларын, күннэрин өрө көтөҕүллэн туран үөрүүлээхтик бырааһынньыктыыллар. Кини кэннигэр хаалларбыт сырдык кэриэһэ — күн сирин көрдөрбүт кинигэлэрэ, айымньылаах нэһилиэстибэтэ»',
-    name: 'Петров Пантелеймон Пантелеймонович',
-    role: 'Историческай наука кандидата, ИГИиПМНС билим аҕа үлэһитэ',
-    avatar: avatar2,
+    text: '«Аркадий Егорович Яковлев прожил короткую, но яркую жизнь. Успел сделать очень многое и навечно вписал своё имя в историю родного Сунтарского улуса, как один из самых ярких и талантливых его летописцев»',
+    name: 'Боякова Сардана Ильинична ',
+    role: 'Директор ИГИиПМНС СО РАН ФИЦ ЯНЦ СО РАН в 2023–2026 гг., д. и. н., засл. деятель науки РС (Я), академик АН РС (Я)',
+    avatar: avatar4,
   },
 
   {
-    text: 'Здесь будет другой текст',
-    name: 'Юрганова Инна Игоревна',
-    role: 'Доктор исторических наук, ведущий научный сотрудник Центра истории религии и церкви',
-    avatar: avatar3,
+    text: '«Аркадий Егорович Яковлев олорбут олоҕо, үлэтэ-хамнаһа миэхэ билим эйгэтигэр биир бастыҥ, чаҕылхай холобур буолар. Кини улахан буукубаттан суруллар ДЬИҤНЭЭХ УЧУОНАЙ этэ. Кэнэҕэһин кини үлэлэрэ билим хараҕынан ырытыллыахтара уонна киэҥ эйгэҕэ тахсыахтара диэн бүк эрэнэбин»',
+    name: 'Николаев Егор Револьевич ',
+    role: 'Тыл билим. хандьыдаата, СӨ үөрэҕириитин туйгуна, РФ суруналыыстарын сойууһун чилиэнэ, ИГИиПМНС саха тылын салаатын үлэһитэ',
+    avatar: avatar5,
   },
   {
-    text: '«Дьон-сэргэ туһугар олохсутун анаан туран үлэлээбит үлэҕит уонна дьоҥҥо оҥорбут үтүөлэргит олоҥхо дойдута Сунтаарым олохтоохторун өйдөрүгэр-санааларыгар үйэ-саас тухары үтүө өйдөбул буолан хаалыахтара»',
-    name: 'Акимов Александр Константинович',
-    role: 'Профессор, экономическай билим доктора',
-    avatar: avatar1,
+    text: '«Яковлев Аркадий Егорович ис сүрэҕиттэн кыһаллан туран төрөөбүт дойдутун историятын дьаныһан үөрэппит-чинчийбит үлэлэрин, таһаартарбыт кинигэлэрин, хаалларбыт кылаатын үйэтитэргэ кэлэр көлүөнэлэрбитигэр ахта-саныы, сырдата туруохпут»',
+    name: 'Григорьев Анатолий Васильевич',
+    role: 'Сунтаар улууһун Баһылыга',
+    avatar: avatar6,
   },
 ];
 
@@ -166,26 +89,31 @@ const HERITAGE_CARDS = [
     icon: <IconBook />,
     title: 'Наследие краеведа',
     text: 'Статьи, летописи, исследования об истории района, его учреждениях, храмах и выдающихся земляках',
+    to: '/legacy',
   },
   {
     icon: <IconFlag />,
     title: 'Географ-историк',
     text: 'Карты, атласы, административное устройство, трансформация границ и истории наслегов Сунтарского улуса',
+    to: '/legacy',
   },
   {
     icon: <IconArchive />,
     title: 'Исследователь-демограф',
     text: 'Статистические таблицы, статьи о демографии, архивные справки о национальных группах',
+    to: '/legacy',
   },
   {
     icon: <IconSnowflake />,
     title: 'Символы муниципалитета',
     text: 'Герб и флаг, учреждение памятных дней, история официальной символики и правители Сунтарского улуса',
+    to: '/legacy',
   },
   {
     icon: <IconUsers />,
     title: 'Выстраивая команды',
     text: 'Руководство секциями «Шаг в будущее», развитие архивного дела, совместные краеведческие проекты',
+    to: '/legacy',
   },
 ];
 
@@ -329,13 +257,13 @@ function Heritage() {
       </div>
       <div className="heritage__grid">
         {HERITAGE_CARDS.map((card) => (
-          <article className="heritage-card" key={card.title}>
+          <Link to={card.to} className="heritage-card" key={card.title}>
             <div className="heritage-card__icon">{card.icon}</div>
             <div className="heritage-card__body">
               <h3 className="heritage-card__title">{card.title}</h3>
               <p className="heritage-card__text">{card.text}</p>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

@@ -18,12 +18,14 @@ const META_LABELS = {
 export default function PublicationDetailPage({ id }) {
   const book = BOOKS.find((b) => b.id === id);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   // При переходе на другую книгу (например, из блока "Все публикации серии")
-  // компонент переиспользуется, но выбранная картинка должна сброситься на
-  // первую заново, а не остаться от предыдущей книги.
+  // компонент переиспользуется, но выбранная картинка и лайтбокс должны
+  // сброситься заново, а не остаться от предыдущей книги.
   useEffect(() => {
     setActiveIndex(0);
+    setLightboxOpen(false);
   }, [id]);
 
   if (!book) {
@@ -92,13 +94,17 @@ export default function PublicationDetailPage({ id }) {
                 ))}
               </div>
             )}
-            <div className="pub-detail__cover">
+            <button
+              type="button"
+              className="pub-detail__cover"
+              onClick={() => mainImage && setLightboxOpen(true)}
+              aria-label="Открыть фото в полном размере">
               {mainImage ? (
                 <img src={mainImage} alt={book.title} />
               ) : (
                 <PlaceholderPhoto label={book.title} />
               )}
-            </div>
+            </button>
           </div>
 
           <div className="pub-detail__info">
@@ -152,6 +158,21 @@ export default function PublicationDetailPage({ id }) {
           </div>
         )}
       </main>
+
+      {lightboxOpen && mainImage && (
+        <div className="theatre-lightbox" onClick={() => setLightboxOpen(false)}>
+          <button
+            type="button"
+            className="theatre-lightbox__close"
+            aria-label="Закрыть"
+            onClick={() => setLightboxOpen(false)}>
+            ✕
+          </button>
+          <div className="theatre-lightbox__frame" onClick={(e) => e.stopPropagation()}>
+            <img src={mainImage} alt={book.title} />
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>
