@@ -1,0 +1,217 @@
+/* ==================== Детальная страница публикации ==================== */
+.pub-detail {
+  background: var(--color-bg);
+  padding: 160px 140px 100px;
+  max-width: 1512px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.pub-detail__top {
+  display: flex;
+  gap: 64px;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.pub-detail__gallery {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pub-detail__thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pub-detail__thumb {
+  width: 91px;
+  height: 133px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-100);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+  opacity: 0.7;
+}
+
+.pub-detail__thumb:hover {
+  opacity: 1;
+}
+
+.pub-detail__thumb--active {
+  opacity: 1;
+  border-color: var(--color-600);
+}
+
+.pub-detail__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pub-detail__cover {
+  flex: none;
+  width: 268px;
+  height: 396px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-100);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1), 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+}
+
+.pub-detail__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pub-detail__info {
+  flex: 1 1 400px;
+  min-width: 0;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.pub-detail__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.pub-detail__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.pub-detail__authors {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+}
+
+.pub-detail__open {
+  align-self: flex-start;
+}
+
+.pub-detail__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.pub-detail__divider {
+  width: 100%;
+  height: 0;
+  border-top: 0.5px solid var(--color-150);
+  margin: 0;
+}
+
+.pub-detail__meta {
+  display: grid;
+  grid-template-columns: 320px 320px;
+  gap: 16px 40px;
+}
+
+.pub-detail__meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pub-detail__meta-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-400);
+}
+
+.pub-detail__meta-value {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-600);
+}
+
+/* --- Все публикации серии --- */
+.pub-series {
+  background: var(--color-bg-2);
+  border-radius: 16px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.pub-series__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--color-600);
+}
+
+.pub-series__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 20px;
+}
+
+.pub-series__item {
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-50);
+  display: block;
+  box-shadow: 0px 2px 8px rgba(12, 12, 13, 0.1);
+}
+
+.pub-series__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .pub-detail {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .pub-detail__top {
+    flex-wrap: wrap;
+  }
+
+  .pub-detail__meta {
+    grid-template-columns: 1fr;
+  }
+}

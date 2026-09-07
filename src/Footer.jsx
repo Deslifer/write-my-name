@@ -24,9 +24,15 @@ export default function Footer() {
             <a href="#">Выстраивая команды</a>
           </div>
           <div className="footer__col">
-            <p className="footer__col-title">Атлас</p>
-            <a href="#">Публикаторская деятельность</a>
-            <Link to="/gallery">История жизни через фотографии</Link>
+            <Link className="footer__col-title" to="/atlas">
+              Атлас
+            </Link>
+            <Link className="footer__col-title" to="/publications">
+              Публикаторская деятельность
+            </Link>
+            <Link className="footer__col-title" to="/gallery">
+              История жизни через фотографии
+            </Link>
           </div>
         </div>
       </div>

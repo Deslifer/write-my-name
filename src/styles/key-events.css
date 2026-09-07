@@ -1,0 +1,412 @@
+/* ==================== Ключевые события в истории района ==================== */
+.keyevents-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.keyevents-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px;
+}
+
+.keyevents-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.btn--light {
+  background: var(--color-50);
+  color: var(--color-700);
+}
+
+/* ---------- Гражданская война / Коллективизация ---------- */
+.keyevents-periods {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.keyevents-period {
+  flex: 1 1 480px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 40px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.keyevents-period__img {
+  flex: none;
+  width: 249px;
+  height: 236px;
+  background: #c4c4c4;
+  border-radius: 6px;
+}
+
+.keyevents-period__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  align-self: stretch;
+}
+
+.keyevents-period__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-700);
+}
+
+.keyevents-period__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-period__btn {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* ---------- Общие section-заголовки ---------- */
+.keyevents-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.keyevents-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+  text-align: center;
+}
+
+/* ---------- ВОВ — личная история ---------- */
+.keyevents-feature {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 64px;
+  box-sizing: border-box;
+}
+
+.keyevents-feature__collage {
+  position: relative;
+  flex: 0 0 400px;
+  height: 460px;
+}
+
+.keyevents-feature__photo {
+  position: absolute;
+  background: var(--color-50);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyevents-feature__photo span {
+  background: var(--color-100);
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-400);
+  text-align: center;
+  padding: 6px;
+}
+
+.keyevents-feature__photo--main {
+  width: 230px;
+  height: 332px;
+  right: 0;
+  top: 0;
+  z-index: 3;
+}
+
+.keyevents-feature__photo--a {
+  width: 170px;
+  height: 250px;
+  left: 30px;
+  top: 20px;
+  z-index: 2;
+}
+
+.keyevents-feature__photo--b {
+  width: 250px;
+  height: 175px;
+  left: 60px;
+  bottom: 0;
+  z-index: 1;
+}
+
+.keyevents-feature__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.keyevents-feature__label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-400);
+}
+
+.keyevents-feature__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.keyevents-feature__text {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-400);
+}
+
+/* ---------- Участники ВОВ ---------- */
+.keyevents-participants {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  background: var(--color-bg-2);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.keyevents-promo {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.keyevents-promo__img {
+  width: 188px;
+  height: 257px;
+  background: var(--color-100);
+  border-radius: 8px;
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.keyevents-promo__year {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-promo__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.keyevents-promo__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-promo__btn {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.keyevents-doclist {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.keyevents-docrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-150);
+  cursor: pointer;
+}
+
+.keyevents-doclist .keyevents-docrow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.keyevents-docrow__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 100px;
+  background: var(--color-150);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyevents-docrow__title {
+  flex: 1;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.keyevents-docrow__chevron {
+  flex: none;
+  display: flex;
+}
+
+/* ---------- Жизнь района в годы войны ---------- */
+.keyevents-life-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.keyevents-life {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 278px;
+  text-align: center;
+}
+
+.keyevents-life__tag {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.keyevents-life__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.keyevents-life__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.keyevents-life__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+@media (max-width: 1100px) {
+  .keyevents-life-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .keyevents-feature {
+    flex-direction: column;
+  }
+  .keyevents-feature__collage {
+    width: 100%;
+  }
+  .keyevents-participants {
+    flex-direction: column;
+  }
+  .keyevents-promo {
+    align-self: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .keyevents-page {
+    padding-top: 120px;
+  }
+  .keyevents-life-grid {
+    grid-template-columns: 1fr;
+  }
+  .keyevents-period {
+    flex-direction: column;
+    text-align: center;
+  }
+  .keyevents-period__body {
+    align-items: center;
+  }}

@@ -1,0 +1,451 @@
+/* ==================== Народный театр — уникальный лендинг ==================== */
+.theatre-page {
+  background: var(--color-bg);
+}
+
+/* --- Hero --- */
+.theatre-hero {
+  position: relative;
+  padding-top: 120px;
+  min-height: 684px;
+  background: var(--color-bg-2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.theatre-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-bg-2) 55%, rgba(234, 228, 216, 0) 100%);
+}
+
+.theatre-hero__crumbs {
+  position: absolute;
+  top: 37px;
+  left: var(--edge-pad);
+  z-index: 1;
+}
+
+.theatre-hero__inner {
+  position: relative;
+  padding: 100px var(--edge-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  box-sizing: border-box;
+}
+
+.theatre-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 576px;
+}
+
+.theatre-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.theatre-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.theatre-badge__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.theatre-badge__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theatre-badge__text p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+}
+
+.theatre-badge__more {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.theatre-hero__collage {
+  position: relative;
+  flex: 1;
+  min-height: 480px;
+  margin-right: var(--edge-pad);
+  display: none;
+}
+
+.theatre-photo-card {
+  position: absolute;
+  background: var(--color-50);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.theatre-photo-card--1 {
+  width: 232px;
+  height: 320px;
+  left: 0;
+  top: 60px;
+}
+.theatre-photo-card--2 {
+  width: 320px;
+  height: 190px;
+  right: 0;
+  top: 0;
+}
+.theatre-photo-card--3 {
+  width: 292px;
+  height: 210px;
+  right: 20px;
+  bottom: 0;
+}
+
+@media (min-width: 1280px) {
+  .theatre-hero__collage {
+    display: block;
+  }
+}
+
+/* --- Сквозь время и архивы --- */
+.theatre-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.theatre-section-title--center {
+  text-align: center;
+}
+
+.theatre-stages {
+  background: var(--color-bg);
+  padding: 80px var(--edge-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.theatre-stages__lead {
+  max-width: 508px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+}
+
+.theatre-stages__row {
+  width: 100%;
+  max-width: 1312px;
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.theatre-stage-card {
+  flex: 1 1 280px;
+  max-width: 426px;
+  height: 200px;
+  box-sizing: border-box;
+  background: var(--color-bg-2);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.theatre-stage-card__text {
+  flex: 1 1 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.theatre-stage-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.theatre-stage-card__cta {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.theatre-stage-card__photo {
+  flex: none;
+  width: 45%;
+  background: var(--color-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-400);
+}
+
+.theatre-stage-card__photo--tinted {
+  background: #b78e7a;
+  color: var(--color-50);
+}
+
+.theatre-thread {
+  width: 100%;
+  max-width: 1312px;
+  height: 20px;
+  position: relative;
+  border-top: 1px solid var(--color-150);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15%;
+  box-sizing: border-box;
+}
+
+.theatre-thread__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-150);
+  transform: translateY(-10px);
+}
+
+/* --- Архивные материалы --- */
+.theatre-archive {
+  background: var(--color-bg-2);
+  padding: 80px var(--edge-pad);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.theatre-archive__inner {
+  max-width: 1312px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.theatre-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theatre-tabs__btn {
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border: 1px solid var(--color-600);
+  border-radius: 100px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-600);
+  white-space: nowrap;
+}
+
+.theatre-tabs__btn--active {
+  background: var(--color-600);
+  color: var(--color-50);
+}
+
+.theatre-gallery {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.theatre-gallery__photo {
+  flex: 1 1 280px;
+  max-width: 316px;
+  aspect-ratio: 316 / 211;
+  background: var(--color-50);
+  border: 1px solid var(--color-150);
+  border-radius: 4px;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.theatre-gallery__photo:hover {
+  box-shadow: 0px 4px 12px rgba(12, 12, 13, 0.12);
+  transform: translateY(-2px);
+}
+
+.theatre-gallery__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+/* --- Сборник документов --- */
+.theatre-collection-wrap {
+  background: var(--color-bg);
+  padding: 80px var(--edge-pad) 100px;
+  max-width: 1512px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.theatre-collection {
+  background: var(--color-bg-2);
+  border-radius: 16px;
+  padding: 56px;
+  box-sizing: border-box;
+  display: flex;
+  gap: 56px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.theatre-collection__book {
+  flex: none;
+  width: 220px;
+  aspect-ratio: 220 / 320;
+  background: linear-gradient(160deg, #5b6f8c, #3f4f66);
+  border-radius: 4px;
+  box-shadow: 0px 8px 24px rgba(12, 12, 13, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-50);
+}
+
+.theatre-collection__text {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.theatre-collection__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--color-600);
+}
+
+.theatre-collection__year {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-400);
+}
+
+.theatre-collection__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
+}
+
+.theatre-collection__cta {
+  align-self: flex-start;
+  box-sizing: border-box;
+  padding: 16px 24px;
+  background: var(--color-600);
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-50);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .theatre-hero {
+    padding-top: 100px;
+    min-height: auto;
+  }
+  .theatre-stages,
+  .theatre-archive,
+  .theatre-collection-wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .theatre-stage-card {
+    height: auto;
+    flex-direction: column;
+  }
+  .theatre-stage-card__photo {
+    width: 100%;
+    height: 160px;
+  }
+  .theatre-collection {
+    padding: 32px;
+  }
+}

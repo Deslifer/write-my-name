@@ -56,7 +56,24 @@ import { ispolkom1959 } from './data/institutionArticles/ispolkom1959.js';
 import { archive } from './data/institutionArticles/archive.js';
 import { museums } from './data/institutionArticles/museums.js';
 import TheatrePage from './TheatrePage.jsx';
-import './App.css';
+import './styles/base.css';
+import './styles/home.css';
+import './styles/atlas.css';
+import './styles/biography.css';
+import './styles/awards.css';
+import './styles/scientists.css';
+import './styles/scientist-detail.css';
+import './styles/gallery.css';
+import './styles/album.css';
+import './styles/legacy.css';
+import './styles/war-history.css';
+import './styles/key-events.css';
+import './styles/institutions.css';
+import './styles/timethread.css';
+import './styles/article-page.css';
+import './styles/theatre.css';
+import './styles/publications.css';
+import './styles/publication-detail.css';
 
 function Root() {
   const { path } = useRoute();

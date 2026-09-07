@@ -308,7 +308,7 @@ function Publications() {
             составителем или консультантом
           </p>
         </div>
-        <Link to="/publications" className="btn btn--outline">
+        <Link to="/publications" className="btn">
           Смотреть публикации
         </Link>
       </div>

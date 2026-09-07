@@ -1,0 +1,157 @@
+/* ==================== Времен связующая нить (hub) ==================== */
+.timethread-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.timethread-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.timethread-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  max-width: 615px;
+}
+
+.timethread-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timethread-tabs__btn {
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border: 1px solid var(--color-600);
+  border-radius: 100px;
+  background: none;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-600);
+  white-space: nowrap;
+}
+
+.timethread-tabs__btn--active {
+  background: var(--color-600);
+  color: var(--color-50);
+}
+
+.timethread-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.timethread-section__title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+  text-align: center;
+}
+
+.timethread-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 20px;
+}
+
+/* карточка персонажа — тот же формфактор, что у institution-card (313x411,
+   тёмный фон, скрим-градиент снизу), плюс вторая строка (роль/описание)
+   под именем и вариант без фото — крупные инициалы по центру. */
+.person-card {
+  position: relative;
+  width: 313px;
+  height: 411px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-600);
+  display: block;
+}
+
+.person-card__photo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.person-card__initials {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 75px;
+  color: var(--color-400);
+}
+
+.person-card__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  background: linear-gradient(
+    360deg,
+    #2f2b22 0%,
+    rgba(47, 43, 34, 0.88) 57%,
+    rgba(47, 43, 34, 0) 100%
+  );
+}
+
+.person-card__text {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.person-card__name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-50);
+}
+
+.person-card__role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-50);
+}
+
+@media (max-width: 720px) {
+  .timethread-page {
+    padding-top: 120px;
+  }
+  .timethread-grid {
+    justify-content: center;
+  }
+}

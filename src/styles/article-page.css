@@ -1,0 +1,314 @@
+/* ==================== Person detail (Времен связующая нить — персоналии) ==================== */
+.person-detail {
+  background: var(--color-bg);
+  padding-top: 120px;
+}
+
+.person-detail__hero {
+  position: relative;
+  height: 564px;
+  background: var(--color-bg-2);
+  overflow: hidden;
+}
+
+.person-detail__hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-bg-2) 55%, rgba(234, 228, 216, 0) 100%);
+}
+
+.person-detail__hero-inner {
+  position: relative;
+  height: 100%;
+  padding-left: var(--edge-pad);
+  padding-right: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.person-detail__hero-inner .bio-breadcrumbs {
+  position: absolute;
+  top: 37px;
+  left: var(--edge-pad);
+}
+
+.person-detail__hero-text {
+  max-width: 591px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.person-detail__dates {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--color-400);
+}
+
+.person-detail__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.person-detail__role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-400);
+}
+
+.person-detail__hero-photo {
+  position: absolute;
+  right: var(--edge-pad);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 326px;
+  height: 392px;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.person-detail__hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.person-detail__hero-photo span {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+@media (max-width: 1100px) {
+  .person-detail__hero {
+    height: auto;
+    padding: 48px 0;
+  }
+  .person-detail__hero-photo {
+    position: static;
+    transform: none;
+    margin: 32px auto 0;
+  }
+  .person-detail__hero-inner {
+    padding-top: 40px;
+  }
+}
+
+.person-detail__body {
+  max-width: 660px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 56px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.person-detail__section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.person-detail__section-title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.person-detail__p {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.person-detail__figure {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.person-detail__figure-card {
+  width: 100%;
+  max-width: 516px;
+  aspect-ratio: 492 / 368;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--color-50);
+  box-shadow: 0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.person-detail__figure-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.person-detail__figure-caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+/* ==================== Person detail — расширения: сайдбар-оглавление и полноширинное фото ==================== */
+.person-detail__layout {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 56px;
+  padding: 56px var(--edge-pad) 100px;
+  box-sizing: border-box;
+}
+
+.person-detail__layout .article-toc {
+  margin-top: 0;
+}
+
+.person-detail__layout .person-detail__body {
+  /* внутри двухколоночной раскладки контент — обычная колонка фикс.
+     ширины, а не центрированный блок сам по себе (центрирование и так
+     обеспечивает flex-раскладка .person-detail__layout) */
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  width: 660px;
+  flex: 0 1 660px;
+  align-items: flex-start;
+}
+
+.person-detail__figure-full {
+  width: 100%;
+  aspect-ratio: 660 / 623;
+  background: var(--color-100);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.person-detail__figure-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .person-detail__layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .person-detail__layout .article-toc {
+    position: static;
+    width: 100%;
+    max-width: 660px;
+    max-height: none;
+  }
+  .person-detail__layout .person-detail__body {
+    width: 100%;
+    max-width: 660px;
+  }
+}
+
+/* ==================== Person detail — карточка-вложение (скачать файл) ==================== */
+.person-detail__attachment {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  gap: 24px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+}
+
+.person-detail__attachment-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.person-detail__attachment-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  background: var(--color-150);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.person-detail__attachment-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.person-detail__attachment-download {
+  flex: none;
+  font-size: 18px;
+  color: var(--color-300, var(--color-400));
+}

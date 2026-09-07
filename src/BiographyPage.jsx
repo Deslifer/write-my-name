@@ -1,20 +1,26 @@
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import biography1 from './assets/images/biography/biography1.jpg';
+import biography2 from './assets/images/biography/biography2.jpg';
+import biography3 from './assets/images/biography/biography3.jpg';
+import biography4 from './assets/images/biography/biography4.jpg';
+import biography5 from './assets/images/biography/biography5.jpg';
+import biography6 from './assets/images/biography/biography6.jpg';
+import biography7 from './assets/images/biography/biography7.jpg';
+import biography8 from './assets/images/biography/biography8.jpg';
+import biography9 from './assets/images/biography/biography9.jpg';
+import biography10 from './assets/images/biography/biography10.jpg';
 
 // A rotated "photo card" placeholder — same card/shadow/rotation geometry
 // as the real design, just with a flat placeholder fill instead of a real
 // photo. Swap in a real <img src="..."> inside .photo-card__inner later.
-function PhotoCard({ left, top, width, height, rotate, innerWidth, innerHeight, label }) {
+function PhotoCard({ left, top, width, height, rotate, innerWidth, innerHeight, src }) {
   return (
     <div
       className="photo-card"
       style={{ left, top, width, height, transform: `rotate(${rotate}deg)` }}>
-      <div
-        className="photo-card__inner"
-        style={{ width: innerWidth, height: innerHeight, transform: `rotate(${rotate}deg)` }}>
-        <span className="photo-card__label">{label}</span>
-      </div>
+      <img src={src} className="photo-card__photo" />
     </div>
   );
 }
@@ -46,9 +52,10 @@ export default function BiographyPage() {
                 Аркадий Егорович Яковлев родился <strong>29 августа 1976 года</strong> в селе Сунтар
                 Сунтарского района Якутской АССР в семье Екатерины Николаевны и Егора Яковлевых.
               </p>
-              <p className="bio-text__bold">
-                В 1983–1993 гг. учился в Сунтарской средней школе № 1 имени А.П. Павлова, также в
-                1987–1992 гг. учился в Сунтарской музыкальной школе по классу «духовой оркестр».
+              <p>
+                <strong>В 1983–1993 гг.</strong> учился в Сунтарской средней школе № 1 имени А.П.
+                Павлова, также <strong>в 1987–1992 гг.</strong> учился в Сунтарской музыкальной
+                школе по классу «духовой оркестр».
               </p>
             </TextBlock>
             <div className="photo-pair" style={{ height: 651 }}>
@@ -60,7 +67,7 @@ export default function BiographyPage() {
                 rotate={-3.8}
                 innerWidth={331}
                 innerHeight={498}
-                label="img7.jpg"
+                src={biography1}
               />
               <PhotoCard
                 left={388}
@@ -70,7 +77,7 @@ export default function BiographyPage() {
                 rotate={1.49}
                 innerWidth={788}
                 innerHeight={581}
-                label="img77.jpg"
+                src={biography2}
               />
             </div>
           </section>
@@ -78,18 +85,21 @@ export default function BiographyPage() {
           {/* Section 2 — education */}
           <section className="bio-section">
             <TextBlock>
-              <p className="bio-text__bold">
-                В 1998 году окончил биолого-географический факультет Якутского государственного
-                университета имени М.К. Аммосова, получил специальность «Географ. Преподаватель
-                географии».
+              <p>
+                <strong>В 1998 году</strong> окончил биолого-географический факультет Якутского
+                государственного университета имени М.К. Аммосова, получил специальность{' '}
+                <strong>«Географ. Преподаватель географии».</strong>
               </p>
-              <p className="bio-text__bold">
-                В 2005 году окончил заочное отделение исторического факультета ЯГУ, получил
-                специальность «Учитель истории».
+              <p>
+                <strong>В 2005 году</strong> окончил заочное отделение исторического факультета ЯГУ,
+                получил специальность <strong>«Учитель истории».</strong>
               </p>
-              <p className="bio-text__bold">
-                В 2005–2009 годах учился в аспирантуре Института гуманитарных исследований и проблем
-                малочисленных народов Севера СО АН РФ.
+              <p>
+                <strong>В 2005–2009 годах</strong> учился в аспирантуре{' '}
+                <strong>
+                  Института гуманитарных исследований и проблем малочисленных народов Севера
+                </strong>{' '}
+                СО АН РФ.
               </p>
             </TextBlock>
             <div className="photo-pair" style={{ height: 541 }}>
@@ -101,7 +111,7 @@ export default function BiographyPage() {
                 rotate={-2}
                 innerWidth={634}
                 innerHeight={419}
-                label="img57.jpg"
+                src={biography3}
               />
               <PhotoCard
                 left={630}
@@ -111,7 +121,7 @@ export default function BiographyPage() {
                 rotate={1.76}
                 innerWidth={585}
                 innerHeight={385}
-                label="img37.jpg"
+                src={biography4}
               />
             </div>
           </section>
@@ -119,22 +129,25 @@ export default function BiographyPage() {
           {/* Section 3 — career */}
           <section className="bio-section">
             <TextBlock>
-              <p className="bio-text__bold">
-                В 1998–2000 годах работал директором Сунтарского музея народного творчества, в 2001
-                году был назначен генеральным директором комплекса имени С.А. Зверева.
+              <p>
+                <strong>В 1998–2000 годах</strong> работал{' '}
+                <strong>директором Сунтарского музея народного творчества, в 2001 году</strong> был
+                назначен <strong>генеральным директором комплекса имени С.А. Зверева.</strong>
               </p>
-              <p className="bio-text__bold">
-                В 1999–2000, 2001–2006, 2006–2007 годах работал учителем географии, истории и
-                обществознания в родной Сунтарской средней школе № 1 имени А.П. Павлова.
+              <p>
+                <strong>В 1999–2000, 2001–2006, 2006–2007 годах</strong> работал учителем географии,
+                истории и обществознания в родной{' '}
+                <strong>Сунтарской средней школе № 1 имени А.П. Павлова.</strong>
               </p>
-              <p className="bio-text__bold">
-                В 2001–2011 годах был педагогом дополнительного образования Сунтарского центра
-                детского творчества, в эти годы был также методистом по музейному делу Сунтарского
-                управления образования, курировал программу «Шаг в будущее».
+              <p>
+                <strong>В 2001–2011 годах</strong> был педагогом дополнительного образования
+                Сунтарского центра детского творчества, в эти годы был также методистом по музейному
+                делу Сунтарского управления образования,{' '}
+                <strong>курировал программу «Шаг в будущее».</strong>
               </p>
-              <p className="bio-text__bold">
-                С 2011 года до последнего дня жизни был заведующим муниципальным архивом МР
-                «Сунтарский улус (район)».
+              <p>
+                <strong>С 2011 года до последнего дня жизни</strong> был{' '}
+                <strong>заведующим муниципальным архивом МР «Сунтарский улус (район)».</strong>
               </p>
             </TextBlock>
             <div className="photo-pair" style={{ height: 464 }}>
@@ -146,7 +159,7 @@ export default function BiographyPage() {
                 rotate={0.09}
                 innerWidth={547}
                 innerHeight={379}
-                label="img22.jpg"
+                src={biography5}
               />
               <PhotoCard
                 left={579}
@@ -156,7 +169,7 @@ export default function BiographyPage() {
                 rotate={0.36}
                 innerWidth={610}
                 innerHeight={421}
-                label="img17"
+                src={biography6}
               />
             </div>
           </section>
@@ -166,12 +179,14 @@ export default function BiographyPage() {
             <TextBlock>
               <p>
                 Аркадий Егорович — <strong>отличник образования Республики Саха (Якутия)</strong>,
-                обладатель серебряного знака Государственной архивной службы Республики Саха
-                (Якутия). Активно занимался{' '}
-                <strong>краеведением и публикаторской деятельностью</strong>, был автором и
-                соавтором <strong>большого количества книг</strong> по истории родного края,{' '}
-                <strong>знатоком истории края</strong> и <strong>ярким летописцем</strong> родного
-                Сунтарского района.
+                обладатель{' '}
+                <strong>
+                  серебряного знака Государственной архивной службы Республики Саха (Якутия).
+                </strong>{' '}
+                Активно занимался <strong>краеведением и публикаторской деятельностью</strong>, был
+                автором и соавтором <strong>большого количества книг</strong> по истории родного
+                края, знатоком истории края и <strong>ярким летописцем</strong> родного Сунтарского
+                района.
               </p>
               <p>
                 Упорство и трудолюбие, дотошность и вдумчивость, доказательность в исследованиях,{' '}
@@ -190,7 +205,7 @@ export default function BiographyPage() {
                 rotate={0.85}
                 innerWidth={642}
                 innerHeight={361}
-                label="Рисунок1.png"
+                src={biography7}
               />
               <PhotoCard
                 left={16}
@@ -200,7 +215,7 @@ export default function BiographyPage() {
                 rotate={-1.13}
                 innerWidth={576}
                 innerHeight={403}
-                label="Rq88vvEWyzc.jpg"
+                src={biography8}
               />
             </div>
           </section>
@@ -208,11 +223,11 @@ export default function BiographyPage() {
           {/* Section 5 — interests & Day of Suntar ulus */}
           <section className="bio-section">
             <TextBlock>
-              <p className="bio-text__bold">
-                История района и наслегов, административно-территориальное устройство района и
-                наслегов, православная церковь и метрические книги, история системы образования,
-                уточнение биографий известных людей — круг интересов краеведа Аркадия Егоровича был
-                обширным.
+              <p>
+                <strong>История района и наслегов,</strong> административно-территориальное
+                устройство района и наслегов, православная церковь и метрические книги, история
+                системы образования, уточнение биографий известных людей —{' '}
+                <strong>круг интересов краеведа Аркадия Егоровича был обширным.</strong>
               </p>
               <p>
                 Краевед Аркадий Егорович вошёл в жизнь каждого жителя Сунтарского района и тем, что
@@ -234,7 +249,7 @@ export default function BiographyPage() {
                 rotate={-1.71}
                 innerWidth={555}
                 innerHeight={626}
-                label="AeLLvr9u784"
+                src={biography9}
               />
               <PhotoCard
                 left={617.94}
@@ -244,7 +259,7 @@ export default function BiographyPage() {
                 rotate={3.82}
                 innerWidth={504}
                 innerHeight={565}
-                label="k6-I-ie6-NM"
+                src={biography10}
               />
             </div>
           </section>
@@ -256,15 +271,19 @@ export default function BiographyPage() {
                 «Краеведческое движение в Сунтарском районе в начале XXI столетия приобрело
                 качественно новый, более высокий уровень благодаря тому, что эту эстафету принял и
                 практически возглавил молодой и, к сожалению, безвременно ушедший в этом году
-                Аркадий Егорович Яковлев», — отмечает доктор исторических наук Боякова Сардана
-                Ильинична в своих воспоминаниях о нем.
+                Аркадий Егорович Яковлев», —{' '}
+                <strong>отмечает доктор исторических наук Боякова Сардана Ильинична</strong> в своих
+                воспоминаниях о нем.
               </p>
-              <p className="bio-text__bold">
-                Сайт памяти Аркадия Егоровича — дань его памяти, знак уважения к его творчеству. Он
-                составлен из статей и книг, публикаций в печати и рукописей автора. Согласие на
+              <p>
+                <strong>
+                  Сайт памяти Аркадия Егоровича — дань его памяти, знак уважения к его творчеству.
+                </strong>{' '}
+                Он составлен из статей и книг, публикаций в печати и рукописей автора. Согласие на
                 использование его интеллектуального наследства предоставила мать Аркадия Егоровича —
-                Екатерина Николаевна. Его труд — часть духовного богатства района, которая должна
-                быть доступна каждому его жителю, которому интересна история родного края.
+                Екатерина Николаевна. Его труд — часть духовного богатства района, которая{' '}
+                <strong>должна быть доступна каждому его жителю,</strong> которому интересна история
+                родного края.
               </p>
               <p className="bio-closing-heading">Благодарим, гордимся, помним…</p>
             </TextBlock>

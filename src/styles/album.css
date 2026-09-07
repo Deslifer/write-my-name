@@ -1,0 +1,210 @@
+/* ==================== Album detail page (carousel) ==================== */
+.page--dark-album {
+  background: #484138;
+}
+
+.album-page {
+  background: #484138;
+  min-height: 70vh;
+  padding: 160px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.album-page--missing {
+  color: var(--color-50);
+  gap: 24px;
+}
+
+
+
+.album-page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-50);
+  text-align: center;
+}
+
+/* Общая координатная сцена, в которой одновременно "живут" три слайда
+   (prev/current/next). Высота фиксированная, чтобы разные пропорции фото
+   не дёргали вёрстку при переключении. */
+.album-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  height: min(64vh, 640px);
+}
+
+/* Каждый слайд — один и тот же DOM-узел на протяжении всей "жизни" фото
+   (см. key={index} в AlbumPage.jsx): когда фото переходит из "next" в
+   "current", у него просто меняется класс роли, а не пересоздаётся
+   элемент — поэтому transition ниже реально анимирует переход, а не
+   мгновенно подменяет картинку. */
+.album-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.album-slide--current {
+  transform: translate(-50%, -50%) translateX(0) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+.album-slide--prev {
+  transform: translate(-50%, -50%) translateX(-36vw) scale(0.55);
+  opacity: 0.55;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.album-slide--next {
+  transform: translate(-50%, -50%) translateX(36vw) scale(0.55);
+  opacity: 0.55;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.album-slide--prev:hover,
+.album-slide--next:hover {
+  opacity: 0.85;
+}
+
+/* The slide that drops out of the 3-item window (two clicks back) used to
+   just vanish. Instead it mounts exactly where the peek already was
+   (matching transform/opacity), then on the next frame gets pushed a bit
+   further out while fading to 0 — a proper exit instead of a pop. It sits
+   behind everything and never intercepts clicks. */
+.album-slide--exit-prev,
+.album-slide--exit-next {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.album-slide--exit-prev {
+  transform: translate(-50%, -50%) translateX(-36vw) scale(0.55);
+  opacity: 0.55;
+}
+
+.album-slide--exit-next {
+  transform: translate(-50%, -50%) translateX(36vw) scale(0.55);
+  opacity: 0.55;
+}
+
+.album-slide--exit-prev.album-slide--exit-active {
+  transform: translate(-50%, -50%) translateX(-52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide--exit-next.album-slide--exit-active {
+  transform: translate(-50%, -50%) translateX(52vw) scale(0.4);
+  opacity: 0;
+}
+
+/* Mirror image of the exit above: a freshly-mounted "prev"/"next" slide
+   (the new edge photo appearing after a click) starts one step further out
+   and invisible — exactly matching where the exiting slide ends up — then
+   the moment "entering" is removed it transitions in to the normal peek
+   spot via the same .album-slide transition. */
+.album-slide--prev.album-slide--entering {
+  transform: translate(-50%, -50%) translateX(-52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide--next.album-slide--entering {
+  transform: translate(-50%, -50%) translateX(52vw) scale(0.4);
+  opacity: 0;
+}
+
+.album-slide__frame {
+  display: inline-block;
+  background: var(--color-50);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  line-height: 0;
+}
+
+/* Рамка облегает реальные пропорции фото: ширина/высота auto с потолком
+   по max-width/max-height — какое ограничение сработает раньше, то и
+   определит форму. Портрет — узкая и высокая, альбомная — широкая и
+   невысокая, панорама — очень широкая. Везде одинаковый белый паддинг 12px. */
+.album-slide__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(860px, 58vw);
+  max-height: 58vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-slide {
+    transition: none;
+  }
+}
+
+.album-page__caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-150);
+  text-align: center;
+}
+
+.album-page__nav {
+  display: flex;
+  gap: 19px;
+}
+
+.round-btn--dark {
+  background: var(--color-bg);
+}
+
+@media (max-width: 900px) {
+  /* На узких экранах боковые "подглядывающие" слайды прячем — иначе
+     translateX(36vw) уводил бы их за пределы экрана некрасиво. */
+  .album-slide--prev,
+  .album-slide--next,
+  .album-slide--exit-prev,
+  .album-slide--exit-next {
+    display: none;
+  }
+  .album-stage {
+    height: min(56vh, 560px);
+  }
+  .album-slide__img {
+    max-width: 88vw;
+    max-height: 52vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-page {
+    padding-top: 120px;
+  }
+  .album-page {
+    padding-top: 120px;
+  }
+  .album-page__title {
+    font-size: 32px;
+    line-height: 38px;
+  }}

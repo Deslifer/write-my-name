@@ -1,0 +1,177 @@
+/* ==================== Публикаторская деятельность ==================== */
+.pub-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.pub-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.pub-page__inner > .person-detail__attachment {
+  width: 100%;
+  max-width: 620px;
+}
+
+.pub-page__empty {
+  font-family: var(--font-body);
+  color: var(--color-400);
+}
+
+/* --- Фильтры --- */
+.pub-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pub-filter {
+  position: relative;
+}
+
+.pub-filter__btn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: 1px solid var(--color-600);
+  border-radius: 100px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-600);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pub-filter__count {
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-600);
+  color: var(--color-50);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.pub-filter__chevron {
+  font-size: 9px;
+  color: var(--color-400);
+}
+
+.pub-filter__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  min-width: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--color-50);
+  border: 1px solid var(--color-150);
+  border-radius: 12px;
+  box-shadow: 0px 8px 24px rgba(12, 12, 13, 0.12);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pub-filter__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-600);
+  cursor: pointer;
+}
+
+.pub-filter__option:hover {
+  background: var(--color-bg-2);
+}
+
+.pub-filter__option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-600);
+}
+
+.pub-filter__reset {
+  margin-top: 4px;
+  align-self: flex-start;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-400);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* --- Секции по типу авторства --- */
+.pub-section {
+  width: 100%;
+  max-width: 1312px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.pub-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 36px;
+  color: var(--color-600);
+  text-align: center;
+}
+
+.pub-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.pub-grid .book-card {
+  flex: none;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+  text-decoration: none;
+}
+
+.pub-grid .book-card--placeholder {
+  opacity: 0.55;
+}
+
+.pub-grid .book-card__cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-100);
+}
+
+.pub-grid .book-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

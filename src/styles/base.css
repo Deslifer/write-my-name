@@ -1,0 +1,779 @@
+:root {
+  --color-bg: #f4efe9;
+  --color-bg-2: #eae4d8;
+  --color-100: #dcd7cf;
+  --color-150: #beb6ab;
+  --color-400: #655c4f;
+  --color-500: #484138;
+  --color-600: #2c2822;
+  --color-700: #13110e;
+  --color-50: #fbf8f3;
+
+  --font-display: 'Tenor Sans', serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  --page-max: 1512px;
+  --side-pad: 100px;
+  --edge-pad: max(var(--side-pad), calc((100% - 1312px) / 2));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-700);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.page {
+  width: 100%;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* ---------- Header + Hero wrapper ---------- */
+.hero-wrapper {
+  position: relative;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px var(--edge-pad);
+  border-bottom: 0.5px solid var(--color-150);
+  color: var(--color-50);
+}
+
+/* Когда открыт дропдаун, у самой шапки скрываем нижнюю границу — у
+   дропдауна уже есть своя (border-bottom), и две подряд смотрелись
+   неаккуратно (двойная линия на стыке). */
+.header:has(.header__dropdown) {
+  border-bottom-color: transparent;
+}
+
+.header--onLight {
+  position: relative;
+  background: var(--color-bg);
+  color: var(--color-700);
+}
+
+.header--onLight .header__nav-item,
+.header--onLight .header__logo {
+  color: var(--color-700);
+}
+
+/* Тёмная тема хедера — сплошной тёмно-коричневый фон (как на странице
+   альбома), светлый текст. В отличие от onImage не абсолютно
+   спозиционирован поверх фото, а обычный блок в потоке страницы, со своим
+   собственным фоном — используется там, где под хедером нет фотографии,
+   но страница сама по себе тёмная. */
+.header--onDark {
+  position: relative;
+  background: var(--color-500);
+  color: var(--color-50);
+}
+
+.header--onDark .header__nav-item,
+.header--onDark .header__logo {
+  color: var(--color-50);
+}
+
+.header__logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 28px;
+}
+
+.header__nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.header__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: inherit;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.header__nav-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header__nav-underline {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.header__nav-item--active + .header__nav-underline,
+.header__nav-wrap:hover .header__nav-underline {
+  background: var(--color-600);
+}
+
+.header--onImage .header__nav-item--active + .header__nav-underline,
+.header--onImage .header__nav-wrap:hover .header__nav-underline {
+  background: var(--color-50);
+}
+
+.header--onDark .header__nav-item--active + .header__nav-underline,
+.header--onDark .header__nav-wrap:hover .header__nav-underline {
+  background: var(--color-50);
+}
+
+.header__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  background: var(--color-bg);
+  border-bottom: 0.5px solid var(--color-150);
+  padding: 32px var(--edge-pad);
+  display: flex;
+  justify-content: center;
+  animation: header-dropdown-in 0.18s ease;
+}
+
+@keyframes header-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header__dropdown-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__dropdown-link {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.header__dropdown-link:hover {
+  opacity: 0.6;
+}
+
+/* Тёмная тема выпадающего меню — используется вместе с header--onDark */
+.header--onDark .header__dropdown {
+  background: var(--color-500);
+}
+
+.header--onDark .header__dropdown-link {
+  color: var(--color-50);
+}
+
+/* onImage — хедер прозрачный и лежит поверх фото, поэтому сплошную
+   светлую панель туда не поставить (будет спорить с фото под ней).
+   Вместо этого — тёмное полупрозрачное "стекло" со светлым текстом,
+   читаемое на любом фоне снизу. */
+.header--onImage .header__dropdown {
+  background: rgba(19, 17, 14, 0);
+  box-shadow: none;
+}
+
+.header--onImage .header__dropdown-link {
+  color: var(--color-50);
+}
+
+/* ---------- Shared section styles ---------- */
+main {
+  background: var(--color-bg);
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 38px;
+  color: var(--color-700);
+}
+
+.section-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+  max-width: 620px;
+}
+
+.block-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-700);
+}
+
+.block-desc {
+  margin: 16px 0 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-400);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: var(--color-600);
+  color: var(--color-50);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--color-500);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-600);
+  color: var(--color-600);
+}
+
+.round-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 100px;
+  background: var(--color-bg);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-card {
+  flex: 0 0 250px;
+  background: var(--color-bg-2);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.book-card__cover {
+  width: 130px;
+  height: 195px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.book-card__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.book-card__authors {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.book-card__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.book-card__year {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-600);
+  color: var(--color-50);
+  padding: 56px var(--edge-pad) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.footer__top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__logo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.footer__tag {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footer__columns {
+  display: flex;
+  gap: 71px;
+  flex-wrap: wrap;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 180px;
+}
+
+.footer__col-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.footer__col a {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.footer__line {
+  border-top: 0.5px solid var(--color-150);
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ==================== Article template (Учреждения и др. детальные страницы) ==================== */
+.article-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.article-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.article-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.article-breadcrumb-sep {
+  color: var(--color-400);
+}
+
+.article-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  max-width: 660px;
+}
+
+.article-layout {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 56px;
+  margin-top: 24px;
+}
+
+/* ---------- Сайдбар "Содержание" ---------- */
+.article-toc {
+  flex: 0 0 320px;
+  width: 320px;
+  position: sticky;
+  top: 140px;
+  background: var(--color-bg-2);
+  border-radius: 8px;
+  padding: 20px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+
+.article-toc__title {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.article-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.article-toc__link {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  background: none;
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+  border-radius: 6px;
+  transition: color 0.15s ease;
+}
+
+.article-toc__num {
+  flex: none;
+  color: var(--color-400);
+}
+
+.article-toc__link:hover {
+  color: var(--color-600);
+}
+
+.article-toc__link--active {
+  color: var(--color-600);
+  font-weight: 600;
+}
+
+/* ---------- Колонка контента ---------- */
+.article-content {
+  flex: 0 1 660px;
+  width: 660px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.article-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  scroll-margin-top: 140px;
+}
+
+.article-section__title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.article-section__p {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.article-section__byline {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-600);
+}
+
+.article-section__source {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-400);
+}
+
+.article-image {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4 / 3;
+  background: var(--color-100);
+  border-radius: 4px;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-400);
+}
+
+.article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.article-image--wide {
+  max-width: 100%;
+  aspect-ratio: 660 / 465;
+}
+
+@media (max-width: 1100px) {
+  .article-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .article-toc {
+    position: static;
+    width: 100%;
+    max-width: 660px;
+    max-height: none;
+  }
+  .article-content {
+    width: 100%;
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 720px) {
+  .article-page {
+    padding-top: 120px;
+  }
+}
+
+/* ==================== Единый плейсхолдер для отсутствующих фото ==================== */
+.placeholder-photo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-150);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.placeholder-photo svg {
+  width: 32%;
+  max-width: 48px;
+  min-width: 24px;
+  height: auto;
+}
+
+.placeholder-photo__label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-400);
+  text-align: center;
+  max-width: 90%;
+}
+
+/* --- Лайтбокс: фото в полный размер (клик по архивным материалам) --- */
+.theatre-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(19, 17, 14, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  box-sizing: border-box;
+  animation: theatre-lightbox-fade 0.15s ease;
+}
+
+@keyframes theatre-lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.theatre-lightbox__close {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-50);
+  color: var(--color-600);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theatre-lightbox__frame {
+  max-width: min(1200px, 90vw);
+  max-height: 85vh;
+  background: var(--color-50);
+  border-radius: 8px;
+  box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theatre-lightbox__frame:has(.placeholder-photo) {
+  width: min(560px, 90vw);
+  aspect-ratio: 3 / 4;
+}
+
+.theatre-lightbox__frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.bio-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.bio-breadcrumbs--center {
+  justify-content: center;
+}
+
+.bio-breadcrumbs--onDark {
+  color: var(--color-150);
+}
+
+.bio-breadcrumbs--onDark a {
+  color: var(--color-150);
+}

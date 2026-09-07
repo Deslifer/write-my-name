@@ -1,0 +1,124 @@
+/* ==================== Scientists list page ==================== */
+.scientists-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.scientists-page__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.scientists-page__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  max-width: 591px;
+}
+
+.scientists-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.scientist-card {
+  flex: 1 1 400px;
+  max-width: 426px;
+  box-sizing: border-box;
+  background: var(--color-bg-2);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 424px;
+}
+
+.scientist-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scientist-card__year {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.scientist-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.scientist-card__person {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.scientist-card__avatar {
+  flex: none;
+  width: 74px;
+  height: 74px;
+  border-radius: 100px;
+  overflow: hidden;
+  background: var(--color-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--color-400);
+}
+
+.scientist-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scientist-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+.scientist-card__name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-600);
+}
+
+.scientist-card__role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-400);
+}
+
+.scientist-card__btn {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}

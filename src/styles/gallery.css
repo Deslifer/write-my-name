@@ -1,0 +1,98 @@
+/* ==================== Gallery list page ==================== */
+.gallery-page {
+  background: var(--color-bg);
+  padding: 160px 0 100px;
+}
+
+.gallery-page__inner {
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.gallery-page__empty {
+  font-family: var(--font-body);
+  color: var(--color-400);
+  text-align: center;
+}
+
+.gallery-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.album-card {
+  display: block;
+  background: var(--color-bg-2);
+  border-radius: 16px;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  padding: 32px;
+  height: 307px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(12, 12, 13, 0.12);
+}
+
+.album-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-700);
+  max-width: 70%;
+}
+
+.album-card__stack {
+  position: absolute;
+  left: 50%;
+  top: 108px;
+  width: 1px;
+  height: 1px;
+}
+
+.album-card__photo {
+  position: absolute;
+  width: 130px;
+  max-width: none;
+  height: 170px;
+  object-fit: cover;
+  border: 6px solid var(--color-50);
+  border-radius: 3px;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  box-sizing: border-box;
+}
+
+.album-card__photo--0 {
+  left: 0.5px;
+  transform: translateX(-50%) rotate(0deg);
+  z-index: 3;
+}
+
+.album-card__photo--1 {
+  left: 27px;
+  transform: translateX(-50%) rotate(7.9deg);
+  z-index: 2;
+}
+
+.album-card__photo--2 {
+  left: -63px;
+  transform: translateX(-50%) rotate(-5.78deg);
+  z-index: 1;
+}
