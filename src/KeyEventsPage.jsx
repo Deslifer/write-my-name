@@ -2,6 +2,12 @@ import { useState, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import { Document32Icon } from './assets/icons/Document32Icon.jsx';
+import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
+import keyEvents3 from './assets/images/key-events/key-events3.jpg';
+import keyEvents4 from './assets/images/key-events/key-events4.jpg';
+import keyEvents5 from './assets/images/key-events/key-events5.jpg';
+import keyEvents6 from './assets/images/key-events/key-events6.jpg';
 
 const INTRO_TEXT =
   'Есть общеизвестные данные, что из Сунтарского района приняли участие в Великой Отечественной войне 2756 человек. Эти данные и сегодня требуют уточнений, документальных подтверждений, детализации. Аркадий Егорович в своих краеведческих исследованиях уделял большое внимание анализу имеющихся данных, выявлению недостающих данных. Приводим работы краеведа Яковлева А.Е., посвящённые изучению жизни района в годы Великой Отечественной войны (статьи, выписки из архивных документов, справки, составленные сводные списки, текст начатой книги об участниках ВОВ). Особого внимания заслуживает скрупулёзное изучение биографии снайпера Петрова Егора Константиновича. Уточнение данных о первом призыве в июле 1941 года также стало открытием краеведа Яковлева А.Е. Для всех, кто интересуется историей края, эти работы могут стать основой для знакомства с жизнью района в годы Великой Отечественной войны и источником для дальнейших исследований.';
@@ -38,7 +44,7 @@ const DOCUMENTS = [
 const LIFE_CARDS = [
   {
     title: 'Наслега района к 1941 г.',
-    text: 'Систематизированные данные о 35 наслегах Сунтарского района со времён ВОВ, актуализированные названия и границы на основе переписи 1939 года и краеведческих материалов',
+    text: 'Систематизированные данные о 35 наслегах Сунтарского района со времен ВОВ, актуализированные названия и границы на основе переписи 1939 года и краеведческих материалов',
   },
   {
     title: 'Колхозы Сунтарского района к 1940 г.',
@@ -128,8 +134,8 @@ function PeriodCard({ title, text }) {
           <h3 className="keyevents-period__title">{title}</h3>
           <p className="keyevents-period__text">{text}</p>
         </div>
-        <Link to="/atlas" className="btn btn--light keyevents-period__btn">
-          Открыть Атлас
+        <Link to="/" className="btn btn--light keyevents-period__btn">
+          Открыть
         </Link>
       </div>
     </article>
@@ -186,17 +192,6 @@ export default function KeyEventsPage() {
               Великая Отечественная война 1941 – 1945 гг.
             </h2>
             <div className="keyevents-feature">
-              <div className="keyevents-feature__collage">
-                <div className="keyevents-feature__photo keyevents-feature__photo--main">
-                  <span>20150509_125504</span>
-                </div>
-                <div className="keyevents-feature__photo keyevents-feature__photo--a">
-                  <span>Яковлев Х.Н.</span>
-                </div>
-                <div className="keyevents-feature__photo keyevents-feature__photo--b">
-                  <span>Евсеева Т.Е. и Калачиков Ст.Н.</span>
-                </div>
-              </div>
               <div className="keyevents-feature__body">
                 <p className="keyevents-feature__label">Личная история</p>
                 <h3 className="keyevents-feature__title">У каждого из нас своя история войны</h3>
@@ -208,6 +203,17 @@ export default function KeyEventsPage() {
                   Читать историю
                 </Link>
               </div>
+              <div className="keyevents-feature__collage">
+                <div className="keyevents-feature__photo keyevents-feature__photo--main">
+                  <img src={keyEvents5} />
+                </div>
+                <div className="keyevents-feature__photo keyevents-feature__photo--a">
+                  <img src={keyEvents3} />
+                </div>
+                <div className="keyevents-feature__photo keyevents-feature__photo--b">
+                  <img src={keyEvents4} />
+                </div>
+              </div>
             </div>
           </section>
 
@@ -217,7 +223,7 @@ export default function KeyEventsPage() {
             <div className="keyevents-participants">
               <article className="keyevents-promo">
                 <div className="keyevents-promo__img">
-                  <span>Я участник ВОВ</span>
+                  <img src={keyEvents6} />
                 </div>
                 <span className="keyevents-promo__year">2011 г.</span>
                 <h3 className="keyevents-promo__title">«Я, участник Великой Отечественной...»</h3>
@@ -234,11 +240,11 @@ export default function KeyEventsPage() {
                 {DOCUMENTS.map((d) => (
                   <div className="keyevents-docrow" key={d}>
                     <span className="keyevents-docrow__icon">
-                      <DocIcon />
+                      <Document32Icon />
                     </span>
                     <span className="keyevents-docrow__title">{d}</span>
                     <span className="keyevents-docrow__chevron">
-                      <ChevronRight />
+                      <ArrowRight24Icon />
                     </span>
                   </div>
                 ))}

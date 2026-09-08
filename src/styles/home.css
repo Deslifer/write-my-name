@@ -591,3 +591,85 @@
     padding: 40px 24px;
   }
 }
+
+/* ---------- Поделитесь воспоминаниями ---------- */
+.share-memories {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--color-bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share-memories__card {
+  width: 584px;
+  max-width: calc(100% - 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  background: var(--color-50);
+  border-radius: 12px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.share-memories__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.share-memories__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-400);
+}
+
+.share-memories__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 277px;
+  height: 52px;
+  background: var(--color-600);
+  color: var(--color-50);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  transition: background 0.2s ease;
+}
+
+.share-memories__btn:hover {
+  background: var(--color-500);
+}
+
+@media (max-width: 720px) {
+  .share-memories {
+    height: auto;
+    padding: 60px 24px;
+  }
+
+  .share-memories__card {
+    padding: 32px 24px;
+    gap: 24px;
+  }
+
+  .share-memories__title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}

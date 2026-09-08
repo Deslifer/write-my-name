@@ -20,6 +20,7 @@ import gallery2 from './assets/images/home/gallery2.jpg';
 import gallery3 from './assets/images/home/gallery3.jpg';
 import gallery4 from './assets/images/home/gallery4.jpg';
 import naslegiMap from './assets/images/atlas/naslegi-map.png';
+import shareBg from './assets/images/home/share-memories-bg.jpg';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
 import { Paper32Icon } from './assets/icons/Paper32Icon.jsx';
@@ -27,6 +28,8 @@ import { Flag32Icon } from './assets/icons/Flag32Icon.jsx';
 import { Box32Icon } from './assets/icons/Box32Icon.jsx';
 import { Rhombuses32Icon } from './assets/icons/Rhombuses32Icon.jsx';
 import { People32Icon } from './assets/icons/People32Icon.jsx';
+
+const SHARE_MEMORIES_EMAIL = 'alemingstar@gmail.com';
 
 const QUOTES = [
   {
@@ -337,6 +340,30 @@ function Gallery() {
   );
 }
 
+function ShareMemories() {
+  const subject = encodeURIComponent('Воспоминания об Аркадии Егоровиче');
+  const body = encodeURIComponent(
+    'Здравствуйте!\n\nХочу поделиться воспоминаниями об Аркадии Егоровиче Яковлеве:\n\n',
+  );
+  return (
+    <section className="share-memories" style={{ backgroundImage: `url(${shareBg})` }}>
+      <div className="share-memories__card">
+        <h2 className="share-memories__title">Поделитесь воспоминаниями об Аркадии Егоровиче</h2>
+        <p className="share-memories__text">
+          Если вы знали Аркадия Егоровича, были его учеником, коллегой или другом, пожалуйста,
+          поделитесь своими воспоминаниями. Ваши истории, архивные фотографии и тёплые слова помогут
+          сохранить наследие этого удивительного человека для будущих поколений
+        </p>
+        <a
+          href={`mailto:${SHARE_MEMORIES_EMAIL}?subject=${subject}&body=${body}`}
+          className="share-memories__btn">
+          Поделиться
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <div className="page">
@@ -351,6 +378,7 @@ export default function App() {
         <Atlas />
         <Publications />
         <Gallery />
+        <ShareMemories />
       </main>
       <Footer />
     </div>

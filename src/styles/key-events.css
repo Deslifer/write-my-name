@@ -303,13 +303,14 @@
 
 .keyevents-docrow__icon {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 100px;
-  background: var(--color-150);
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--color-700);
 }
 
 .keyevents-docrow__title {
@@ -324,6 +325,7 @@
 .keyevents-docrow__chevron {
   flex: none;
   display: flex;
+  color: var(--color-300);
 }
 
 /* ---------- Жизнь района в годы войны ---------- */
@@ -409,4 +411,5 @@
   }
   .keyevents-period__body {
     align-items: center;
-  }}
+  }
+}

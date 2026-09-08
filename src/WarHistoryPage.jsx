@@ -1,12 +1,16 @@
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import warHistory1 from './assets/images/war-history/war-history1.jpg';
+import warHistory2 from './assets/images/war-history/war-history2.jpg';
+import warHistory3 from './assets/images/war-history/war-history3.jpg';
+import warHistory4 from './assets/images/war-history/war-history4.jpg';
 
-function PhotoBlock({ label, wide, caption }) {
+function PhotoBlock({ image, wide, caption }) {
   return (
     <figure className="warhist-photo">
       <div className={`warhist-photo__frame ${wide ? 'warhist-photo__frame--wide' : ''}`}>
-        <span>{label}</span>
+        <img src={image} />
       </div>
       {caption && <figcaption className="warhist-photo__caption">{caption}</figcaption>}
     </figure>
@@ -39,7 +43,7 @@ export default function WarHistoryPage() {
             <section className="warhist-block">
               <PhotoBlock
                 wide
-                label="Калачиковтар (Калачиковы)"
+                image={warHistory1}
                 caption="Братья Калачиковы. Страница из альбома Г.Е. Сергеева"
               />
               <p className="bio-text__p">
@@ -63,7 +67,7 @@ export default function WarHistoryPage() {
 
             <section className="warhist-block">
               <PhotoBlock
-                label="20150509_125504"
+                image={warHistory2}
                 caption="Аркадий Егорович с первой учительницей — Раисой Архиповной Саввиновой (из личного архива Яковлева А.Е.)"
               />
               <p className="bio-text__p">
@@ -85,7 +89,7 @@ export default function WarHistoryPage() {
             </section>
 
             <section className="warhist-block">
-              <PhotoBlock label="Яковлев Х.Н." caption="Христофор Николаевич Яковлев" />
+              <PhotoBlock image={warHistory3} caption="Христофор Николаевич Яковлев" />
               <p className="bio-text__p">
                 Мой прадед со стороны матери Фокин Осип Николаевич был тоже мобилизован, однако
                 никаких документов о его службе пока не обнаружено.
@@ -97,7 +101,7 @@ export default function WarHistoryPage() {
             </section>
 
             <section className="warhist-block">
-              <PhotoBlock label="Калачиков Ст.Н." caption="Степан Николаевич Калачиков" />
+              <PhotoBlock image={warHistory4} caption="Степан Николаевич Калачиков" />
             </section>
           </div>
         </div>

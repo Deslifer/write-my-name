@@ -49,6 +49,7 @@ const TOPICS = [
   {
     id: 'church',
     title: 'История православной церкви',
+    to: '/legacy/church-history',
     photos: [
       {
         image: legacy5,

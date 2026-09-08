@@ -1,0 +1,315 @@
+/* ==================== История православной церкви ==================== */
+.church-history {
+  background: var(--color-bg);
+}
+
+/* --- Hero --- */
+.church-hero {
+  position: relative;
+  padding: 160px var(--edge-pad) 100px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.church-hero__title {
+  margin: 0;
+  max-width: 660px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.church-hero__subtitle {
+  margin: 0;
+  max-width: 660px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+}
+
+/* --- Общий контейнер секций --- */
+.church-history__inner {
+  margin: 0 auto;
+  padding: 100px var(--edge-pad) 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+/* --- Панель "заголовок + список документов" (Историко-архивные / Персоналии) --- */
+.church-panel {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.church-panel__title {
+  margin: 0;
+  flex: 1 1 280px;
+  max-width: 358px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.church-panel__list {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.church-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-150);
+  color: inherit;
+}
+
+.church-row:last-child {
+  border-bottom: none;
+}
+
+.church-row--static {
+  cursor: default;
+}
+
+.church-row__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-700);
+}
+
+.church-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.church-row__arrow {
+  flex: none;
+  color: var(--color-300);
+}
+
+a.church-row:hover .church-row__arrow {
+  color: var(--color-400);
+}
+
+/* --- Секция с заголовком + плиткой карточек (Хроника / Архивные материалы) --- */
+.church-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.church-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.church-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.church-card {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  min-height: 202px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.church-card__kicker {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.church-card__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+/* --- География благочиния (общая тан-панель) --- */
+.church-geo {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.church-geo__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.church-geo__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.church-geo__tables {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.church-table-card {
+  background: var(--color-bg);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.church-parishes {
+  background: var(--color-bg);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.church-parishes__photo {
+  flex: 1 1 400px;
+  max-width: 579px;
+  aspect-ratio: 579 / 324;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.church-parishes__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.church-parishes__list {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.church-parish {
+  border-bottom: 1px solid var(--color-150);
+}
+
+.church-parish:last-child {
+  border-bottom: none;
+}
+
+.church-parish__name {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+@media (max-width: 1100px) {
+  .church-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .church-geo__tables {
+    grid-template-columns: 1fr;
+  }
+  .church-panel {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .church-hero {
+    padding-top: 120px;
+  }
+  .church-hero__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .church-history__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+    gap: 40px;
+  }
+  .church-grid {
+    grid-template-columns: 1fr;
+  }
+  .church-panel,
+  .church-geo,
+  .church-table-card,
+  .church-card {
+    padding: 24px;
+  }
+  .church-panel {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .church-panel__title {
+    flex-basis: auto;
+  }
+}
