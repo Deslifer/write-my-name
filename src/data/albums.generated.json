@@ -1,9 +1,40 @@
 [
   {
+    "id": "Газетные вырезки",
+    "slug": "%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8",
+    "title": "Газетные вырезки",
+    "order": 1000,
+    "photoCount": 4,
+    "cover": "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-1.jpg",
+    "stack": [
+      "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-1.jpg",
+      "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-2.jpg",
+      "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-3.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-1.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-2.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-3.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%93%D0%B0%D0%B7%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B8/clipping-4.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
     "id": "Дошкольные годы",
     "slug": "%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
     "title": "Дошкольные годы",
-    "order": 1000,
+    "order": 1001,
     "photoCount": 22,
     "cover": "/albums/%D0%94%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/img7.jpg",
     "stack": [
@@ -106,7 +137,7 @@
     "id": "Единая Россия",
     "slug": "%D0%95%D0%B4%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F",
     "title": "Единая Россия",
-    "order": 1001,
+    "order": 1002,
     "photoCount": 2,
     "cover": "/albums/%D0%95%D0%B4%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F/4Q-6CUFXqmo.jpg",
     "stack": [
@@ -128,7 +159,7 @@
     "id": "Конкурс Сердце Отдаю Детям",
     "slug": "%D0%9A%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81%20%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B5%20%D0%9E%D1%82%D0%B4%D0%B0%D1%8E%20%D0%94%D0%B5%D1%82%D1%8F%D0%BC",
     "title": "Конкурс Сердце Отдаю Детям",
-    "order": 1002,
+    "order": 1003,
     "photoCount": 2,
     "cover": "/albums/%D0%9A%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81%20%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B5%20%D0%9E%D1%82%D0%B4%D0%B0%D1%8E%20%D0%94%D0%B5%D1%82%D1%8F%D0%BC/HzAHkkYLomQ.jpg",
     "stack": [
@@ -150,7 +181,7 @@
     "id": "Краеведы",
     "slug": "%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B",
     "title": "Краеведы",
-    "order": 1003,
+    "order": 1004,
     "photoCount": 17,
     "cover": "/albums/%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B/GFSZ1q_HZ8o.jpg",
     "stack": [
@@ -233,7 +264,7 @@
     "id": "Музейные проекты",
     "slug": "%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B",
     "title": "Музейные проекты",
-    "order": 1004,
+    "order": 1005,
     "photoCount": 3,
     "cover": "/albums/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/adP65Rfu3y4.jpg",
     "stack": [
@@ -260,7 +291,7 @@
     "id": "НПК шаг в будущее",
     "slug": "%D0%9D%D0%9F%D0%9A%20%D1%88%D0%B0%D0%B3%20%D0%B2%20%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B5",
     "title": "НПК шаг в будущее",
-    "order": 1005,
+    "order": 1006,
     "photoCount": 2,
     "cover": "/albums/%D0%9D%D0%9F%D0%9A%20%D1%88%D0%B0%D0%B3%20%D0%B2%20%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B5/ur4hS-8Yc2w.jpg",
     "stack": [
@@ -282,7 +313,7 @@
     "id": "Оркестр Семенцула",
     "slug": "%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0",
     "title": "Оркестр Семенцула",
-    "order": 1006,
+    "order": 1007,
     "photoCount": 1,
     "cover": "/albums/%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/btxbVjidBp8.jpg",
     "stack": [
@@ -299,7 +330,7 @@
     "id": "Работник архив",
     "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2",
     "title": "Работник архив",
-    "order": 1007,
+    "order": 1008,
     "photoCount": 13,
     "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/3AR6prFfmQY.jpg",
     "stack": [
@@ -366,7 +397,7 @@
     "id": "Работник музей",
     "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
     "title": "Работник музей",
-    "order": 1008,
+    "order": 1009,
     "photoCount": 7,
     "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img7.jpg",
     "stack": [
@@ -409,7 +440,7 @@
     "id": "Работник ССОШн1",
     "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%A1%D0%A1%D0%9E%D0%A8%D0%BD1",
     "title": "Работник ССОШн1",
-    "order": 1009,
+    "order": 1010,
     "photoCount": 4,
     "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%A1%D0%A1%D0%9E%D0%A8%D0%BD1/edoCK2XjdvQ.jpg",
     "stack": [
@@ -440,7 +471,7 @@
     "id": "Работник СЦДТ",
     "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%A1%D0%A6%D0%94%D0%A2",
     "title": "Работник СЦДТ",
-    "order": 1010,
+    "order": 1011,
     "photoCount": 37,
     "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%A1%D0%A6%D0%94%D0%A2/-GTCkzNep34.jpg",
     "stack": [
@@ -603,7 +634,7 @@
     "id": "С взрослыми одноклассниками",
     "slug": "%D0%A1%20%D0%B2%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D1%8B%D0%BC%D0%B8%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8",
     "title": "С взрослыми одноклассниками",
-    "order": 1011,
+    "order": 1012,
     "photoCount": 1,
     "cover": "/albums/%D0%A1%20%D0%B2%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D1%8B%D0%BC%D0%B8%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8/img7.jpg",
     "stack": [
@@ -620,7 +651,7 @@
     "id": "С руководителями и символы района",
     "slug": "%D0%A1%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC%D0%B8%20%D0%B8%20%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8B%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0",
     "title": "С руководителями и символы района",
-    "order": 1012,
+    "order": 1013,
     "photoCount": 20,
     "cover": "/albums/%D0%A1%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC%D0%B8%20%D0%B8%20%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8B%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/9jicyoOtvpI.jpg",
     "stack": [
@@ -715,7 +746,7 @@
     "id": "Сольные фото",
     "slug": "%D0%A1%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE",
     "title": "Сольные фото",
-    "order": 1013,
+    "order": 1014,
     "photoCount": 24,
     "cover": "/albums/%D0%A1%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE/_JQDz-_adJI.jpg",
     "stack": [
@@ -826,7 +857,7 @@
     "id": "Студенческие годы",
     "slug": "%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
     "title": "Студенческие годы",
-    "order": 1014,
+    "order": 1015,
     "photoCount": 15,
     "cover": "/albums/%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/img7.jpg",
     "stack": [
@@ -901,7 +932,7 @@
     "id": "Субботники",
     "slug": "%D0%A1%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%D0%B8",
     "title": "Субботники",
-    "order": 1015,
+    "order": 1016,
     "photoCount": 1,
     "cover": "/albums/%D0%A1%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%D0%B8/img7.jpg",
     "stack": [
@@ -918,7 +949,7 @@
     "id": "Творческая группа географии, атлас",
     "slug": "%D0%A2%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%2C%20%D0%B0%D1%82%D0%BB%D0%B0%D1%81",
     "title": "Творческая группа географии, атлас",
-    "order": 1016,
+    "order": 1017,
     "photoCount": 6,
     "cover": "/albums/%D0%A2%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%2C%20%D0%B0%D1%82%D0%BB%D0%B0%D1%81/img7.jpg",
     "stack": [
@@ -957,7 +988,7 @@
     "id": "Школьные годы",
     "slug": "%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
     "title": "Школьные годы",
-    "order": 1017,
+    "order": 1018,
     "photoCount": 16,
     "cover": "/albums/%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/img7.jpg",
     "stack": [

@@ -69,7 +69,7 @@ function ExitingSlide({ photo, side }) {
   );
 }
 
-export default function AlbumPage({ slug }) {
+export default function AlbumPage({ slug, breadcrumb }) {
   const album = ALBUMS.find((a) => a.slug === slug);
   const count = album?.photos.length || 0;
 
@@ -148,10 +148,17 @@ export default function AlbumPage({ slug }) {
 
       <main className="album-page">
         <div className="bio-breadcrumbs bio-breadcrumbs--center bio-breadcrumbs--onDark">
-          <Link to="/">О Яковлеве</Link>
-          <span>/</span>
-          <Link to="/gallery">История жизни через фотографии</Link>
-          <span>/</span>
+          {(
+            breadcrumb || [
+              { label: 'О Яковлеве', to: '/' },
+              { label: 'История жизни через фотографии', to: '/gallery' },
+            ]
+          ).flatMap((item) => [
+            <Link key={item.to} to={item.to}>
+              {item.label}
+            </Link>,
+            <span key={item.to + '-sep'}>/</span>,
+          ])}
           <span>{album.title}</span>
         </div>
 

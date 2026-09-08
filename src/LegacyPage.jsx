@@ -93,6 +93,7 @@ const TOPICS = [
   {
     id: 'education',
     title: 'История образования, школ',
+    to: '/legacy/education-history',
     photos: [
       { image: legacy11, w: 182.14, h: 121.1, left: 97, top: 34, rot: 2.96, radius: 6.32 },
       { image: legacy10, w: 152, h: 167, left: 35, top: 107, rot: -3.49, radius: 6.32 },
