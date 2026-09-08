@@ -1,0 +1,195 @@
+/* ==================== Географ-историк ==================== */
+.geo-history {
+  background: var(--color-bg);
+}
+
+/* --- Hero (без фото — просто заголовок и подзаголовок) --- */
+.geo-hero {
+  padding: 160px var(--edge-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.geo-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.geo-hero__subtitle {
+  margin: 0;
+  max-width: 560px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+}
+
+/* --- Общий контейнер секций --- */
+.geo-history__inner {
+  margin: 0 auto;
+  padding: 0 var(--edge-pad) 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+/* --- Плитки карт/книг --- */
+.geo-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 16px;
+}
+
+.geo-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: inherit;
+}
+
+.geo-tile__cover {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-bg-2);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.geo-tile:hover .geo-tile__cover {
+  box-shadow: 0px 4px 16px rgba(12, 12, 13, 0.16);
+}
+
+.geo-tile__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.geo-tile__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+/* --- Панель "заголовок + список документов" --- */
+.geo-panel {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.geo-panel__title {
+  margin: 0;
+  flex: 1 1 280px;
+  max-width: 358px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.geo-panel__list {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.geo-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-150);
+  color: inherit;
+}
+
+.geo-row:last-child {
+  border-bottom: none;
+}
+
+.geo-row--static {
+  cursor: default;
+}
+
+.geo-row__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-700);
+}
+
+.geo-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.geo-row__arrow {
+  flex: none;
+  color: var(--color-300);
+}
+
+a.geo-row:hover .geo-row__arrow {
+  color: var(--color-400);
+}
+
+@media (max-width: 1100px) {
+  .geo-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .geo-panel {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .geo-hero {
+    padding-top: 120px;
+  }
+  .geo-hero__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .geo-history__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+    gap: 40px;
+  }
+  .geo-tiles {
+    grid-template-columns: 1fr;
+  }
+  .geo-panel {
+    padding: 24px;
+    flex-direction: column;
+    gap: 24px;
+  }
+}

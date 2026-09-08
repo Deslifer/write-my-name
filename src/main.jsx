@@ -14,6 +14,7 @@ import AlbumPage from './AlbumPage.jsx';
 import LegacyPage from './LegacyPage.jsx';
 import ChurchHistoryPage from './ChurchHistoryPage.jsx';
 import EducationHistoryPage from './EducationHistoryPage.jsx';
+import GeographerHistorianPage from './GeographerHistorianPage.jsx';
 import TimeThreadPage from './TimeThreadPage.jsx';
 import { albertBuluuyuskey } from './data/people/albertBuluuyuskey.js';
 import { kraevedy } from './data/people/kraevedy.js';
@@ -78,6 +79,7 @@ import './styles/publications.css';
 import './styles/publication-detail.css';
 import './styles/church-history.css';
 import './styles/education-history.css';
+import './styles/geographer-historian.css';
 
 function Root() {
   const { path } = useRoute();
@@ -102,6 +104,7 @@ function Root() {
   if (path === '/legacy') return <LegacyPage />;
   if (path === '/legacy/church-history') return <ChurchHistoryPage />;
   if (path === '/legacy/education-history') return <EducationHistoryPage />;
+  if (path === '/legacy/geographer-historian') return <GeographerHistorianPage />;
   if (path === '/legacy/time-thread') return <TimeThreadPage />;
   if (path === '/legacy/time-thread/buluuyuskey') return <ArticlePage {...albertBuluuyuskey} />;
   if (path === '/legacy/time-thread/kraevedy') return <ArticlePage {...kraevedy} />;
