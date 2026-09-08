@@ -1,0 +1,643 @@
+/* ==================== Выстраивая команды ==================== */
+.team-page {
+  background: var(--color-bg);
+}
+
+/* --- Hero --- */
+.team-hero {
+  padding: 160px var(--edge-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.team-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.team-hero__intro {
+  margin: 0;
+  max-width: 620px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+}
+
+.team-hero__more {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- Общий контейнер секций --- */
+.team-page__inner {
+  margin: 0 auto;
+  padding: 0 var(--edge-pad) 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.team-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.team-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+/* --- Общая панель "заголовок + список документов" --- */
+.team-panel {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.team-panel__title,
+.team-panel__title-block {
+  margin: 0;
+  flex: 1 1 280px;
+  max-width: 358px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-panel__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.team-panel__title-block .team-panel__title {
+  max-width: none;
+  flex: none;
+}
+
+.team-panel__list {
+  flex: 1 1 400px;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-150);
+  color: inherit;
+}
+
+.team-row:last-child {
+  border-bottom: none;
+}
+
+.team-row--static {
+  cursor: default;
+}
+
+.team-row__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-700);
+}
+
+.team-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.team-row__arrow {
+  flex: none;
+  color: var(--color-300);
+}
+
+a.team-row:hover .team-row__arrow {
+  color: var(--color-400);
+}
+
+/* --- Карточка учителя (фото + список) --- */
+.team-teacher-card {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.team-teacher-card__photo {
+  flex: 1 1 300px;
+  max-width: 340px;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-100);
+}
+
+.team-teacher-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-teacher-card__list {
+  flex: 1 1 400px;
+}
+
+/* --- Таймлайн достижений --- */
+.team-timeline__heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-700);
+}
+
+.team-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.team-timeline__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-timeline__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  max-width: 990px;
+}
+
+.team-timeline__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-600);
+}
+
+.team-timeline__years {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-700);
+}
+
+.team-timeline__spacer {
+  flex: 1 1 auto;
+}
+
+.team-timeline__download {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-400);
+}
+
+.team-timeline__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  overflow: hidden;
+}
+
+.team-timeline__row {
+  display: grid;
+  grid-template-columns: 220px 1fr 240px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--color-bg-2);
+  max-width: 990px;
+  border-radius: 12px;
+}
+
+.team-timeline__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-700);
+}
+
+.team-timeline__topic {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-600);
+}
+
+.team-timeline__award {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-400);
+  text-align: right;
+}
+
+/* --- Карточки научного руководства --- */
+.team-supervision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.team-sup-card {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.team-sup-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.team-sup-card__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-400);
+}
+
+.team-sup-card__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.team-sup-card__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.team-sup-card__attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-sup-attachment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-bg);
+  border-radius: 12px;
+  padding: 6px 12px 6px 6px;
+}
+
+.team-sup-attachment__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-700);
+}
+
+.team-sup-attachment__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.team-sup-attachment__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-700);
+}
+
+.team-sup-attachment__download {
+  flex: none;
+  color: var(--color-400);
+}
+
+/* --- Воспоминания учащегося --- */
+.team-memory-card {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.team-memory-card__photo {
+  flex: 1 1 240px;
+  max-width: 280px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-100);
+}
+
+.team-memory-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-memory-card__body {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.team-memory-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
+.team-memory-card__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+}
+
+.team-memory-card__attachment {
+  max-width: 400px;
+}
+
+/* --- Музейное дело --- */
+.team-museum-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.team-museum-row__text {
+  flex: 1 1 360px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+}
+
+.team-museum-row__photo {
+  flex: 1 1 400px;
+  max-width: 520px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-100);
+}
+
+.team-museum-row__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-museum-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.team-museum-facts__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.team-museum-facts__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-700);
+}
+
+.team-museum-facts__download {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-400);
+}
+
+.team-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.team-stat {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-stat__value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--color-600);
+}
+
+.team-stat__label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+/* --- Архивное дело --- */
+.team-archive-row {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.team-archive-card {
+  flex: 1 1 360px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.team-archive-card__kicker {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-400);
+}
+
+.team-archive-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 34px;
+  color: var(--color-600);
+}
+
+.team-archive-card__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-400);
+}
+
+.team-archive-row__photo {
+  flex: 1 1 400px;
+  max-width: 560px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-100);
+}
+
+.team-archive-row__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .team-supervision-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .team-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .team-timeline__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .team-timeline__award {
+    text-align: left;
+  }
+  .team-panel {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .team-hero {
+    padding-top: 120px;
+  }
+  .team-hero__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .team-page__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+    gap: 40px;
+  }
+  .team-supervision-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-stats {
+    grid-template-columns: 1fr;
+  }
+  .team-panel,
+  .team-teacher-card,
+  .team-memory-card,
+  .team-archive-card,
+  .team-sup-card {
+    padding: 24px;
+  }
+  .team-panel {
+    flex-direction: column;
+    gap: 24px;
+  }
+}

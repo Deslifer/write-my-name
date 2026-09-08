@@ -1,0 +1,372 @@
+/* ==================== Исследователь-демограф ==================== */
+.demo-page {
+  background: var(--color-bg);
+}
+
+/* --- Hero (без фото) --- */
+.demo-hero {
+  padding: 160px var(--edge-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.demo-hero__title {
+  margin: 0;
+  max-width: 480px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.demo-hero__subtitle {
+  margin: 0;
+  max-width: 560px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-400);
+}
+
+/* --- Общий контейнер секций --- */
+.demo-page__inner {
+  margin: 0 auto;
+  padding: 0 var(--edge-pad) 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.demo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.demo-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.demo-section__title--center {
+  text-align: center;
+}
+
+/* --- Карточки народов/этносов --- */
+.demo-ethnos-row {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.demo-ethnos-card {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 32px 40px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.demo-ethnos-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-600);
+}
+
+.demo-ethnos-card__photo {
+  width: 100%;
+  aspect-ratio: 564 / 324;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-100);
+}
+
+.demo-ethnos-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.demo-ethnos-card__caption {
+  margin: -16px 0 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+  text-align: center;
+}
+
+/* --- Метрические книги: несколько панелей подряд --- */
+.demo-metric-books {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* --- Общая панель "заголовок + список документов" --- */
+.demo-panel {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.demo-panel__title {
+  margin: 0;
+  flex: 1 1 280px;
+  max-width: 358px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.demo-panel__list {
+  flex: 1 1 400px;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-150);
+  color: inherit;
+}
+
+.demo-row:last-child {
+  border-bottom: none;
+}
+
+.demo-row--static {
+  cursor: default;
+}
+
+.demo-row__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-700);
+}
+
+.demo-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.demo-row__arrow {
+  flex: none;
+  color: var(--color-300);
+}
+
+a.demo-row:hover .demo-row__arrow {
+  color: var(--color-400);
+}
+
+/* --- Плитки (Сводки естественного движения) --- */
+.demo-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.demo-grid--4col {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.demo-tile {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 32px;
+  box-sizing: border-box;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.demo-tile__kicker {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+.demo-tile__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--color-700);
+}
+
+/* --- Карточки численности населения --- */
+.demo-pop-card {
+  position: relative;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: inherit;
+}
+
+.demo-pop-card--static {
+  cursor: default;
+}
+
+.demo-pop-card__icon {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-700);
+}
+
+.demo-pop-card__arrow {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  color: var(--color-300);
+}
+
+.demo-pop-card__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-700);
+}
+
+.demo-pop-card__date {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
+/* --- Видео --- */
+.demo-videos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.demo-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: none;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-100);
+  cursor: pointer;
+}
+
+.demo-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.demo-video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-50);
+  color: var(--color-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .demo-ethnos-row {
+    flex-direction: column;
+  }
+  .demo-grid--4col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .demo-panel {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .demo-hero {
+    padding-top: 120px;
+  }
+  .demo-hero__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .demo-page__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+    gap: 40px;
+  }
+  .demo-grid--4col {
+    grid-template-columns: 1fr;
+  }
+  .demo-videos {
+    grid-template-columns: 1fr;
+  }
+  .demo-panel,
+  .demo-ethnos-card {
+    padding: 24px;
+  }
+  .demo-panel {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
