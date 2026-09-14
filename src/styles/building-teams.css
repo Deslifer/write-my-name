@@ -576,6 +576,20 @@ a.team-row:hover .team-row__arrow {
   color: var(--color-400);
 }
 
+/* Блок "Хранитель порядка" без kicker'а — заголовок и текст крупнее и
+   темнее, как в новой карточке (см. team-archive-row ниже "От справки
+   до книги"). */
+.team-archive-card__title--sm {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.team-archive-card__desc--lg {
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
 .team-archive-row__photo {
   flex: 1 1 400px;
   max-width: 560px;

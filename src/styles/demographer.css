@@ -320,8 +320,8 @@ a.demo-row:hover .demo-row__arrow {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background: var(--color-50);
   color: var(--color-600);

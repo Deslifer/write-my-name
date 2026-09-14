@@ -156,10 +156,84 @@
     ]
   },
   {
+    "id": "Карты Сунтарского района",
+    "slug": "%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0",
+    "title": "Карты Сунтарского района",
+    "order": 1003,
+    "photoCount": 5,
+    "cover": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img7.jpg",
+    "stack": [
+      "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img7.jpg",
+      "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img12.jpg",
+      "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img17.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img7.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img12.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img17.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img22.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/img27.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "Карты Сунтарского района. СПбФ АРАН",
+    "slug": "%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D",
+    "title": "Карты Сунтарского района. СПбФ АРАН",
+    "order": 1004,
+    "photoCount": 6,
+    "cover": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img7.jpg",
+    "stack": [
+      "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img7.jpg",
+      "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img12.jpg",
+      "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img17.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img7.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img12.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img17.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img22.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/img27.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%A1%D1%83%D0%BD%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.%20%D0%A1%D0%9F%D0%B1%D0%A4%20%D0%90%D0%A0%D0%90%D0%9D/sWdFOHOQsc4.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
     "id": "Конкурс Сердце Отдаю Детям",
     "slug": "%D0%9A%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81%20%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B5%20%D0%9E%D1%82%D0%B4%D0%B0%D1%8E%20%D0%94%D0%B5%D1%82%D1%8F%D0%BC",
     "title": "Конкурс Сердце Отдаю Детям",
-    "order": 1003,
+    "order": 1005,
     "photoCount": 2,
     "cover": "/albums/%D0%9A%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81%20%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B5%20%D0%9E%D1%82%D0%B4%D0%B0%D1%8E%20%D0%94%D0%B5%D1%82%D1%8F%D0%BC/HzAHkkYLomQ.jpg",
     "stack": [
@@ -181,7 +255,7 @@
     "id": "Краеведы",
     "slug": "%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B",
     "title": "Краеведы",
-    "order": 1004,
+    "order": 1006,
     "photoCount": 17,
     "cover": "/albums/%D0%9A%D1%80%D0%B0%D0%B5%D0%B2%D0%B5%D0%B4%D1%8B/GFSZ1q_HZ8o.jpg",
     "stack": [
@@ -264,7 +338,7 @@
     "id": "Музейные проекты",
     "slug": "%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B",
     "title": "Музейные проекты",
-    "order": 1005,
+    "order": 1007,
     "photoCount": 3,
     "cover": "/albums/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/adP65Rfu3y4.jpg",
     "stack": [
@@ -291,7 +365,7 @@
     "id": "НПК шаг в будущее",
     "slug": "%D0%9D%D0%9F%D0%9A%20%D1%88%D0%B0%D0%B3%20%D0%B2%20%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B5",
     "title": "НПК шаг в будущее",
-    "order": 1006,
+    "order": 1008,
     "photoCount": 2,
     "cover": "/albums/%D0%9D%D0%9F%D0%9A%20%D1%88%D0%B0%D0%B3%20%D0%B2%20%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B5/ur4hS-8Yc2w.jpg",
     "stack": [
@@ -313,7 +387,7 @@
     "id": "Оркестр Семенцула",
     "slug": "%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0",
     "title": "Оркестр Семенцула",
-    "order": 1007,
+    "order": 1009,
     "photoCount": 1,
     "cover": "/albums/%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/btxbVjidBp8.jpg",
     "stack": [
@@ -322,116 +396,6 @@
     "photos": [
       {
         "src": "/albums/%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D1%86%D1%83%D0%BB%D0%B0/btxbVjidBp8.jpg",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "Работник архив",
-    "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2",
-    "title": "Работник архив",
-    "order": 1008,
-    "photoCount": 13,
-    "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/3AR6prFfmQY.jpg",
-    "stack": [
-      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/3AR6prFfmQY.jpg",
-      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/4o6rnXbMZds.jpg",
-      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/img7.jpg"
-    ],
-    "photos": [
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/3AR6prFfmQY.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/4o6rnXbMZds.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/img7.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/LrBAxfN3tt4.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/Rq88vvEWyzc.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.15%20(1).jpeg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.16.jpeg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.45%20(1).jpeg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.46%20(1).jpeg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.46.jpeg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-09-17%20at%2019.17.06%20(1).jpeg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-09-17%20at%2019.17.07%20(2).jpeg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-09-17%20at%2019.19.53%20(1).jpeg",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "Работник музей",
-    "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
-    "title": "Работник музей",
-    "order": 1009,
-    "photoCount": 7,
-    "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img7.jpg",
-    "stack": [
-      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img7.jpg",
-      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img12.jpg",
-      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img17.jpg"
-    ],
-    "photos": [
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img7.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img12.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img17.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img22.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img27.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img32.jpg",
-        "caption": ""
-      },
-      {
-        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img37.jpg",
         "caption": ""
       }
     ]
@@ -631,10 +595,155 @@
     ]
   },
   {
+    "id": "Работник архив",
+    "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2",
+    "title": "Работник архив",
+    "order": 1012,
+    "photoCount": 13,
+    "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/3AR6prFfmQY.jpg",
+    "stack": [
+      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/3AR6prFfmQY.jpg",
+      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/4o6rnXbMZds.jpg",
+      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/img7.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/3AR6prFfmQY.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/4o6rnXbMZds.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/img7.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/LrBAxfN3tt4.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/Rq88vvEWyzc.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.15%20(1).jpeg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.16.jpeg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.45%20(1).jpeg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.46%20(1).jpeg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-05-01%20at%2011.52.46.jpeg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-09-17%20at%2019.17.06%20(1).jpeg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-09-17%20at%2019.17.07%20(2).jpeg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2/WhatsApp%20Image%202024-09-17%20at%2019.19.53%20(1).jpeg",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "Работник музей",
+    "slug": "%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
+    "title": "Работник музей",
+    "order": 1013,
+    "photoCount": 7,
+    "cover": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img7.jpg",
+    "stack": [
+      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img7.jpg",
+      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img12.jpg",
+      "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img17.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img7.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img12.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img17.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img22.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img27.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img32.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9/img37.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "Ремезов С.У. Чертежная карта Сибири",
+    "slug": "%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8",
+    "title": "Ремезов С.У. Чертежная карта Сибири",
+    "order": 1014,
+    "photoCount": 5,
+    "cover": "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img7.jpg",
+    "stack": [
+      "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img7.jpg",
+      "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img12.jpg",
+      "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img17.jpg"
+    ],
+    "photos": [
+      {
+        "src": "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img7.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img12.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img17.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img22.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/albums/%D0%A0%D0%B5%D0%BC%D0%B5%D0%B7%D0%BE%D0%B2%20%D0%A1.%D0%A3.%20%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8/img27.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
     "id": "С взрослыми одноклассниками",
     "slug": "%D0%A1%20%D0%B2%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D1%8B%D0%BC%D0%B8%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8",
     "title": "С взрослыми одноклассниками",
-    "order": 1012,
+    "order": 1015,
     "photoCount": 1,
     "cover": "/albums/%D0%A1%20%D0%B2%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D1%8B%D0%BC%D0%B8%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8/img7.jpg",
     "stack": [
@@ -651,7 +760,7 @@
     "id": "С руководителями и символы района",
     "slug": "%D0%A1%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC%D0%B8%20%D0%B8%20%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8B%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0",
     "title": "С руководителями и символы района",
-    "order": 1013,
+    "order": 1016,
     "photoCount": 20,
     "cover": "/albums/%D0%A1%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC%D0%B8%20%D0%B8%20%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8B%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0/9jicyoOtvpI.jpg",
     "stack": [
@@ -746,7 +855,7 @@
     "id": "Сольные фото",
     "slug": "%D0%A1%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE",
     "title": "Сольные фото",
-    "order": 1014,
+    "order": 1017,
     "photoCount": 24,
     "cover": "/albums/%D0%A1%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE/_JQDz-_adJI.jpg",
     "stack": [
@@ -857,7 +966,7 @@
     "id": "Студенческие годы",
     "slug": "%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
     "title": "Студенческие годы",
-    "order": 1015,
+    "order": 1018,
     "photoCount": 15,
     "cover": "/albums/%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/img7.jpg",
     "stack": [
@@ -932,7 +1041,7 @@
     "id": "Субботники",
     "slug": "%D0%A1%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%D0%B8",
     "title": "Субботники",
-    "order": 1016,
+    "order": 1019,
     "photoCount": 1,
     "cover": "/albums/%D0%A1%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%D0%B8/img7.jpg",
     "stack": [
@@ -949,7 +1058,7 @@
     "id": "Творческая группа географии, атлас",
     "slug": "%D0%A2%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%2C%20%D0%B0%D1%82%D0%BB%D0%B0%D1%81",
     "title": "Творческая группа географии, атлас",
-    "order": 1017,
+    "order": 1020,
     "photoCount": 6,
     "cover": "/albums/%D0%A2%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%2C%20%D0%B0%D1%82%D0%BB%D0%B0%D1%81/img7.jpg",
     "stack": [
@@ -988,7 +1097,7 @@
     "id": "Школьные годы",
     "slug": "%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B",
     "title": "Школьные годы",
-    "order": 1018,
+    "order": 1021,
     "photoCount": 16,
     "cover": "/albums/%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D0%B4%D1%8B/img7.jpg",
     "stack": [

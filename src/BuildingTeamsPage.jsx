@@ -19,15 +19,13 @@ import { Picture24Icon } from './assets/icons/Picture24Icon.jsx';
 
 // Замените на реальные файлы — просто положите их в
 // src/assets/images/building-teams/ с этими именами.
-// import teacherPhoto from './assets/images/building-teams/teacher.jpg';
-// import memoryPhoto from './assets/images/building-teams/memory.jpg';
-// import museumPhoto from './assets/images/building-teams/museum.jpg';
-// import archivePhoto from './assets/images/building-teams/archive.jpg';
+import teacherPhoto from './assets/images/building-teams/building-teams1.jpg';
+//import memoryPhoto from './assets/images/building-teams/memory.jpg';
+import museumPhoto from './assets/images/building-teams/building-teams3.jpg';
+import archivePhoto from './assets/images/building-teams/building-teams4.jpg';
+import keeperPhoto from './assets/images/building-teams/building-teams5.jpg';
 
-const teacherPhoto = null;
 const memoryPhoto = null;
-const museumPhoto = null;
-const archivePhoto = null;
 
 const ICONS = { document: Document32Icon, image: Picture24Icon, presentation: Presentation32Icon };
 
@@ -63,6 +61,31 @@ function DocPanel({ title, items, className = '' }) {
         ))}
       </div>
     </section>
+  );
+}
+
+// Карточка "документ на скачивание/просмотр": если передан href — рендерится
+// ссылкой, которая открывает файл в новой вкладке (или запускает скачивание,
+// если браузер не умеет показывать такой тип файла инлайн — например .docx).
+// Без href ведёт себя как раньше — просто некликабельный блок.
+function Attachment({ label, href, className = '' }) {
+  const inner = (
+    <>
+      <span className="team-sup-attachment__icon">
+        <Document32Icon />
+      </span>
+      <span className="team-sup-attachment__label">{label}</span>
+      <span className="team-sup-attachment__download">
+        <Download24Icon />
+      </span>
+    </>
+  );
+  return href ? (
+    <a href={href} className={`team-sup-attachment ${className}`} target="_blank" rel="noreferrer">
+      {inner}
+    </a>
+  ) : (
+    <div className={`team-sup-attachment ${className}`}>{inner}</div>
   );
 }
 
@@ -214,15 +237,11 @@ export default function BuildingTeamsPage() {
               <div className="team-memory-card__body">
                 <h3 className="team-memory-card__name">{MEMORY.name}</h3>
                 <p className="team-memory-card__desc">{MEMORY.desc}</p>
-                <div className="team-sup-attachment team-memory-card__attachment">
-                  <span className="team-sup-attachment__icon">
-                    <Document32Icon />
-                  </span>
-                  <span className="team-sup-attachment__label">{MEMORY.attachmentLabel}</span>
-                  <span className="team-sup-attachment__download">
-                    <Download24Icon />
-                  </span>
-                </div>
+                <Attachment
+                  label={MEMORY.attachmentLabel}
+                  href={MEMORY.attachmentHref}
+                  className="team-memory-card__attachment"
+                />
               </div>
             </div>
           </section>
@@ -265,20 +284,35 @@ export default function BuildingTeamsPage() {
                 <span className="team-archive-card__kicker">{ARCHIVE.kicker}</span>
                 <h3 className="team-archive-card__title">{ARCHIVE.title}</h3>
                 <p className="team-archive-card__desc">{ARCHIVE.desc}</p>
-                <div className="team-sup-attachment">
-                  <span className="team-sup-attachment__icon">
-                    <Document32Icon />
-                  </span>
-                  <span className="team-sup-attachment__label">{ARCHIVE.attachmentLabel}</span>
-                  <span className="team-sup-attachment__download">
-                    <Download24Icon />
-                  </span>
-                </div>
+                <Attachment label={ARCHIVE.attachmentLabel} href={ARCHIVE.attachmentHref} />
               </div>
               <div className="team-archive-row__photo">
                 <img src={archivePhoto} alt="Сунтарский архив" />
               </div>
             </div>
+
+            {/* Хранитель порядка: статья об А.Е. Яковлеве как заведующем
+                архивом. Файл лежит в src/data/building-teams/ и
+                подключается в data/buildingTeams.js как ARCHIVE.keeper. */}
+            {ARCHIVE.keeper && (
+              <div className="team-archive-row">
+                <div className="team-archive-card">
+                  <h3 className="team-archive-card__title team-archive-card__title--sm">
+                    {ARCHIVE.keeper.title}
+                  </h3>
+                  <p className="team-archive-card__desc team-archive-card__desc--lg">
+                    {ARCHIVE.keeper.desc}
+                  </p>
+                  <Attachment
+                    label={ARCHIVE.keeper.attachmentLabel}
+                    href={ARCHIVE.keeper.attachmentHref}
+                  />
+                </div>
+                <div className="team-archive-row__photo">
+                  <img src={keeperPhoto} alt={ARCHIVE.keeper.title} />
+                </div>
+              </div>
+            )}
 
             <div className="team-panel">
               <div className="team-panel__title-block">

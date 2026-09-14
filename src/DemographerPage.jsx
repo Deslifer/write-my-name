@@ -16,25 +16,21 @@ import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 // Замените на реальные файлы — просто положите их в
 // src/assets/images/demographer/ с этими именами, всё остальное
 // подхватится само.
-/*import koreansPhoto from './assets/images/demographer/koreans.jpg';
-import bashkirsPhoto from './assets/images/demographer/bashkirs.jpg';
-import video1Poster from './assets/images/demographer/videos/video-1-poster.jpg';
+import koreansPhoto from './assets/images/demographer/demographer1.jpg';
+import bashkirsPhoto from './assets/images/demographer/demographer2.jpg';
+/*import video1Poster from './assets/images/demographer/videos/video-1-poster.jpg';
 import video2Poster from './assets/images/demographer/videos/video-2-poster.jpg';
-import video1Src from './assets/images/demographer/videos/video-1.mp4';
+
 import video2Src from './assets/images/demographer/videos/video-2.mp4';
 
-const ETHNOS_PHOTOS = [koreansPhoto, bashkirsPhoto];
+
 const VIDEO_POSTERS = [video1Poster, video2Poster];
 const VIDEO_SRCS = [video1Src, video2Src];*/
-const ETHNOS_PHOTOS = [null, null];
+import video1Src from './assets/videos/demographer/demographer1.mp4';
+import { Play32Icon } from './assets/icons/Play32Icon.jsx';
+const ETHNOS_PHOTOS = [koreansPhoto, bashkirsPhoto];
 const VIDEO_POSTERS = [null, null];
-const VIDEO_SRCS = [null, null];
-
-const PlayIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <path d="M6 4.5L15 10L6 15.5V4.5Z" fill="currentColor" />
-  </svg>
-);
+const VIDEO_SRCS = [video1Src, null];
 
 function DocRow({ title, href }) {
   const inner = (
@@ -185,7 +181,7 @@ export default function DemographerPage() {
                   aria-label={`Открыть видео: ${v.label}`}>
                   <img src={VIDEO_POSTERS[i]} alt={v.label} />
                   <span className="demo-video__play">
-                    <PlayIcon />
+                    <Play32Icon />
                   </span>
                 </button>
               ))}

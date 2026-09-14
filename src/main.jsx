@@ -85,6 +85,13 @@ import './styles/geographer-historian.css';
 import './styles/demographer.css';
 import './styles/building-teams.css';
 
+// Хлебные крошки для страниц альбома/публикации, когда на них переходят
+// с плиток раздела "Географ-историк" (см. src/data/geographerHistorian.js).
+const GEOGRAPHER_HISTORIAN_BREADCRUMB = [
+  { label: 'Наследие', to: '/legacy' },
+  { label: 'Географ-историк', to: '/legacy/geographer-historian' },
+];
+
 function Root() {
   const { path } = useRoute();
   if (path === '/atlas') return <AtlasPage />;
@@ -109,6 +116,25 @@ function Root() {
   if (path === '/legacy/church-history') return <ChurchHistoryPage />;
   if (path === '/legacy/education-history') return <EducationHistoryPage />;
   if (path === '/legacy/geographer-historian') return <GeographerHistorianPage />;
+  // Плитки на странице "Географ-историк" ведут сюда: либо на альбом с
+  // фотографиями (та же карусель, что и в общей фотогалерее), либо на
+  // детальную страницу публикации (тот же вид, что и в разделе
+  // "Публикаторская деятельность") — но с хлебными крошками
+  // "Наследие / Географ-историк / ...". См. src/data/geographerHistorian.js.
+  if (path.startsWith('/legacy/geographer-historian/album/'))
+    return (
+      <AlbumPage
+        slug={path.slice('/legacy/geographer-historian/album/'.length)}
+        breadcrumb={GEOGRAPHER_HISTORIAN_BREADCRUMB}
+      />
+    );
+  if (path.startsWith('/legacy/geographer-historian/publication/'))
+    return (
+      <PublicationDetailPage
+        id={path.slice('/legacy/geographer-historian/publication/'.length)}
+        breadcrumb={GEOGRAPHER_HISTORIAN_BREADCRUMB}
+      />
+    );
   if (path === '/legacy/demographer') return <DemographerPage />;
   if (path === '/legacy/building-teams') return <BuildingTeamsPage />;
   if (path === '/legacy/time-thread') return <TimeThreadPage />;

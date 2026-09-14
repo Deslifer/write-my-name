@@ -619,6 +619,13 @@
   text-align: center;
 }
 
+.share-memories__card_body {
+  gap: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
 .share-memories__title {
   margin: 0;
   font-family: var(--font-display);
@@ -635,6 +642,15 @@
   font-size: 18px;
   line-height: 26px;
   color: var(--color-400);
+}
+
+.share-memories__end_text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--color-700);
 }
 
 .share-memories__btn {

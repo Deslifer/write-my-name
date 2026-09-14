@@ -4,14 +4,30 @@ import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import newspaper1 from './assets/images/theatre/newspaper-1.png';
+import { Medal32Icon } from './assets/icons/Medal32Icon.jsx';
+import theatre1 from './assets/images/theatre/theatre1.jpg';
+import theatre2 from './assets/images/theatre/theatre2.jpg';
+import theatre3 from './assets/images/theatre/theatre3.jpg';
+import theatre4 from './assets/images/theatre/theatre4.jpg';
+import theatre5 from './assets/images/theatre/theatre5.jpg';
+import theatre6 from './assets/images/theatre/theatre6.jpg';
+import theatre7 from './assets/images/theatre/theatre7.jpg';
+import theatre8 from './assets/images/theatre/theatre8.jpg';
+import theatre9 from './assets/images/theatre/theatre9.jpg';
+import theatre10 from './assets/images/theatre/theatre10.jpg';
+import theatre11 from './assets/images/theatre/theatre11.jpg';
+import theatre12 from './assets/images/theatre/theatre12.jpg';
+import theatre13 from './assets/images/theatre/theatre13.jpg';
+import theatre14 from './assets/images/theatre/theatre14.jpg';
+import theatre15 from './assets/images/theatre/theatre15.jpg';
 
 const STAGES = [
-  { id: 'researcher', title: 'Время исследователя', photoLabel: 'Автор — А.Е. Яковлев' },
-  { id: 'building', title: 'Время здания', photoLabel: 'Здание РДК' },
+  { id: 'researcher', title: 'Время исследователя', photo: theatre4 },
+  { id: 'building', title: 'Время здания', photo: theatre5 },
   {
     id: 'people',
     title: 'Время людей',
-    photoLabel: 'Коллектив театра',
+    photo: theatre6,
     cta: 'Открыть презентацию',
     tinted: true,
   },
@@ -22,16 +38,21 @@ const GALLERY_TABS = [
     id: 'newspapers',
     label: 'Газетные статьи',
     photos: [
-      { label: 'Народнай театр коллективыгар аймныылаах үлэни баҕарабыт', src: newspaper1 },
-      { label: 'Народнай театры үөрүүлээхтик аһыы, 2' },
-      { label: 'Народнай театры үөрүүлээхтик аһыы, 3' },
-      { label: 'Сунтаардааҕы народнай театр айар коллективыгар' },
+      { label: 'Народнай театр коллективыгар аймныылаах үлэни баҕарабыт', src: theatre7 },
+      { label: 'Народнай театры үөрүүлээхтик аһыы, 2', src: theatre8 },
+      { label: 'Народнай театры үөрүүлээхтик аһыы, 3', src: theatre9 },
+      { label: 'Сунтаардааҕы народнай театр айар коллективыгар', src: theatre10 },
     ],
   },
   {
     id: 'photochronicle',
     label: 'Фотохроника',
-    photos: [{ label: 'Сунтаарга народнай театр маҥнайгы хардыылара' }],
+    photos: [
+      { label: 'Сунтаарга народнай театр маҥнайгы хардыылара', src: theatre11 },
+      { label: 'Сунтаарга народнай театр маҥнайгы хардыылара', src: theatre12 },
+      { label: 'Сунтаарга народнай театр маҥнайгы хардыылара', src: theatre13 },
+      { label: 'Сунтаарга народнай театр маҥнайгы хардыылара', src: theatre14 },
+    ],
   },
 ];
 
@@ -61,7 +82,7 @@ export default function TheatrePage() {
 
               <div className="theatre-badge">
                 <span className="theatre-badge__icon" aria-hidden="true">
-                  🎖
+                  <Medal32Icon />
                 </span>
                 <div className="theatre-badge__text">
                   <p>Материал-победитель «Республиканский конкурс архивных документов»</p>
@@ -72,14 +93,14 @@ export default function TheatrePage() {
           </div>
 
           <div className="theatre-hero__collage">
-            <div className="theatre-photo-card theatre-photo-card--1">
-              <PlaceholderPhoto label="Коллектив театра" />
-            </div>
             <div className="theatre-photo-card theatre-photo-card--2">
-              <PlaceholderPhoto label="Здание РДК" />
+              <img src={theatre2} />
             </div>
             <div className="theatre-photo-card theatre-photo-card--3">
-              <PlaceholderPhoto label="Труппа театра" />
+              <img src={theatre3} />
+            </div>
+            <div className="theatre-photo-card theatre-photo-card--1">
+              <img src={theatre1} />
             </div>
           </div>
         </section>
@@ -101,10 +122,8 @@ export default function TheatrePage() {
                   <h3 className="theatre-stage-card__title">{s.title}</h3>
                   {s.cta && <span className="theatre-stage-card__cta">{s.cta}</span>}
                 </div>
-                <div
-                  className={`theatre-stage-card__photo ${s.tinted ? 'theatre-stage-card__photo--tinted' : ''}`}>
-                  <PlaceholderPhoto label={s.photoLabel} />
-                </div>
+
+                <img src={s.photo} />
               </div>
             ))}
           </div>
@@ -153,7 +172,7 @@ export default function TheatrePage() {
         <section className="theatre-collection-wrap">
           <div className="theatre-collection">
             <div className="theatre-collection__book">
-              <PlaceholderPhoto label="«Первые шаги Народного театра в Сунтаре (1961–1976 гг.)». Сборник документов" />
+              <img src={theatre15} />
             </div>
             <div className="theatre-collection__text">
               <h3 className="theatre-collection__title">

@@ -348,12 +348,17 @@ function ShareMemories() {
   return (
     <section className="share-memories" style={{ backgroundImage: `url(${shareBg})` }}>
       <div className="share-memories__card">
-        <h2 className="share-memories__title">Поделитесь воспоминаниями об Аркадии Егоровиче</h2>
-        <p className="share-memories__text">
-          Если вы знали Аркадия Егоровича, были его учеником, коллегой или другом, пожалуйста,
-          поделитесь своими воспоминаниями. Ваши истории, архивные фотографии и тёплые слова помогут
-          сохранить наследие этого удивительного человека для будущих поколений
-        </p>
+        <div className="share-memories__card_body">
+          <h2 className="share-memories__title">Поделитесь воспоминаниями об Аркадии Егоровиче</h2>
+          <p className="share-memories__text">
+            Если вы знали Аркадия Егоровича, были его учеником, коллегой или другом, пожалуйста,
+            поделитесь своими воспоминаниями. Ваши истории, архивные фотографии и тёплые слова
+            помогут сохранить наследие этого удивительного человека для будущих поколений
+          </p>
+          <p className="share-memories__end_text">
+            Присылайте ваши материалы нам: Номер телефона/эл.почта
+          </p>
+        </div>
         <a
           href={`mailto:${SHARE_MEMORIES_EMAIL}?subject=${subject}&body=${body}`}
           className="share-memories__btn">

@@ -15,7 +15,9 @@ const META_LABELS = {
   bbk: 'ББК',
 };
 
-export default function PublicationDetailPage({ id }) {
+const DEFAULT_BREADCRUMB = [{ label: 'Публикаторская деятельность', to: '/publications' }];
+
+export default function PublicationDetailPage({ id, breadcrumb }) {
   const book = BOOKS.find((b) => b.id === id);
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -72,8 +74,12 @@ export default function PublicationDetailPage({ id }) {
 
       <main className="pub-detail">
         <div className="bio-breadcrumbs">
-          <Link to="/publications">Публикаторская деятельность</Link>
-          <span>/</span>
+          {(breadcrumb || DEFAULT_BREADCRUMB).flatMap((item) => [
+            <Link key={item.to} to={item.to}>
+              {item.label}
+            </Link>,
+            <span key={item.to + '-sep'}>/</span>,
+          ])}
           <span>{book.title}</span>
         </div>
 
