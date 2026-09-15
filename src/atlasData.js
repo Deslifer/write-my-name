@@ -488,6 +488,9 @@ export const ATLAS_BY_YEAR = {
           name: 'I Жарханский',
           color: '#7696FF',
           fragments: FRAGMENTS_1816['i-жарханский'],
+          info: {
+            summary: 'Князец Николай Попов (Мойне Нохчуков) жил на урочище Кубалах.',
+          },
         },
         {
           id: 'i-бордонский',
@@ -533,9 +536,6 @@ export const ATLAS_BY_YEAR = {
           name: 'II Жарханский',
           color: '#E79FA0',
           fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
-          info: {
-            summary: 'Князец Николай Попов (Мойне Нохчуков) жил на урочище Кубалах.',
-          },
         },
         {
           id: 'нахарский',
