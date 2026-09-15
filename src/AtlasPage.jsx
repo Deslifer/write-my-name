@@ -123,6 +123,70 @@ function TerritoryModal({ territory, onClose }) {
   );
 }
 
+function SourcesModal({ open, onClose }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      const id = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+    setVisible(false);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <>
+      <div
+        className={`sources-modal__backdrop ${visible ? 'sources-modal__backdrop--open' : ''}`}
+        onClick={onClose}
+      />
+      <div
+        className={`sources-modal ${visible ? 'sources-modal--open' : ''}`}
+        role="dialog"
+        aria-label="Источники и материалы">
+        <button className="sources-modal__close" onClick={onClose} aria-label="Закрыть">
+          <CloseIcon />
+        </button>
+        <h3 className="sources-modal__title">
+          Источники и материалы для создания интерактивной карты Сунтарского района
+        </h3>
+        <ol className="sources-modal__list">
+          <li>
+            Яковлев, А. Е. Из истории административно-территориального деления улуса / А. Е.
+            Яковлев // Сунтарский улус : история, экономика, культура, фольклор / Администрация
+            муницип. образования Сунтар. улус (район), Ин-т гуманитар. исслед. АН РС(Я), Ин-т
+            регион. экономики АН РС(Я) ; [сост.: к. ист. н. П. П. Петров, д. э. к. Е. Г. Егоров, А.
+            П. Герасимов ; гл. ред. д. э. н., проф., акад. АН РС(Я) Е. Г. Егоров]. — Якутск :
+            Бичик, 2006. — С. [48-59]
+          </li>
+          <li>
+            Яковлев, А. Е. Реформирование административно-территориального деления Якутской АССР
+            как один из факторов ускоренного развития республики / А. Е. Яковлев // Материалы I
+            научно-практической конференции историков и краеведов Республики Саха (Якутия),
+            посвящённой 100-летию Якутской АССР (9–10 апреля 2022 г.) / под ред. А. В. Седалищевой
+            [и др.]. – Якутск : СахаСИК, 2023. – С. […]
+          </li>
+          <li>
+            Архивные документы, справки об административно-территориальном делении Сунтарского
+            района.
+          </li>
+        </ol>
+      </div>
+    </>
+  );
+}
+
 // --- Приподнятие территории при наведении на легенду (общее для обоих режимов) ---
 //
 // Имя района на карте всплывает двумя способами: (1) в облачке у курсора,
@@ -406,6 +470,7 @@ export default function AtlasPage() {
   const [hoverSource, setHoverSource] = useState(null);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
   const [selected, setSelected] = useState(null);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const trackRef = useRef(null);
   const dragging = useRef(false);
 
@@ -522,7 +587,21 @@ export default function AtlasPage() {
               Внутреннее устройство
             </button>
           </div>
+          <div className="atlas-page__sources">
+            <p>
+              Карта носит исключительно ознакомительный характер; масштабы и границы указаны
+              приблизительно
+            </p>
+            <button
+              type="button"
+              className="atlas-page__sources-btn"
+              onClick={() => setSourcesOpen(true)}>
+              Открыть источники данных
+            </button>
+          </div>
         </div>
+
+        <SourcesModal open={sourcesOpen} onClose={() => setSourcesOpen(false)} />
 
         {view.placeholder && (
           <p className="atlas-page__notice">
