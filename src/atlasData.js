@@ -89,12 +89,13 @@ const PLACEHOLDER_D =
 // (границы физически не менялись между этими годами — общий список
 // не копируется, а разделяется, чтобы правка/опечатка чинилась в одном месте)
 const FRAGMENTS_1832 = {
-  'i-жарханский': ['frag-003', 'frag-021', 'frag-025', 'frag-026'],
-  'i-бордонский': ['frag-002', 'frag-020', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  'i-жарханский': ['frag-002', 'frag-003', 'frag-021', 'frag-026'],
+  'i-бордонский': ['frag-020', 'frag-025', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
   хоринский: ['frag-016', 'frag-017', 'frag-019'],
   кангаласский: ['frag-018', 'frag-022'],
   кюкяйский: ['frag-023'],
   'iii-жарханский': [
+    'frag-004',
     'frag-012',
     'frag-013',
     'frag-015',
@@ -104,20 +105,21 @@ const FRAGMENTS_1832 = {
     'frag-034',
   ],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  'ii-жарханский': ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+  'ii-жарханский': ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
   нахарский: ['frag-005'],
   нерюктяйский: ['frag-009', 'frag-011'],
 };
 
 const FRAGMENTS_1835__37 = {
   'i-жарханский': ['frag-021'],
-  'i-жарханский-2': ['frag-026'],
-  тюбяйский: ['frag-003', 'frag-025'],
-  'i-бордонский': ['frag-002', 'frag-020', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  'i-жарханский-2': ['frag-003'],
+  тюбяйский: ['frag-002', 'frag-026'],
+  'i-бордонский': ['frag-020', 'frag-025', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
   хоринский: ['frag-016', 'frag-017', 'frag-019'],
   кангаласский: ['frag-018', 'frag-022'],
   кюкяйский: ['frag-023'],
   'iii-жарханский': [
+    'frag-004',
     'frag-012',
     'frag-013',
     'frag-015',
@@ -127,7 +129,7 @@ const FRAGMENTS_1835__37 = {
     'frag-034',
   ],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  'ii-жарханский': ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+  'ii-жарханский': ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
   нахарский: ['frag-005'],
   'i-нерюктяйский': ['frag-009'],
   торбоховский: ['frag-011'],
@@ -135,9 +137,9 @@ const FRAGMENTS_1835__37 = {
 
 const FRAGMENTS_1930 = {
   бутукайский: ['frag-021'],
-  'тюбяй-жарханский': ['frag-026'],
-  тюбяйский: ['frag-003', 'frag-025'],
-  'ii-нерюктяйский': ['frag-002'],
+  'тюбяй-жарханский': ['frag-003'],
+  тюбяйский: ['frag-002', 'frag-026'],
+  'ii-нерюктяйский': ['frag-025'],
   чакырский: ['frag-030'],
   'i-бордонский': ['frag-028'],
   эльгяйский: ['frag-027'],
@@ -148,11 +150,11 @@ const FRAGMENTS_1930 = {
   кангаласский: ['frag-018'],
   мочусинский: ['frag-022'],
   кюкяйский: ['frag-023'],
-  сунтарский: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+  сунтарский: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
   хаданский: ['frag-012', 'frag-013'],
   бакамдинский: ['frag-034'],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  арылахский: ['frag-004', 'frag-007'],
+  арылахский: ['frag-007'],
   'ii-жарханский': ['frag-001', 'frag-024'],
   'верхне-меитский': ['frag-010'],
   вилючанский: ['frag-008'],
@@ -163,10 +165,10 @@ const FRAGMENTS_1930 = {
 
 const FRAGMENTS_1934 = {
   бутукайский: ['frag-021'],
-  'тюбяй-жарханский': ['frag-026'],
-  милякинкий: ['frag-025'],
-  тюбяйский: ['frag-003'],
-  'ii-нерюктяйский': ['frag-002'],
+  'тюбяй-жарханский': ['frag-003'],
+  милякинкий: ['frag-002'],
+  тюбяйский: ['frag-026'],
+  'ii-нерюктяйский': ['frag-025'],
   чакырский: ['frag-030'],
   'i-бордонский': ['frag-027', 'frag-028'],
   'iii-бордонский': ['frag-020'],
@@ -180,7 +182,8 @@ const FRAGMENTS_1934 = {
   илимнирский: ['frag-012'],
   'разделен-между-нахаринским-куокунинским-тойбохойским-и-арылахским': ['frag-034'],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  арылахский: ['frag-004', 'frag-007'],
+  арылахский: ['frag-007'],
+  аллагинский: ['frag-004'],
   'ii-жарханский': ['frag-001', 'frag-024'],
   'верхне-меитский': ['frag-010'],
   вилючанский: ['frag-008'],
@@ -383,6 +386,7 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#FFDD75',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -408,7 +412,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#E79FA0',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
           info: {
             summary: 'Урочище Кубалах',
           },
@@ -619,13 +623,13 @@ export const ATLAS_BY_YEAR = {
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Кугдарский',
           color: '#7696FF',
           fragments: FRAGMENTS_1835__37['i-жарханский'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
           fragments: FRAGMENTS_1835__37['i-жарханский-2'],
         },
@@ -721,13 +725,13 @@ export const ATLAS_BY_YEAR = {
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Кугдарский',
           color: '#7696FF',
           fragments: FRAGMENTS_1835__37['i-жарханский'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
           fragments: FRAGMENTS_1835__37['i-жарханский-2'],
         },
@@ -823,27 +827,27 @@ export const ATLAS_BY_YEAR = {
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Кугдарский',
           color: '#7696FF',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -874,6 +878,7 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#CCEBFF',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -899,7 +904,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#97AEBC',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
           info: {
             summary: 'Урочище Кубалах',
           },
@@ -936,27 +941,27 @@ export const ATLAS_BY_YEAR = {
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Бутукайский',
           color: '#7696FF',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -997,6 +1002,7 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#DDCCFF',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -1022,7 +1028,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#C68958',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
           info: {
             summary: 'Урочище Кубалах',
           },
@@ -1059,27 +1065,27 @@ export const ATLAS_BY_YEAR = {
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Бутукайский',
           color: '#7696FF',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -1120,6 +1126,7 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#DDCCFF',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -1145,7 +1152,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#C68958',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
@@ -1224,13 +1231,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-003', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#78C643',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -1270,7 +1277,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#CCEBFF',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
           info: {
             summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
           },
@@ -1314,7 +1321,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#9F9190',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
@@ -1359,7 +1366,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -1369,13 +1376,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -1415,7 +1422,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#DDCCFF',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
           info: {
             summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
           },
@@ -1459,7 +1466,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#ABBEC1',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
@@ -1504,7 +1511,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -1514,13 +1521,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -1572,7 +1579,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#C68958',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
           info: {
             summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
           },
@@ -1612,7 +1619,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#D4A5A5',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
@@ -1657,7 +1664,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -1667,13 +1674,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -1725,7 +1732,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#C68958',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
           info: {
             summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
           },
@@ -1765,7 +1772,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#D4A5A5',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -1816,7 +1823,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -1826,13 +1833,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -1884,7 +1891,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#C68958',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
@@ -1915,7 +1922,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#956192',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -1966,7 +1973,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -1976,13 +1983,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -2040,7 +2047,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#6B9194',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
@@ -2071,7 +2078,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#D4A5A5',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2122,7 +2129,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -2132,13 +2139,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -2196,7 +2203,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#6B9194',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
@@ -2227,7 +2234,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#D4A5A5',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2284,7 +2291,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -2294,13 +2301,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'i-бордонский',
@@ -2368,7 +2375,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#9F9190',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
@@ -2399,7 +2406,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#8FBC8F',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2456,7 +2463,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -2466,13 +2473,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'чакырский',
@@ -2552,7 +2559,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#956192',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
@@ -2583,7 +2590,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#5F9EA0',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2640,7 +2647,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -2650,13 +2657,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'чакырский',
@@ -2730,7 +2737,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#ABBEC1',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
           info: {
             summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
           },
@@ -2764,7 +2771,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#DAA520',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2821,7 +2828,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
           info: {
             summary:
               'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
@@ -2831,13 +2838,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-025'],
         },
         {
           id: 'чакырский',
@@ -2911,7 +2918,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#ABBEC1',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
           info: {
             summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
           },
@@ -2945,7 +2952,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#DAA520',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -3536,6 +3543,15 @@ export const ATLAS_BY_YEAR = {
           },
         },
         {
+          id: 'аллагинский',
+          name: 'Аллагинский',
+          color: '#D8BFD8',
+          fragments: FRAGMENTS_1934['аллагинский'],
+          info: {
+            summary: 'Образован в 1934 году отделением территории от Сунтарского наслега.',
+          },
+        },
+        {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#5F9EA0',
@@ -3738,6 +3754,15 @@ export const ATLAS_BY_YEAR = {
           },
         },
         {
+          id: 'аллагинский',
+          name: 'Аллагинский',
+          color: '#D8BFD8',
+          fragments: FRAGMENTS_1934['аллагинский'],
+          info: {
+            summary: 'Образован в 1934 году отделением территории от Сунтарского наслега.',
+          },
+        },
+        {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#5F9EA0',
@@ -3796,7 +3821,7 @@ export const ATLAS_BY_YEAR = {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-026'],
+          fragments: ['frag-003', 'frag-021'],
           info: {
             summary:
               'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
@@ -3806,7 +3831,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025', 'frag-026'],
         },
         {
           id: 'чакырский',
@@ -3858,7 +3883,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#CCEBFF',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -3961,7 +3989,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#B1A43F',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
@@ -4064,7 +4095,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#B1A43F',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
@@ -4183,7 +4217,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#B1A43F',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
@@ -4302,7 +4339,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#B1A43F',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4414,7 +4454,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#CCEBFF',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4470,20 +4513,19 @@ export const ATLAS_BY_YEAR = {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
           info: {
             summary:
               'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
           },
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
+          fragments: ['frag-025', 'frag-026'],
           info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+            summary: 'с.Тюбяй',
           },
         },
         {
@@ -4542,7 +4584,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#DDCCFF',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4598,20 +4643,19 @@ export const ATLAS_BY_YEAR = {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
           info: {
             summary:
               'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
           },
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
+          fragments: ['frag-025', 'frag-026'],
           info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+            summary: 'с.Тюбяй',
           },
         },
         {
@@ -4680,7 +4724,10 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
+          info: {
+            summary: 'Присоединена территория современного Аллагинского наслега.',
+          },
           color: '#97AEBC',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4736,20 +4783,19 @@ export const ATLAS_BY_YEAR = {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
           info: {
             summary:
               'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
           },
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
+          fragments: ['frag-025', 'frag-026'],
           info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+            summary: 'с.Тюбяй',
           },
         },
         {
@@ -4880,20 +4926,19 @@ export const ATLAS_BY_YEAR = {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
           info: {
             summary:
               'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
           },
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
+          fragments: ['frag-025', 'frag-026'],
           info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+            summary: 'с.Тюбяй',
           },
         },
         {
