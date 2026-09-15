@@ -122,18 +122,29 @@ export default function DemographerPage() {
           <section className="demo-section">
             <h2 className="demo-section__title">Сводки естественного движения</h2>
             <div className="demo-grid demo-grid--4col">
-              {NATURAL_MOVEMENT.map((c, i) => (
-                <div className="demo-tile" key={i}>
-                  <span className="demo-tile__kicker">{c.year}</span>
-                  <p className="demo-tile__title">{c.title}</p>
-                </div>
-              ))}
+              {NATURAL_MOVEMENT.map((c, i) => {
+                const inner = (
+                  <>
+                    <span className="demo-tile__kicker">{c.year}</span>
+                    <p className="demo-tile__title">{c.title}</p>
+                  </>
+                );
+                return c.href ? (
+                  <a href={c.href} className="demo-tile" key={i} target="_blank" rel="noreferrer">
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="demo-tile" key={i}>
+                    {inner}
+                  </div>
+                );
+              })}
             </div>
           </section>
 
           <section className="demo-section">
             <h2 className="demo-section__title">Численность населения</h2>
-            <div className="demo-grid demo-grid--4col">
+            <div className="demo-grid demo-grid--scroll">
               {POPULATION_CARDS.map((c, i) => {
                 const inner = (
                   <>

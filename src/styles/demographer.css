@@ -208,6 +208,18 @@ a.demo-row:hover .demo-row__arrow {
   grid-template-columns: repeat(4, 1fr);
 }
 
+/* Горизонтальная прокрутка — используется для "Численность населения",
+   где карточек может быть намного больше, чем помещается на экран. */
+.demo-grid--scroll {
+  display: flex;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.demo-grid--scroll .demo-pop-card {
+  flex: 0 0 260px;
+}
+
 .demo-tile {
   background: var(--color-bg-2);
   border-radius: 12px;
