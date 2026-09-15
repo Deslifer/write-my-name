@@ -89,7 +89,7 @@ export const ERAS = [
 export const PRESENTATION = {
   kicker: 'Презентация',
   title: 'История Сунтарской первой улусной школы до революции',
-  buttonLabel: 'Скачать презентацию',
+  buttonLabel: 'Открыть презентацию',
   fileHref: doc('История Сунтарской первой улусной школы до революции'),
 };
 

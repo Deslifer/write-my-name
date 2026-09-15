@@ -121,7 +121,11 @@ export default function EducationHistoryPage() {
                     <span className="edu-presentation__kicker">{PRESENTATION.kicker}</span>
                     <h3 className="edu-presentation__title">{PRESENTATION.title}</h3>
                     {PRESENTATION.fileHref ? (
-                      <a href={PRESENTATION.fileHref} download className="edu-presentation__btn">
+                      <a
+                        href={PRESENTATION.fileHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="edu-presentation__btn">
                         {PRESENTATION.buttonLabel}
                       </a>
                     ) : (
