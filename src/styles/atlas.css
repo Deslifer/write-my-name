@@ -645,6 +645,37 @@
   font-size: 14px;
   line-height: 22px;
   color: var(--color-400);
+  white-space: pre-line;
+}
+
+.territory-modal__doc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.territory-modal__doc:hover {
+  background: var(--color-100);
+}
+
+.territory-modal__doc-title {
+  flex: 1 1 auto;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-700);
+}
+
+.territory-modal__doc-download {
+  flex: none;
+  display: flex;
+  color: var(--color-400);
 }
 
 .territory-modal__facts {

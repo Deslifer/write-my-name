@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
 import { Info20Icon } from './assets/icons/Info20Icon.jsx';
+import { Download24Icon } from './assets/icons/Download24Icon.jsx';
 
 // Вспомогательные функции для расчета шкалы на основе переданного массива годов
 function yearIndexToPercent(index, yearsList) {
@@ -117,6 +118,18 @@ function TerritoryModal({ territory, onClose }) {
               </div>
             ))}
           </dl>
+        )}
+        {territory.info?.doc && (
+          <a
+            href={territory.info.doc.href}
+            className="territory-modal__doc"
+            target="_blank"
+            rel="noreferrer">
+            <span className="territory-modal__doc-title">{territory.info.doc.title}</span>
+            <span className="territory-modal__doc-download">
+              <Download24Icon />
+            </span>
+          </a>
         )}
       </aside>
     </>
@@ -567,7 +580,10 @@ export default function AtlasPage() {
                   className="atlas-page__title-info"
                   aria-label="Подробнее"
                   onClick={() =>
-                    setSelected({ name: view.title, info: { summary: view.summary } })
+                    setSelected({
+                      name: view.title,
+                      info: { summary: view.summary, doc: view.doc },
+                    })
                   }>
                   <Info20Icon />
                 </button>
