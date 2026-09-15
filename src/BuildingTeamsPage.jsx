@@ -10,6 +10,7 @@ import {
   MEMORY,
   MUSEUM,
   ARCHIVE,
+  LIBRARY,
 } from './data/buildingTeams.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
@@ -337,6 +338,27 @@ export default function BuildingTeamsPage() {
               <div className="team-panel__list">
                 {ARCHIVE.creativeItems.map((it, i) => (
                   <DocRow key={i} title={it.title} href={it.href} icon={it.icon} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="team-section">
+            <h2 className="team-section__title">{LIBRARY.title}</h2>
+            <div className="team-archive-row">
+              <div className="team-archive-card">
+                <p className="team-archive-card__desc">{LIBRARY.desc}</p>
+                <Attachment label={LIBRARY.attachmentLabel} href={LIBRARY.attachmentHref} />
+              </div>
+              <div className="team-library-people">
+                {LIBRARY.people.map((p, i) => (
+                  <div className="team-library-person" key={i}>
+                    <div className="team-library-person__photo">
+                      <img src={p.photo} alt={p.name} />
+                    </div>
+                    <span className="team-library-person__name">{p.name}</span>
+                    {p.role && <span className="team-library-person__role">{p.role}</span>}
+                  </div>
                 ))}
               </div>
             </div>
