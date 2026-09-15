@@ -295,12 +295,12 @@ a.team-row:hover .team-row__arrow {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding-left: 32px;
 
   overflow: hidden;
 }
 
 .team-timeline__row {
-  position: relative;
   display: grid;
   grid-template-columns: 220px 1fr 240px;
   gap: 16px;
