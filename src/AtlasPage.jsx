@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, useCallback, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
+import { Info20Icon } from './assets/icons/Info20Icon.jsx';
 
 // Вспомогательные функции для расчета шкалы на основе переданного массива годов
 function yearIndexToPercent(index, yearsList) {
@@ -495,7 +496,18 @@ export default function AtlasPage() {
       <section className="atlas-page">
         <div className="atlas-page__top">
           <div className="atlas-page__title">
-            <h1>{view.title}</h1>
+            <h1>
+              {view.title}
+              {view.summary && (
+                <button
+                  type="button"
+                  className="atlas-page__title-info"
+                  aria-label="Подробнее"
+                  onClick={() => setSelected({ name: view.title, info: { summary: view.summary } })}>
+                  <Info20Icon />
+                </button>
+              )}
+            </h1>
             <p>{view.period}</p>
           </div>
           <div className="atlas-page__toggle">
@@ -539,6 +551,11 @@ export default function AtlasPage() {
                       style={{ background: t.color || 'var(--color-150)' }}
                     />
                     <span className="atlas-legend__name">{t.name}</span>
+                    {t.info?.summary && (
+                      <span className="atlas-legend__info-icon" aria-hidden="true">
+                        <Info20Icon />
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}
