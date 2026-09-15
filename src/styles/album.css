@@ -28,6 +28,67 @@
   text-align: center;
 }
 
+/* ==================== Album detail page — PDF-вложения ==================== */
+.album-page__documents {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.album-page__document {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 20px 12px 12px;
+  background: rgba(251, 248, 243, 0.08);
+  border-radius: 100px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.album-page__document:hover {
+  background: rgba(251, 248, 243, 0.14);
+}
+
+.album-page__document-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.album-page__document-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  background: rgba(251, 248, 243, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-50);
+}
+
+.album-page__document-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-50);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-page__document-download {
+  flex: none;
+  display: flex;
+  color: var(--color-150);
+}
+
 /* Общая координатная сцена, в которой одновременно "живут" три слайда
    (prev/current/next). Высота фиксированная, чтобы разные пропорции фото
    не дёргали вёрстку при переключении. */

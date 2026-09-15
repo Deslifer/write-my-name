@@ -5,6 +5,8 @@ import { Link } from './router.jsx';
 import ALBUMS from './data/albums.generated.json';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
+import { Document32Icon } from './assets/icons/Document32Icon.jsx';
+import { Download24Icon } from './assets/icons/Download24Icon.jsx';
 
 const EXIT_MS = 550;
 
@@ -163,6 +165,29 @@ export default function AlbumPage({ slug, breadcrumb }) {
         </div>
 
         <h1 className="album-page__title">{album.title}</h1>
+
+        {album.documents?.length > 0 && (
+          <div className="album-page__documents">
+            {album.documents.map((doc) => (
+              <a
+                key={doc.src}
+                href={doc.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="album-page__document">
+                <span className="album-page__document-left">
+                  <span className="album-page__document-icon">
+                    <Document32Icon />
+                  </span>
+                  <span className="album-page__document-label">{doc.label}</span>
+                </span>
+                <span className="album-page__document-download">
+                  <Download24Icon />
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
 
         <div className="album-stage">
           {exiting.map((e) => (

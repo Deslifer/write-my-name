@@ -15,8 +15,24 @@
 //      числовым префиксом: 01.jpg, 02.jpg...).
 //   3. (Необязательно) добавьте в папку альбома файл captions.json вида
 //        { "01.jpg": "Подпись к этому фото", "02.jpg": "..." }
-//      Фото без записи в captions.json показываются без подписи.
-//   4. Запустите `npm run dev` / `npm run build` — альбом появится сам.
+//      Фото без записи в captions.json показываются без подписи — если
+//      только в album.json не включён "captionsFromFilename" (см. ниже).
+//   3.1. (Необязательно) чтобы подпись для фото без записи в captions.json
+//      подставлялась автоматически из имени файла (например,
+//      "оз. Мурбай.jpg" -> подпись "оз. Мурбай"; ведущий числовой префикс
+//      вроде "01 " отбрасывается), добавьте в album.json
+//        { "captionsFromFilename": true }
+//   4. (Необязательно) киньте в папку альбома PDF-файл(ы) — на странице
+//      альбома над каруселью появится кнопка со ссылкой на файл (открывается
+//      в новой вкладке). Подпись кнопки по умолчанию — имя файла без
+//      расширения; чтобы задать своё, добавьте в папку album.json вида
+//        { "documents": { "decoding.pdf": "Расшифровка названия файлов" } }
+//   5. (Необязательно) чтобы альбом НЕ отображался плиткой на странице
+//      "История жизни через фотографии" (GalleryPage), но продолжал
+//      открываться по прямой ссылке (например, если на него уже есть кнопка
+//      в другом разделе сайта — карты, вырезки и т.п.), добавьте в
+//      album.json { "hidden": true }.
+//   6. Запустите `npm run dev` / `npm run build` — альбом появится сам.
 
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
@@ -28,6 +44,17 @@ const ALBUMS_DIR = path.join(ROOT, 'public', 'albums')
 const OUT_FILE = path.join(ROOT, 'src', 'data', 'albums.generated.json')
 
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp'])
+const DOC_EXT = new Set(['.pdf'])
+
+// "01_ozero-murbay.jpg" -> "ozero murbay": убирает расширение, ведущий
+// числовой порядковый префикс и меняет "_"/"-" на пробелы. Используется для
+// подписи PDF-кнопки без своей label в album.json, а также для подписей фото,
+// когда в album.json стоит "captionsFromFilename": true.
+function labelFromFilename(file) {
+  const base = path.basename(file, path.extname(file))
+  const withoutIndex = base.replace(/^\d+[\s._-]+/, '')
+  return (withoutIndex || base).replace(/[_-]+/g, ' ').trim()
+}
 
 function stripOrderPrefix(name) {
   const m = name.match(/^(\d+)\s+(.*)$/)
@@ -65,13 +92,34 @@ function buildAlbums() {
       }
     }
 
-    const files = readdirSync(folderPath)
+    let meta = {}
+    const metaPath = path.join(folderPath, 'album.json')
+    if (existsSync(metaPath)) {
+      try {
+        meta = JSON.parse(readFileSync(metaPath, 'utf-8'))
+      } catch (e) {
+        console.warn(`[build-albums] Не смог прочитать album.json в "${folderName}":`, e.message)
+      }
+    }
+
+    const allFiles = readdirSync(folderPath)
+
+    const files = allFiles
       .filter((f) => IMAGE_EXT.has(path.extname(f).toLowerCase()))
       .sort(naturalCompare)
 
     const photos = files.map((file) => ({
       src: `/albums/${encodeURIComponent(folderName)}/${encodeURIComponent(file)}`,
-      caption: captions[file] || '',
+      caption: captions[file] || (meta.captionsFromFilename ? labelFromFilename(file) : ''),
+    }))
+
+    const docFiles = allFiles
+      .filter((f) => DOC_EXT.has(path.extname(f).toLowerCase()))
+      .sort(naturalCompare)
+
+    const documents = docFiles.map((file) => ({
+      src: `/albums/${encodeURIComponent(folderName)}/${encodeURIComponent(file)}`,
+      label: meta.documents?.[file] || labelFromFilename(file),
     }))
 
     return {
@@ -79,10 +127,12 @@ function buildAlbums() {
       slug: encodeURIComponent(folderName),
       title,
       order: order !== null ? order : 1000 + i,
+      hidden: Boolean(meta.hidden),
       photoCount: photos.length,
       cover: photos[0]?.src || null,
       stack: photos.slice(0, 3).map((p) => p.src),
       photos,
+      documents,
     }
   })
 
