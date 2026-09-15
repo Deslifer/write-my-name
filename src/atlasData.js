@@ -1324,11 +1324,39 @@ export const ATLAS_BY_YEAR = {
     external: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1899 гг.',
-      svgUrl: '/maps/external/1899.svg',
+      svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: '1760-external-suntarski',
           name: 'Сунтарский улус',
+          color: '#DCD7CF',
+          fragments: [
+            'frag-002',
+            'frag-003',
+            'frag-006',
+            'frag-012',
+            'frag-013',
+            'frag-014',
+            'frag-015',
+            'frag-016',
+            'frag-017',
+            'frag-018',
+            'frag-019',
+            'frag-020',
+            'frag-021',
+            'frag-022',
+            'frag-023',
+            'frag-025',
+            'frag-026',
+            'frag-027',
+            'frag-028',
+            'frag-029',
+            'frag-030',
+            'frag-031',
+            'frag-032',
+            'frag-033',
+            'frag-034',
+          ],
           info: {
             summary:
               'Улус Вилюйского округа, выделившийся из более крупного административного деления к концу XIX века. Занимал восточную часть современного Сунтарского района.',
@@ -1341,6 +1369,18 @@ export const ATLAS_BY_YEAR = {
         {
           id: '1760-external-hochinski',
           name: 'Хочинский улус',
+          color: '#BEB6AB',
+          fragments: [
+            'frag-001',
+            'frag-004',
+            'frag-005',
+            'frag-007',
+            'frag-008',
+            'frag-009',
+            'frag-010',
+            'frag-011',
+            'frag-024',
+          ],
           info: {
             summary:
               'Западный сосед Сунтарского улуса, занимал территорию по левобережью в верховьях бассейна. К середине XX века вошёл в состав укрупнённого Сунтарского района.',

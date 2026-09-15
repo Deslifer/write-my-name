@@ -628,36 +628,37 @@ export default function AtlasPage() {
         )}
 
         <div className="atlas-map">
-          {view.territories?.length > 1 && (
-            <aside className="atlas-legend" aria-label="Легенда карты">
-              <h2 className="atlas-legend__title">Районы</h2>
-              <ul className="atlas-legend__list">
-                {view.territories?.map((t) => (
-                  <li key={t.id}>
-                    <button
-                      type="button"
-                      className={`atlas-legend__item ${hoveredId === t.id ? 'atlas-legend__item--active' : ''}`}
-                      onMouseEnter={() => handleLegendEnter(t.id)}
-                      onMouseLeave={handleLegendLeave}
-                      onClick={() => {
-                        if (t.info) setSelected(t);
-                      }}>
-                      <span
-                        className="atlas-legend__swatch"
-                        style={{ background: t.color || 'var(--color-150)' }}
-                      />
-                      <span className="atlas-legend__name">{t.name}</span>
-                      {t.info?.summary && (
-                        <span className="atlas-legend__info-icon" aria-hidden="true">
-                          <Info20Icon />
-                        </span>
-                      )}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          )}
+          <aside
+            className={`atlas-legend ${view.territories?.length > 1 ? '' : 'atlas-legend--hidden'}`}
+            aria-label="Легенда карты"
+            aria-hidden={view.territories?.length > 1 ? undefined : true}>
+            <h2 className="atlas-legend__title">Районы</h2>
+            <ul className="atlas-legend__list">
+              {view.territories?.map((t) => (
+                <li key={t.id}>
+                  <button
+                    type="button"
+                    className={`atlas-legend__item ${hoveredId === t.id ? 'atlas-legend__item--active' : ''}`}
+                    onMouseEnter={() => handleLegendEnter(t.id)}
+                    onMouseLeave={handleLegendLeave}
+                    onClick={() => {
+                      if (t.info) setSelected(t);
+                    }}>
+                    <span
+                      className="atlas-legend__swatch"
+                      style={{ background: t.color || 'var(--color-150)' }}
+                    />
+                    <span className="atlas-legend__name">{t.name}</span>
+                    {t.info?.summary && (
+                      <span className="atlas-legend__info-icon" aria-hidden="true">
+                        <Info20Icon />
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </aside>
 
           <div className="atlas-map__stage">
             <div className="atlas-map__zoom">

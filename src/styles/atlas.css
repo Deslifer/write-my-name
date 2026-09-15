@@ -256,6 +256,14 @@
   box-sizing: border-box;
 }
 
+/* Года/режимы с одним районом легенду не показывают (перечислять один
+   пункт незачем), но место под неё остаётся зарезервированным — иначе
+   карта скакала бы влево-вправо при переключении года. */
+.atlas-legend--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .atlas-legend__title {
   margin: 0 0 12px;
   font-family: var(--font-display);
