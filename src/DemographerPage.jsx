@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
@@ -11,6 +11,7 @@ import {
   VIDEOS,
 } from './data/demographer.js';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
+import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 
 // Замените на реальные файлы — просто положите их в
@@ -63,6 +64,86 @@ function DocPanel({ title, items, className = '' }) {
         ))}
       </div>
     </section>
+  );
+}
+
+// Карточек в POPULATION_CARDS обычно больше, чем помещается на экране —
+// вместо переноса на новую строку ряд горизонтально скроллится, а по краям
+// появляются круглые стрелки (как в остальных каруселях сайта): видны только
+// когда есть куда листать в соответствующую сторону.
+function PopulationScroll({ cards }) {
+  const scrollerRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateArrows = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateArrows();
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.addEventListener('scroll', updateArrows);
+    window.addEventListener('resize', updateArrows);
+    return () => {
+      el.removeEventListener('scroll', updateArrows);
+      window.removeEventListener('resize', updateArrows);
+    };
+  }, [updateArrows]);
+
+  const scrollByPage = (dir) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="demo-population__scroll-wrap">
+      {canScrollLeft && (
+        <button
+          type="button"
+          className="round-btn demo-population__arrow demo-population__arrow--left"
+          aria-label="Прокрутить назад"
+          onClick={() => scrollByPage(-1)}>
+          <ArrowLeft24Icon />
+        </button>
+      )}
+      <div className="demo-grid demo-grid--scroll" ref={scrollerRef}>
+        {cards.map((c, i) => {
+          const inner = (
+            <>
+              <span className="demo-pop-card__icon">
+                <Document32Icon />
+              </span>
+              <p className="demo-pop-card__title">{c.title}</p>
+              <span className="demo-pop-card__date">{c.date}</span>
+            </>
+          );
+          return c.href ? (
+            <a href={c.href} className="demo-pop-card" key={i} target="_blank" rel="noreferrer">
+              {inner}
+            </a>
+          ) : (
+            <div className="demo-pop-card demo-pop-card--static" key={i}>
+              {inner}
+            </div>
+          );
+        })}
+      </div>
+      {canScrollRight && (
+        <button
+          type="button"
+          className="round-btn demo-population__arrow demo-population__arrow--right"
+          aria-label="Прокрутить вперёд"
+          onClick={() => scrollByPage(1)}>
+          <ArrowRight24Icon />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -142,40 +223,9 @@ export default function DemographerPage() {
             </div>
           </section>
 
-          <section className="demo-section">
+          <section className="demo-section demo-section--population">
             <h2 className="demo-section__title">Численность населения</h2>
-            <div className="demo-grid demo-grid--scroll">
-              {POPULATION_CARDS.map((c, i) => {
-                const inner = (
-                  <>
-                    <span className="demo-pop-card__icon">
-                      <Document32Icon />
-                      {i === POPULATION_CARDS.length - 1 && (
-                        <span className="demo-pop-card__arrow">
-                          <ArrowRight24Icon />
-                        </span>
-                      )}
-                    </span>
-                    <p className="demo-pop-card__title">{c.title}</p>
-                    <span className="demo-pop-card__date">{c.date}</span>
-                  </>
-                );
-                return c.href ? (
-                  <a
-                    href={c.href}
-                    className="demo-pop-card"
-                    key={i}
-                    target="_blank"
-                    rel="noreferrer">
-                    {inner}
-                  </a>
-                ) : (
-                  <div className="demo-pop-card demo-pop-card--static" key={i}>
-                    {inner}
-                  </div>
-                );
-              })}
-            </div>
+            <PopulationScroll cards={POPULATION_CARDS} />
           </section>
 
           <DocPanel title="Отдельные статьи и ведомости" items={ARTICLES_PANEL} />

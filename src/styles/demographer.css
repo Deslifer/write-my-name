@@ -250,6 +250,39 @@ a.demo-row:hover .demo-row__arrow {
   color: var(--color-700);
 }
 
+/* --- Численность населения: заголовок слева, карусель справа --- */
+.demo-section--population {
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+}
+
+.demo-section--population .demo-section__title {
+  flex: 0 0 200px;
+}
+
+.demo-population__scroll-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.demo-population__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+}
+
+.demo-population__arrow--left {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.demo-population__arrow--right {
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
 /* --- Карточки численности населения --- */
 .demo-pop-card {
   position: relative;
@@ -277,13 +310,6 @@ a.demo-row:hover .demo-row__arrow {
   align-items: center;
   justify-content: center;
   color: var(--color-700);
-}
-
-.demo-pop-card__arrow {
-  position: absolute;
-  right: -30px;
-  top: 50%;
-  color: var(--color-300);
 }
 
 .demo-pop-card__title {
@@ -351,6 +377,14 @@ a.demo-row:hover .demo-row__arrow {
   }
   .demo-panel {
     gap: 32px;
+  }
+  .demo-section--population {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .demo-section--population .demo-section__title {
+    flex: none;
   }
 }
 
