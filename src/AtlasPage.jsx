@@ -780,8 +780,14 @@ export default function AtlasPage() {
               className="timeline__handle"
               style={{ left: `${yearToPercent(year, currentYears)}%` }}>
               {/* Текущий год виден всегда, даже если у его засечки нет
-                  постоянной подписи — иначе непонятно, куда именно попали. */}
-              {!labeledYears.has(year) && <span className="timeline__handle-year">{year}</span>}
+                  постоянной подписи — иначе непонятно, куда именно попали.
+                  Если это диапазон лет ("1902-1903 гг."), показываем его
+                  целиком, а не просто выбранный внутри него год. */}
+              {!labeledYears.has(year) && (
+                <span className="timeline__handle-year">
+                  {view.period?.replace(/\s*г{1,2}\.?\s*$/, '') || year}
+                </span>
+              )}
             </div>
           </div>
         </div>
