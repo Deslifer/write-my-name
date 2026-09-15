@@ -181,10 +181,21 @@ export default function BuildingTeamsPage() {
                     <span className="team-timeline__dot" />
                     <span className="team-timeline__years">{group.years}</span>
                     <span className="team-timeline__spacer" />
-                    <span className="team-timeline__download">
-                      {group.downloadLabel}
-                      <Download24Icon />
-                    </span>
+                    {group.downloadHref ? (
+                      <a
+                        href={group.downloadHref}
+                        className="team-timeline__download"
+                        target="_blank"
+                        rel="noreferrer">
+                        {group.downloadLabel}
+                        <Download24Icon />
+                      </a>
+                    ) : (
+                      <span className="team-timeline__download">
+                        {group.downloadLabel}
+                        <Download24Icon />
+                      </span>
+                    )}
                   </div>
                   <div className="team-timeline__rows">
                     {group.rows.map((r, ri) => (
@@ -212,15 +223,7 @@ export default function BuildingTeamsPage() {
                   </div>
                   <div className="team-sup-card__attachments">
                     {c.attachments.map((a, j) => (
-                      <div className="team-sup-attachment" key={j}>
-                        <span className="team-sup-attachment__icon">
-                          <Document32Icon />
-                        </span>
-                        <span className="team-sup-attachment__label">{a}</span>
-                        <span className="team-sup-attachment__download">
-                          <Download24Icon />
-                        </span>
-                      </div>
+                      <Attachment key={j} label={a.label} href={a.href} />
                     ))}
                   </div>
                 </article>
@@ -260,10 +263,21 @@ export default function BuildingTeamsPage() {
             <div className="team-museum-facts">
               <div className="team-museum-facts__head">
                 <h3 className="team-museum-facts__title">{MUSEUM.factsTitle}</h3>
-                <span className="team-museum-facts__download">
-                  {MUSEUM.downloadLabel}
-                  <Download24Icon />
-                </span>
+                {MUSEUM.downloadHref ? (
+                  <a
+                    href={MUSEUM.downloadHref}
+                    className="team-museum-facts__download"
+                    target="_blank"
+                    rel="noreferrer">
+                    {MUSEUM.downloadLabel}
+                    <Download24Icon />
+                  </a>
+                ) : (
+                  <span className="team-museum-facts__download">
+                    {MUSEUM.downloadLabel}
+                    <Download24Icon />
+                  </span>
+                )}
               </div>
               <div className="team-stats">
                 {MUSEUM.stats.map((s, i) => (

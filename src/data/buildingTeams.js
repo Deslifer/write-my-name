@@ -2,6 +2,25 @@
 // src/data/building-teams/ — импортируются здесь явно и указываются
 // в соответствующем поле *Href нужного блока.
 import hranitelPoryadkaPdf from './building-teams/Хранитель порядка.pdf';
+import kraevedenieProgramPdf from './building-teams/образовательная программа краеведение.pdf';
+import achievements2008Pdf from './building-teams/Достижения учащихся 2008-09 учебный год.pdf';
+import achievements2009Pdf from './building-teams/Достижения учащихся 2009-10 учебный год.pdf';
+import achievements2010Pdf from './building-teams/Достижения учащихся 2010-11 учебный год.pdf';
+import gulyaevaWorkPdf from './building-teams/Гуляева Валя. Демографическая ситуация в Сунтарском улусе в начале XXI века.pdf';
+import gulyaevaReviewPdf from './building-teams/Рецензия на работу Гуляевой Вали.pdf';
+import egorovaWorkPdf from './building-teams/Егорова Туяра. По памятным местам Сунтара.pdf';
+import egorovaReviewPdf from './building-teams/Рецензия работы Егоровой Туяры.pdf';
+import kondakovWorkPdf from './building-teams/Кондаков Валериан. Причины и ход демографической катастрофы в Сунтарском районе в первой половине 1940-х г.pdf';
+import kondakovReviewPdf from './building-teams/Рецензия на работу Кондакова Валериана.pdf';
+import myreevWorkPdf from './building-teams/Мыреев Артем. Путь солдата (на примере воинов I Бордонского и III Бордонского наслегов.pdf';
+import trofimovWorkPdf from './building-teams/Трофимов Алексей. Предисловие к книге.pdf';
+import memoryPdf from './building-teams/КУРУҺУОККА СЫЛДЬЫБЫТЫМ.pdf';
+import museumFactsPdf from './building-teams/цифры и факты о музеях.pdf';
+import archiveExperiencePdf from './building-teams/Из опыта работы муниципального архива МР.pdf';
+import tsamoReportPdf from './building-teams/Отчет о командировке в ЦАМО.pdf';
+import tsamoReportJpg from './building-teams/Отчет о командировке в ЦАМО.jpg';
+import spbArchiveReportPdf from './building-teams/Отчет о работе в СПб филиал Архив РАН.pdf';
+import suntarSpbPdf from './building-teams/Санкт Петербург архыыбыгар Сунтаар.pdf';
 
 export const INTRO_TEXT =
   'Яковлев Аркадий Егорович умел выстраивать эффективные команды из специалистов разных сфер: музейных работников, педагогов, глав и специалистов  администраций, библиотекарей – объединяя их общей целью изучения родного края. «Как историк, я стремлюсь донести до обывателей информацию о самом интересном, что хранится в наших архивах», - это был его жизненный девиз.';
@@ -9,7 +28,13 @@ export const INTRO_TEXT =
 export const TEACHER_PANEL = {
   title: 'Учитель географии и истории, педагог дополнительного образования. ССОШ №1, СЦДТ',
   items: [
-    { title: 'Образовательная программа краеведческого кружка', href: null, icon: 'document' },
+    {
+      title: 'Образовательная программа краеведческого кружка',
+      href: kraevedenieProgramPdf,
+      icon: 'document',
+    },
+    // Презентация ещё не прислана (~50 МБ, автор сжимает файл) — как придёт,
+    // положить в src/data/building-teams/ и подставить сюда её импорт.
     { title: 'Презентация. Музей наслега', href: null, icon: 'presentation' },
   ],
 };
@@ -20,6 +45,7 @@ export const ACHIEVEMENTS = [
   {
     years: '2008 - 2009 гг.',
     downloadLabel: 'Достижения учащихся 2008-09 учебный год',
+    downloadHref: achievements2008Pdf,
     rows: [
       {
         name: 'Валентина Гуляева',
@@ -51,6 +77,7 @@ export const ACHIEVEMENTS = [
   {
     years: '2009 - 2010 гг.',
     downloadLabel: 'Достижения учащихся 2009-10 учебный год',
+    downloadHref: achievements2009Pdf,
     rows: [
       {
         name: 'Валентина Гуляева',
@@ -77,6 +104,7 @@ export const ACHIEVEMENTS = [
   {
     years: '2010 - 2011 гг.',
     downloadLabel: 'Достижения учащихся 2010-11 учебный год',
+    downloadHref: achievements2010Pdf,
     rows: [
       { name: 'Степан Иванов', topic: 'Шаг в будущее (юниоры)', award: 'I место, улусный тур' },
       {
@@ -98,32 +126,41 @@ export const SUPERVISION_CARDS = [
     name: 'Валентина Гуляева',
     title: 'Демографическая ситуация в Сунтарском улусе в начале XXI века',
     desc: 'Ещё в 8 классе Валентина обратилась к теме из программы старше на год — статистике переписи 2002 года — и довела её до собственного прогноза численности населения улуса до 2020 года',
-    attachments: ['Гуляева Вал. Демографическа...', 'Рецензии на работу Гулевой...'],
+    attachments: [
+      { label: 'Гуляева Вал. Демографическа...', href: gulyaevaWorkPdf },
+      { label: 'Рецензии на работу Гулевой...', href: gulyaevaReviewPdf },
+    ],
   },
   {
     name: 'Туяра Егорова',
     title: 'По памятным местам села Сунтар (проект экскурсионного маршрута)',
     desc: 'Проект экскурсионного маршрута по 15 памятным местам села Сунтар — с классификацией объектов, методикой поиска и экономическим расчётом стоимости поездки на автобусе УАЗ.',
-    attachments: ['Егорова Туяра. По памятным м...', 'Рецензии работы Егоровой Туя...'],
+    attachments: [
+      { label: 'Егорова Туяра. По памятным м...', href: egorovaWorkPdf },
+      { label: 'Рецензии работы Егоровой Туя...', href: egorovaReviewPdf },
+    ],
   },
   {
     name: 'Валериан Кондаков',
     title:
       'Причины и ход демографической катастрофы в Сунтарском районе в первой половине 1940-х г.',
     desc: 'Причины и ход демографической катастрофы в Сунтарском районе в первой половине 1940-х — тема, которую рецензент назвал одной из малоизученных.',
-    attachments: ['Кондаков Валериан. Причины...', 'Рецензии на работу Кондакова...'],
+    attachments: [
+      { label: 'Кондаков Валериан. Причины...', href: kondakovWorkPdf },
+      { label: 'Рецензии на работу Кондакова...', href: kondakovReviewPdf },
+    ],
   },
   {
     name: 'Артём Мыреев',
     title: 'Путь солдата (на примере воинов I Бордонского и III Бордонского наслегов)',
     desc: 'Школьное исследование о воинах I и III Бордонского наслегов выросло в самостоятельную научную работу: студент выступил с ней на конференции, уточнил список призванных и предложил метод восстановления мест гибели пропавших без вести.',
-    attachments: ['Мыреев Артём. Путь солдата (н...'],
+    attachments: [{ label: 'Мыреев Артём. Путь солдата (н...', href: myreevWorkPdf }],
   },
   {
     name: 'Алексей Трофимов',
     title: 'Предисловие к книге',
     desc: 'От школьных докладов до авторских источников — до предисловия к книге уже во взрослой роли соавтора.',
-    attachments: ['Трофимов Алексей. Предисло...'],
+    attachments: [{ label: 'Трофимов Алексей. Предисло...', href: trofimovWorkPdf }],
   },
 ];
 
@@ -131,7 +168,7 @@ export const MEMORY = {
   name: 'Айаал Семёнов',
   desc: 'Студент 3 курса СВФУ — о пути от кружка «Клио» до истфака: первая работа про храмы Сунтарского улуса, поддержка Яковлева на конференциях и решение стать историком',
   attachmentLabel: 'КУРУНУОКА СЫЛДЬЫБЫТЫМ',
-  attachmentHref: null,
+  attachmentHref: memoryPdf,
 };
 
 export const MUSEUM = {
@@ -139,7 +176,7 @@ export const MUSEUM = {
     'Кроме кружка Яковлев курировал музейную работу всего улуса как методист школьных музеев — консультации, паспортизация, помощь с каталогами',
   factsTitle: 'Цифры и факты о музеях',
   downloadLabel: 'Скачать файл',
-  downloadHref: null,
+  downloadHref: museumFactsPdf,
   stats: [
     { value: '19', label: 'школьных музеев' },
     { value: '5 001', label: 'кв. м экспозиционной площади' },
@@ -153,7 +190,7 @@ export const ARCHIVE = {
   title: 'От справки до книги',
   desc: 'Использование архивных документов у Яковлева никогда не сводилось к выдаче справок по запросам. Основное направление: организация выставок, выступления по радио и телевидению, публикации — и главный итог этой работы, книга «Напиши имя моё...», собравшая 49 документов',
   attachmentLabel: 'Из опыта работы муниципального архива МР',
-  attachmentHref: null,
+  attachmentHref: archiveExperiencePdf,
   // "Хранитель порядка" — статья Алёны Ивановой об А.Е. Яковлеве как
   // заведующем муниципальным архивом (2011–2024). Без kicker'а, отдельная
   // карточка сразу под "От справки до книги" (см. BuildingTeamsPage.jsx).
@@ -168,9 +205,9 @@ export const ARCHIVE = {
   creativeDesc:
     'С 2009 года Яковлев руководит временной творческой группой: обновление «Книги памяти», оцифровка солдатских писем — и личные архивные командировки',
   creativeItems: [
-    { title: 'Отчёт о командировке в ЦАМО', href: null, icon: 'document' },
-    { title: 'Отчёт о командировке в ЦАМО.jpg', href: null, icon: 'image' },
-    { title: 'Отчёт о работе в СПб филиал Архив РАН', href: null, icon: 'document' },
-    { title: 'Санкт Петербург архыыбыгар Сунтаар', href: null, icon: 'document' },
+    { title: 'Отчёт о командировке в ЦАМО', href: tsamoReportPdf, icon: 'document' },
+    { title: 'Отчёт о командировке в ЦАМО.jpg', href: tsamoReportJpg, icon: 'image' },
+    { title: 'Отчёт о работе в СПб филиал Архив РАН', href: spbArchiveReportPdf, icon: 'document' },
+    { title: 'Санкт Петербург архыыбыгар Сунтаар', href: suntarSpbPdf, icon: 'document' },
   ],
 };
