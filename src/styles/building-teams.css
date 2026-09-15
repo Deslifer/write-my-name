@@ -26,9 +26,9 @@
   margin: 0;
   max-width: 620px;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--color-400);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
 }
 
 .team-hero__more {
@@ -77,7 +77,10 @@
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: flex-start;
-  gap: 64px;
+  gap: 100px;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
 }
 
 .team-panel__title,
@@ -98,9 +101,17 @@
   color: var(--color-700);
 }
 
+.team-panel__title-block {
+  max-width: 429px;
+  gap: 32px;
+}
+
 .team-panel__title-block .team-panel__title {
   max-width: none;
   flex: none;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
 }
 
 .team-panel__list {
@@ -140,9 +151,15 @@
   color: var(--color-700);
 }
 
-.team-row__title {
+.team-row__body {
   flex: 1 1 auto;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-row__title {
   font-family: var(--font-body);
   font-size: 18px;
   line-height: 26px;
@@ -158,6 +175,16 @@ a.team-row:hover .team-row__arrow {
   color: var(--color-400);
 }
 
+/* Необязательное описание под строкой (например, "Презентация. Музей
+   наслега" — пока нет самого файла, но есть контекст, что в нём). */
+.team-row__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
+}
+
 /* --- Карточка учителя (фото + список) --- */
 .team-teacher-card {
   background: var(--color-bg-2);
@@ -166,14 +193,17 @@ a.team-row:hover .team-row__arrow {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 100px;
   flex-wrap: wrap;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
 }
 
 .team-teacher-card__photo {
   flex: 1 1 300px;
-  max-width: 340px;
-  aspect-ratio: 4 / 3;
+  max-width: 437px;
+  aspect-ratio: 437 / 259;
   border-radius: 8px;
   overflow: hidden;
   background: var(--color-100);
@@ -221,10 +251,10 @@ a.team-row:hover .team-row__arrow {
 
 .team-timeline__dot {
   flex: none;
-  width: 10px;
-  height: 10px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--color-600);
+  background: var(--color-150);
 }
 
 .team-timeline__years {
@@ -243,7 +273,8 @@ a.team-row:hover .team-row__arrow {
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-weight: 600;
+  font-size: 14px;
   color: var(--color-400);
 }
 
@@ -276,14 +307,14 @@ a.team-row:hover .team-row__arrow {
 .team-timeline__topic {
   font-family: var(--font-body);
   font-size: 14px;
-  color: var(--color-600);
+  color: var(--color-500);
 }
 
 .team-timeline__award {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 13px;
-  color: var(--color-400);
+  font-size: 14px;
+  color: var(--color-700);
   text-align: right;
 }
 
@@ -344,7 +375,7 @@ a.team-row:hover .team-row__arrow {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--color-bg);
+  background: var(--color-bg-2);
   border-radius: 12px;
   padding: 6px 12px 6px 6px;
 }
@@ -373,13 +404,31 @@ a.team-row:hover .team-row__arrow {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-body);
-  font-size: 13px;
-  color: var(--color-700);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-400);
 }
 
 .team-sup-attachment__download {
   flex: none;
   color: var(--color-400);
+}
+
+/* Крупный вариант вложения — используется там, где карточка занимает всю
+   ширину колонки (Архивное дело, Воспоминания, Библиотека), а не в узкой
+   трёхколоночной сетке (Научное руководство). */
+.team-sup-attachment--lg {
+  background: var(--color-50);
+  padding: 16px 24px;
+  gap: 32px;
+}
+
+.team-sup-attachment--lg .team-sup-attachment__label {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  white-space: normal;
 }
 
 /* --- Воспоминания учащегося --- */
@@ -429,9 +478,9 @@ a.team-row:hover .team-row__arrow {
 .team-memory-card__desc {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--color-400);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
 }
 
 .team-memory-card__attachment {
@@ -450,9 +499,9 @@ a.team-row:hover .team-row__arrow {
   flex: 1 1 360px;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--color-400);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-600);
 }
 
 .team-museum-row__photo {
@@ -498,7 +547,8 @@ a.team-row:hover .team-row__arrow {
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-weight: 600;
+  font-size: 14px;
   color: var(--color-400);
 }
 
@@ -511,7 +561,7 @@ a.team-row:hover .team-row__arrow {
 .team-stat {
   background: var(--color-bg-2);
   border-radius: 12px;
-  padding: 32px;
+  padding: 24px 25px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -521,15 +571,16 @@ a.team-row:hover .team-row__arrow {
 .team-stat__value {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 40px;
-  line-height: 1;
-  color: var(--color-600);
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-700);
 }
 
 .team-stat__label {
   font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 20px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
   color: var(--color-400);
 }
 
@@ -549,13 +600,17 @@ a.team-row:hover .team-row__arrow {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 32px;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
 }
 
 .team-archive-card__kicker {
   font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
   color: var(--color-400);
 }
 
@@ -563,31 +618,17 @@ a.team-row:hover .team-row__arrow {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 28px;
-  line-height: 34px;
+  font-size: 24px;
+  line-height: 28px;
   color: var(--color-600);
 }
 
 .team-archive-card__desc {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 22px;
-  color: var(--color-400);
-}
-
-/* Блок "Хранитель порядка" без kicker'а — заголовок и текст крупнее и
-   темнее, как в новой карточке (см. team-archive-row ниже "От справки
-   до книги"). */
-.team-archive-card__title--sm {
-  font-size: 24px;
-  line-height: 28px;
-}
-
-.team-archive-card__desc--lg {
   font-size: 18px;
   line-height: 26px;
-  color: var(--color-700);
+  color: var(--color-600);
 }
 
 .team-archive-row__photo {
@@ -605,10 +646,45 @@ a.team-row:hover .team-row__arrow {
   display: block;
 }
 
-/* --- Библиотека: два фото составителей рядом с текстовой карточкой --- */
+/* --- Библиотека: одна карточка с текстом и двумя фото составителей --- */
+.team-section--library {
+  gap: 56px;
+}
+
+.team-library-card {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  flex-wrap: wrap;
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+}
+
+.team-library-text {
+  flex: 1 1 400px;
+  max-width: 608px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.team-library-subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--color-600);
+}
+
 .team-library-people {
   flex: 1 1 400px;
-  max-width: 560px;
+  max-width: 576px;
   display: flex;
   gap: 16px;
 }
@@ -623,10 +699,10 @@ a.team-row:hover .team-row__arrow {
 }
 
 .team-library-person__photo {
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--color-100);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 280 / 366;
 }
 
 .team-library-person__photo img {
@@ -638,16 +714,8 @@ a.team-row:hover .team-row__arrow {
 
 .team-library-person__name {
   font-family: var(--font-body);
-  font-weight: 500;
   font-size: 14px;
   line-height: 20px;
-  color: var(--color-700);
-}
-
-.team-library-person__role {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 18px;
   color: var(--color-400);
 }
 

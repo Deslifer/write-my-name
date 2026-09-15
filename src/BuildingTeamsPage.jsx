@@ -33,14 +33,17 @@ const LIBRARY_PHOTOS = { chirikova: chirikovaPhoto, ivanova: ivanovaPhoto };
 
 const ICONS = { document: Document32Icon, image: Picture24Icon, presentation: Presentation32Icon };
 
-function DocRow({ title, href, icon = 'document' }) {
+function DocRow({ title, desc, href, icon = 'document' }) {
   const Icon = ICONS[icon] || Document32Icon;
   const inner = (
     <>
       <span className="team-row__icon">
         <Icon />
       </span>
-      <span className="team-row__title">{title}</span>
+      <span className="team-row__body">
+        <span className="team-row__title">{title}</span>
+        {desc && <span className="team-row__desc">{desc}</span>}
+      </span>
       <span className="team-row__arrow">
         <ArrowRight24Icon />
       </span>
@@ -166,7 +169,7 @@ export default function BuildingTeamsPage() {
               </div>
               <div className="team-panel__list team-teacher-card__list">
                 {TEACHER_PANEL.items.map((it, i) => (
-                  <DocRow key={i} title={it.title} href={it.href} icon={it.icon} />
+                  <DocRow key={i} title={it.title} desc={it.desc} href={it.href} icon={it.icon} />
                 ))}
               </div>
             </div>
@@ -247,7 +250,7 @@ export default function BuildingTeamsPage() {
                 <Attachment
                   label={MEMORY.attachmentLabel}
                   href={MEMORY.attachmentHref}
-                  className="team-memory-card__attachment"
+                  className="team-sup-attachment--lg team-memory-card__attachment"
                 />
               </div>
             </div>
@@ -302,7 +305,11 @@ export default function BuildingTeamsPage() {
                 <span className="team-archive-card__kicker">{ARCHIVE.kicker}</span>
                 <h3 className="team-archive-card__title">{ARCHIVE.title}</h3>
                 <p className="team-archive-card__desc">{ARCHIVE.desc}</p>
-                <Attachment label={ARCHIVE.attachmentLabel} href={ARCHIVE.attachmentHref} />
+                <Attachment
+                  label={ARCHIVE.attachmentLabel}
+                  href={ARCHIVE.attachmentHref}
+                  className="team-sup-attachment--lg"
+                />
               </div>
               <div className="team-archive-row__photo">
                 <img src={archivePhoto} alt="Сунтарский архив" />
@@ -315,15 +322,12 @@ export default function BuildingTeamsPage() {
             {ARCHIVE.keeper && (
               <div className="team-archive-row">
                 <div className="team-archive-card">
-                  <h3 className="team-archive-card__title team-archive-card__title--sm">
-                    {ARCHIVE.keeper.title}
-                  </h3>
-                  <p className="team-archive-card__desc team-archive-card__desc--lg">
-                    {ARCHIVE.keeper.desc}
-                  </p>
+                  <h3 className="team-archive-card__title">{ARCHIVE.keeper.title}</h3>
+                  <p className="team-archive-card__desc">{ARCHIVE.keeper.desc}</p>
                   <Attachment
                     label={ARCHIVE.keeper.attachmentLabel}
                     href={ARCHIVE.keeper.attachmentHref}
+                    className="team-sup-attachment--lg"
                   />
                 </div>
                 <div className="team-archive-row__photo">
@@ -346,12 +350,17 @@ export default function BuildingTeamsPage() {
             </div>
           </section>
 
-          <section className="team-section">
+          <section className="team-section team-section--library">
             <h2 className="team-section__title">{LIBRARY.title}</h2>
-            <div className="team-archive-row">
-              <div className="team-archive-card">
+            <div className="team-library-card">
+              <div className="team-library-text">
+                <h3 className="team-library-subtitle">{LIBRARY.subtitle}</h3>
                 <p className="team-archive-card__desc">{LIBRARY.desc}</p>
-                <Attachment label={LIBRARY.attachmentLabel} href={LIBRARY.attachmentHref} />
+                <Attachment
+                  label={LIBRARY.attachmentLabel}
+                  href={LIBRARY.attachmentHref}
+                  className="team-sup-attachment--lg"
+                />
               </div>
               <div className="team-library-people">
                 {LIBRARY.people.map((p, i) => (
@@ -360,7 +369,6 @@ export default function BuildingTeamsPage() {
                       <img src={LIBRARY_PHOTOS[p.photo]} alt={p.name} />
                     </div>
                     <span className="team-library-person__name">{p.name}</span>
-                    {p.role && <span className="team-library-person__role">{p.role}</span>}
                   </div>
                 ))}
               </div>
