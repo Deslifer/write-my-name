@@ -240,55 +240,55 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'I Жарханский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1816['i-жарханский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FF9776',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#78C643',
+          color: '#D3888A',
           fragments: FRAGMENTS_1816['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B597BD',
+          color: '#D062BA',
           fragments: FRAGMENTS_1816['кангаласский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1816['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: FRAGMENTS_1816['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#E79FA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1816['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#B1A43F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1816['нахарский'],
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
-          color: '#CCEBFF',
+          color: '#628AD0',
           fragments: FRAGMENTS_1816['нерюктяйский'],
         },
       ],
@@ -296,6 +296,12 @@ export const ATLAS_BY_YEAR = {
     external: {
       title: 'Верхневилюйское комиссарство (зимовье)',
       period: '1760 гг.',
+      summary:
+        'Улус расположен на западе Якутии, в долине реки Вилюй, левого притока Лены. Граничит с Нюрбинским, Мирнинским, Ленским, Олекминским и Верхневилюйским улусами. Площадь территории Сунтарского улуса 57,7 тыс. кв. км. Численность населения улуса по данным Всероссийской переписи населения 2002 г. составляет 25,5 тысяч человек, на 1 января 2010 года достигла 25,9 тысяч человек. В настоящее время в улусе насчитывается 26 наслегов, объединяющих 39 населенных пунктов. Административным центром улуса является село Сунтар, основанное в 1764 г. Расстояние от центра улуса до г. Якутск составляет: наземным путем 985 км, воздушным – 730 км, водным – 1151 км.\n\nПервые наслеги. 4 октября 1721 г. была составлена купчая крепость, по которой якут Жарханской волости Верховилюйского зимовья Бурбукин Торбоков продал якутам Бордонской волости Сетею, Телькину, Ергую и Ельгосу «свои сенные покосы. Названием те покосы Тойбохой озеро и ставица сено круге тово озера шездесят стогов». За это он получил от братьев шесть красных лисиц. Свидетелями выступили жители Нахарской волости Укта Дельгаков и Кангаласской волости Дачанка Чорунов. Это сообщение является первым известным упоминанием о якутах на современной территории Сунтарского улуса. (Башарин Г.П. История аграрных отношений в Якутии (XV—XVII — середина XIX в.). В 2 т. — М., 2003. — Т. 1. Аграрные отношения с древних времен до 1770-х годов. — С. 202, 203.)\n\nИз дел Первой ясачной комиссии известно, что на современной территории Сунтарского улуса в 1760-х гг. существовало девять наслегов (называемых в то время волостями): три Жарханских, два Бордонских, Кангаласский, Хоринский, Нахарский и Нерюктейский. (Башарин Г.П. История аграрных отношений в Якутии (XV—XVII — середина XIX в.). В 2 т. — М., 2003. — Т. 2. Аграрный кризис и аграрное движение в конце XVIII — первой трети XIX вв. — С. 477, 478.)',
+      doc: {
+        title: 'Изменение наименования и внешних границ Сунтарского улуса',
+        href: `/documents/geographer-historian/${encodeURIComponent('Изменение наименования и внешних границ Сунтарского улуса 1801-1993.pdf')}`,
+      },
       svgUrl: '/maps/external/1760.svg',
       territories: [
         {
@@ -314,49 +320,49 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FF9776',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#78C643',
+          color: '#D3888A',
           fragments: FRAGMENTS_1816['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B597BD',
+          color: '#D062BA',
           fragments: FRAGMENTS_1816['кангаласский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1816['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: FRAGMENTS_1816['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#E79FA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1816['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#B1A43F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1816['нахарский'],
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
-          color: '#CCEBFF',
+          color: '#628AD0',
           fragments: FRAGMENTS_1816['нерюктяйский'],
         },
       ],
@@ -371,49 +377,49 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FF9776',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#78C643',
+          color: '#D3888A',
           fragments: FRAGMENTS_1816['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B597BD',
+          color: '#D062BA',
           fragments: FRAGMENTS_1816['кангаласский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1816['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: FRAGMENTS_1816['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#E79FA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1816['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#B1A43F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1816['нахарский'],
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
-          color: '#CCEBFF',
+          color: '#628AD0',
           fragments: FRAGMENTS_1816['нерюктяйский'],
         },
       ],
@@ -428,49 +434,49 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FF9776',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#78C643',
+          color: '#D3888A',
           fragments: FRAGMENTS_1816['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B597BD',
+          color: '#D062BA',
           fragments: FRAGMENTS_1816['кангаласский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1816['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: FRAGMENTS_1816['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#E79FA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1816['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#B1A43F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1816['нахарский'],
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
-          color: '#CCEBFF',
+          color: '#628AD0',
           fragments: FRAGMENTS_1816['нерюктяйский'],
         },
       ],
@@ -487,31 +493,34 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'I Жарханский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1816['i-жарханский'],
+          info: {
+            summary: 'Князец Николай Попов (Мойне Нохчуков) жил на урочище Кубалах.',
+          },
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FF9776',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#78C643',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017', 'frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B597BD',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022', 'frag-023'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: [
             'frag-004',
             'frag-012',
@@ -526,28 +535,25 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#E79FA0',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
-          info: {
-            summary: 'Князец Николай Попов (Мойне Нохчуков) жил на урочище Кубалах.',
-          },
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#B1A43F',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
-          color: '#CCEBFF',
+          color: '#628AD0',
           fragments: ['frag-009', 'frag-011'],
         },
       ],
@@ -564,61 +570,61 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'I Жарханский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1832['i-жарханский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FF9776',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1832['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#78C643',
+          color: '#D3888A',
           fragments: FRAGMENTS_1832['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B597BD',
+          color: '#D062BA',
           fragments: FRAGMENTS_1832['кангаласский'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#FFDD75',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1832['кюкяйский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#99FFB8',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1832['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#E79FA0',
+          color: '#62D071',
           fragments: FRAGMENTS_1832['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#B1A43F',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1832['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#CCEBFF',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1832['нахарский'],
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
-          color: '#DDCCFF',
+          color: '#628AD0',
           fragments: FRAGMENTS_1832['нерюктяйский'],
         },
       ],
@@ -634,61 +640,61 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'I Жарханский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1832['i-жарханский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FF9776',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1832['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#78C643',
+          color: '#D3888A',
           fragments: FRAGMENTS_1832['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B597BD',
+          color: '#D062BA',
           fragments: FRAGMENTS_1832['кангаласский'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#FFDD75',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1832['кюкяйский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#99FFB8',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1832['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#E79FA0',
+          color: '#62D071',
           fragments: FRAGMENTS_1832['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#B1A43F',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1832['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#CCEBFF',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1832['нахарский'],
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
-          color: '#DDCCFF',
+          color: '#628AD0',
           fragments: FRAGMENTS_1832['нерюктяйский'],
         },
       ],
@@ -704,79 +710,79 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'Кугдарский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1835__37['i-жарханский'],
         },
         {
           id: 'i-жарханский-2',
           name: '3 Жарханский',
-          color: '#FF9776',
+          color: '#D06287',
           fragments: FRAGMENTS_1835__37['i-жарханский-2'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: FRAGMENTS_1835__37['тюбяйский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1835__37['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#FFDD75',
+          color: '#D3888A',
           fragments: FRAGMENTS_1835__37['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#99FFB8',
+          color: '#D062BA',
           fragments: FRAGMENTS_1835__37['кангаласский'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#E79FA0',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1835__37['кюкяйский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#B1A43F',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1835__37['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#CCEBFF',
+          color: '#62D071',
           fragments: FRAGMENTS_1835__37['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#DDCCFF',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1835__37['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#97AEBC',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1835__37['нахарский'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#C68958',
+          color: '#A5B540',
           fragments: FRAGMENTS_1835__37['i-нерюктяйский'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#6B9194',
+          color: '#B57640',
           fragments: FRAGMENTS_1835__37['торбоховский'],
           info: {
             summary:
@@ -796,79 +802,79 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'Кугдарский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1835__37['i-жарханский'],
         },
         {
           id: 'i-жарханский-2',
           name: '3 Жарханский',
-          color: '#FF9776',
+          color: '#D06287',
           fragments: FRAGMENTS_1835__37['i-жарханский-2'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: FRAGMENTS_1835__37['тюбяйский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1835__37['i-бордонский'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#FFDD75',
+          color: '#D3888A',
           fragments: FRAGMENTS_1835__37['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#99FFB8',
+          color: '#D062BA',
           fragments: FRAGMENTS_1835__37['кангаласский'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#E79FA0',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1835__37['кюкяйский'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#B1A43F',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1835__37['iii-жарханский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#CCEBFF',
+          color: '#62D071',
           fragments: FRAGMENTS_1835__37['ii-бордонский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#DDCCFF',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1835__37['ii-жарханский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#97AEBC',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1835__37['нахарский'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#C68958',
+          color: '#A5B540',
           fragments: FRAGMENTS_1835__37['i-нерюктяйский'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#6B9194',
+          color: '#B57640',
           fragments: FRAGMENTS_1835__37['торбоховский'],
         },
       ],
@@ -883,55 +889,55 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'Кугдарский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
           name: '3 Жарханский',
-          color: '#FF9776',
+          color: '#D06287',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-020', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#99FFB8',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017', 'frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#E79FA0',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#B1A43F',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#CCEBFF',
+          color: '#62D0BA',
           fragments: [
             'frag-004',
             'frag-012',
@@ -946,31 +952,31 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#DDCCFF',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#97AEBC',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#C68958',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#6B9194',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#9F9190',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -987,37 +993,37 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
           name: '3 Жарханский',
-          color: '#FF9776',
+          color: '#D06287',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
           info: {
             summary:
@@ -1027,25 +1033,25 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017', 'frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B1A43F',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#DDCCFF',
+          color: '#62D0BA',
           fragments: [
             'frag-004',
             'frag-012',
@@ -1060,31 +1066,31 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#97AEBC',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#C68958',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#6B9194',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#9F9190',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#ABBEC1',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -1101,61 +1107,61 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-жарханский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
           name: '3 Жарханский',
-          color: '#FF9776',
+          color: '#D06287',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017', 'frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B1A43F',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
-          color: '#DDCCFF',
+          color: '#62D0BA',
           fragments: [
             'frag-004',
             'frag-012',
@@ -1170,13 +1176,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#97AEBC',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#C68958',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-007', 'frag-024'],
           info: {
             summary:
@@ -1186,25 +1192,25 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#6B9194',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#9F9190',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#ABBEC1',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#956192',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -1252,73 +1258,73 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-003', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#78C643',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#FFDD75',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#99FFB8',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017', 'frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#E79FA0',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#B1A43F',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#CCEBFF',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровская',
           name: 'Ново-Александровская',
-          color: '#DDCCFF',
+          color: '#D06266',
           fragments: ['frag-013'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#97AEBC',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#C68958',
+          color: '#88D392',
           fragments: ['frag-034'],
           info: {
             summary: 'Первым старостой наслега избран Архип Федоров.',
@@ -1327,37 +1333,37 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#6B9194',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#9F9190',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#ABBEC1',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#956192',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#D4A5A5',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#8FBC8F',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -1374,115 +1380,115 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017', 'frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#B1A43F',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#DDCCFF',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровская',
           name: 'Ново-Александровская',
-          color: '#97AEBC',
+          color: '#D06266',
           fragments: ['frag-013'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#C68958',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#6B9194',
+          color: '#88D392',
           fragments: ['frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#9F9190',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#ABBEC1',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#956192',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#D4A5A5',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#8FBC8F',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#DAA520',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -1499,127 +1505,127 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-017'],
         },
         {
           id: 'кокоринский',
           name: 'Кокоринский',
-          color: '#B1A43F',
+          color: '#D9ABBA',
           fragments: ['frag-016'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#CCEBFF',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#DDCCFF',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#97AEBC',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#C68958',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровка',
           name: 'Ново-Александровка',
-          color: '#6B9194',
+          color: '#D06266',
           fragments: ['frag-013'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#9F9190',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#ABBEC1',
+          color: '#88D392',
           fragments: ['frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#956192',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#D4A5A5',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#8FBC8F',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#DAA520',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#5F9EA0',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#CD853F',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -1636,109 +1642,109 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-017'],
         },
         {
           id: 'кокоринский',
           name: 'Кокоринский',
-          color: '#B1A43F',
+          color: '#D9ABBA',
           fragments: ['frag-016'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#CCEBFF',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#DDCCFF',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#97AEBC',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#C68958',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровка',
           name: 'Ново-Александровка',
-          color: '#6B9194',
+          color: '#D06266',
           fragments: ['frag-013'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#9F9190',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#ABBEC1',
+          color: '#88D392',
           fragments: ['frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#956192',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#D4A5A5',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#8FBC8F',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
           info: {
             summary:
@@ -1748,25 +1754,25 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#DAA520',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#5F9EA0',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#CD853F',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#708090',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -1783,85 +1789,85 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-017'],
         },
         {
           id: 'кокоринский',
           name: 'Кокоринский',
-          color: '#B1A43F',
+          color: '#D9ABBA',
           fragments: ['frag-016'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#CCEBFF',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#DDCCFF',
+          color: '#D062BA',
           fragments: ['frag-018', 'frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#97AEBC',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
-          color: '#C68958',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#6B9194',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#9F9190',
+          color: '#88D392',
           fragments: ['frag-034'],
           info: {
             summary: 'Наслегом руководил Игнатий Семёнов (1910–1912 гг.).',
@@ -1870,43 +1876,43 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#ABBEC1',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#956192',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#D4A5A5',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#8FBC8F',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#DAA520',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#5F9EA0',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#CD853F',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -1923,91 +1929,91 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-017'],
         },
         {
           id: 'кокоринский',
           name: 'Кокоринский',
-          color: '#B1A43F',
+          color: '#D9ABBA',
           fragments: ['frag-016'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#CCEBFF',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#DDCCFF',
+          color: '#D062BA',
           fragments: ['frag-018'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#97AEBC',
+          color: '#D06266',
           fragments: ['frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#C68958',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
-          color: '#6B9194',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#9F9190',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#ABBEC1',
+          color: '#88D392',
           fragments: ['frag-034'],
           info: {
             summary: 'Наслегом руководил Фёдор Николаев (1913–1915 гг.).',
@@ -2016,43 +2022,43 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#956192',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#D4A5A5',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#8FBC8F',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#DAA520',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#5F9EA0',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#CD853F',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#708090',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -2069,139 +2075,139 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-017'],
         },
         {
           id: 'кокоринский',
           name: 'Кокоринский',
-          color: '#B1A43F',
+          color: '#D9ABBA',
           fragments: ['frag-016'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#CCEBFF',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#DDCCFF',
+          color: '#D062BA',
           fragments: ['frag-018'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#97AEBC',
+          color: '#D06266',
           fragments: ['frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#C68958',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
-          color: '#6B9194',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#9F9190',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#ABBEC1',
+          color: '#88D392',
           fragments: ['frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#956192',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#D4A5A5',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#8FBC8F',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#DAA520',
+          color: '#D388C4',
           fragments: ['frag-010'],
         },
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#5F9EA0',
+          color: '#B488D3',
           fragments: ['frag-008'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#CD853F',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#708090',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#BC8F8F',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -2218,43 +2224,43 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-027', 'frag-028', 'frag-030'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#99FFB8',
+          color: '#ABD9D0',
           fragments: ['frag-020'],
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
-          color: '#E79FA0',
+          color: '#88A3D3',
           fragments: ['frag-033'],
           info: {
             summary:
@@ -2264,103 +2270,103 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#B1A43F',
+          color: '#D3888A',
           fragments: ['frag-017'],
         },
         {
           id: 'кокоринский',
           name: 'Кокоринский',
-          color: '#CCEBFF',
+          color: '#D9ABBA',
           fragments: ['frag-016'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#DDCCFF',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#97AEBC',
+          color: '#D062BA',
           fragments: ['frag-018'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#C68958',
+          color: '#D06266',
           fragments: ['frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#6B9194',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
-          color: '#9F9190',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#ABBEC1',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#956192',
+          color: '#88D392',
           fragments: ['frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#D4A5A5',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#8FBC8F',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#DAA520',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#5F9EA0',
+          color: '#D388C4',
           fragments: ['frag-010'],
         },
         {
           id: 'меитский',
           name: 'Меитский',
-          color: '#CD853F',
+          color: '#B488D3',
           fragments: ['frag-008'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#708090',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#BC8F8F',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#4682B4',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -2377,55 +2383,55 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#FFDD75',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: ['frag-028'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#E79FA0',
+          color: '#B0BC62',
           fragments: ['frag-027'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#B1A43F',
+          color: '#ABD9D0',
           fragments: ['frag-020'],
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
-          color: '#CCEBFF',
+          color: '#88A3D3',
           fragments: ['frag-033'],
           info: {
             summary:
@@ -2435,55 +2441,55 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#DDCCFF',
+          color: '#D3888A',
           fragments: ['frag-017'],
         },
         {
           id: 'кокоринский',
           name: 'Кокоринский',
-          color: '#97AEBC',
+          color: '#D9ABBA',
           fragments: ['frag-016'],
         },
         {
           id: 'омот-омотский',
           name: 'Омот-Омотский',
-          color: '#C68958',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#6B9194',
+          color: '#D062BA',
           fragments: ['frag-018'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#9F9190',
+          color: '#D06266',
           fragments: ['frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#ABBEC1',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
-          color: '#956192',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#D4A5A5',
+          color: '#D06287',
           fragments: ['frag-012'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#8FBC8F',
+          color: '#88D392',
           fragments: ['frag-034'],
           info: {
             summary:
@@ -2493,49 +2499,49 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#DAA520',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#5F9EA0',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#CD853F',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#708090',
+          color: '#D388C4',
           fragments: ['frag-010'],
         },
         {
           id: 'нижне-меитский',
           name: 'Нижне-Меитский',
-          color: '#BC8F8F',
+          color: '#B488D3',
           fragments: ['frag-008'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#4682B4',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#DDA0DD',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#F5F09A',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -2552,151 +2558,151 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#FFDD75',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: ['frag-028'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#E79FA0',
+          color: '#B0BC62',
           fragments: ['frag-027'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#B1A43F',
+          color: '#ABD9D0',
           fragments: ['frag-020'],
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
-          color: '#CCEBFF',
+          color: '#88A3D3',
           fragments: ['frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#DDCCFF',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#97AEBC',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#C68958',
+          color: '#D062BA',
           fragments: ['frag-018'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#6B9194',
+          color: '#D06266',
           fragments: ['frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#9F9190',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#ABBEC1',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#956192',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#D4A5A5',
+          color: '#88D392',
           fragments: ['frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#8FBC8F',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#DAA520',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#5F9EA0',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#CD853F',
+          color: '#D388C4',
           fragments: ['frag-010'],
         },
         {
           id: 'нижне-меитский',
           name: 'Нижне-Меитский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: ['frag-008'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#BC8F8F',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#DDA0DD',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -2713,151 +2719,151 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: ['frag-021'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#FFDD75',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: ['frag-028'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#E79FA0',
+          color: '#B0BC62',
           fragments: ['frag-027'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#B1A43F',
+          color: '#ABD9D0',
           fragments: ['frag-020'],
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
-          color: '#CCEBFF',
+          color: '#88A3D3',
           fragments: ['frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#DDCCFF',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#97AEBC',
+          color: '#A262D0',
           fragments: ['frag-019'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#C68958',
+          color: '#D062BA',
           fragments: ['frag-018'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#6B9194',
+          color: '#D06266',
           fragments: ['frag-022'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#9F9190',
+          color: '#D9BFAB',
           fragments: ['frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#ABBEC1',
+          color: '#62D0BA',
           fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#956192',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#D4A5A5',
+          color: '#88D392',
           fragments: ['frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#8FBC8F',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#DAA520',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#5F9EA0',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#CD853F',
+          color: '#D388C4',
           fragments: ['frag-010'],
         },
         {
           id: 'матчагинский',
           name: 'Матчагинский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: ['frag-008'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#BC8F8F',
+          color: '#C6ABD9',
           fragments: ['frag-005'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: ['frag-009'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#DDA0DD',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -2891,151 +2897,151 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1930['бутукайский'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: FRAGMENTS_1930['тюбяй-жарханский'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: FRAGMENTS_1930['тюбяйский'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: FRAGMENTS_1930['ii-нерюктяйский'],
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#FFDD75',
+          color: '#BC8C62',
           fragments: FRAGMENTS_1930['чакырский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1930['i-бордонский'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#E79FA0',
+          color: '#B0BC62',
           fragments: FRAGMENTS_1930['эльгяйский'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#B1A43F',
+          color: '#ABD9D0',
           fragments: FRAGMENTS_1930['iii-бордонский'],
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
-          color: '#CCEBFF',
+          color: '#88A3D3',
           fragments: FRAGMENTS_1930['чуукаар'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#DDCCFF',
+          color: '#D3888A',
           fragments: FRAGMENTS_1930['хоринский'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#97AEBC',
+          color: '#A262D0',
           fragments: FRAGMENTS_1930['омотский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#C68958',
+          color: '#D062BA',
           fragments: FRAGMENTS_1930['кангаласский'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#6B9194',
+          color: '#D06266',
           fragments: FRAGMENTS_1930['мочусинский'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#9F9190',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1930['кюкяйский'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#ABBEC1',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1930['сунтарский'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#956192',
+          color: '#D06287',
           fragments: FRAGMENTS_1930['хаданский'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#D4A5A5',
+          color: '#88D392',
           fragments: FRAGMENTS_1930['бакамдинский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#8FBC8F',
+          color: '#62D071',
           fragments: FRAGMENTS_1930['ii-бордонский'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#DAA520',
+          color: '#ABD9B1',
           fragments: FRAGMENTS_1930['арылахский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#5F9EA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1930['ii-жарханский'],
         },
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#CD853F',
+          color: '#D388C4',
           fragments: FRAGMENTS_1930['верхне-меитский'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: FRAGMENTS_1930['вилючанский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#BC8F8F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1930['нахарский'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: FRAGMENTS_1930['i-нерюктяйский'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#DDA0DD',
+          color: '#B57640',
           fragments: FRAGMENTS_1930['торбоховский'],
         },
       ],
@@ -3052,133 +3058,133 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1930['бутукайский'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: FRAGMENTS_1930['тюбяй-жарханский'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#78C643',
+          color: '#628AD0',
           fragments: FRAGMENTS_1930['тюбяйский'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#B597BD',
+          color: '#B9C186',
           fragments: FRAGMENTS_1930['ii-нерюктяйский'],
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#FFDD75',
+          color: '#BC8C62',
           fragments: FRAGMENTS_1930['чакырский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1930['i-бордонский'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#E79FA0',
+          color: '#B0BC62',
           fragments: FRAGMENTS_1930['эльгяйский'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#B1A43F',
+          color: '#ABD9D0',
           fragments: FRAGMENTS_1930['iii-бордонский'],
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
-          color: '#CCEBFF',
+          color: '#88A3D3',
           fragments: FRAGMENTS_1930['чуукаар'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#DDCCFF',
+          color: '#D3888A',
           fragments: FRAGMENTS_1930['хоринский'],
         },
         {
           id: 'омотский',
           name: 'Омотский',
-          color: '#97AEBC',
+          color: '#A262D0',
           fragments: FRAGMENTS_1930['омотский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#C68958',
+          color: '#D062BA',
           fragments: FRAGMENTS_1930['кангаласский'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#6B9194',
+          color: '#D06266',
           fragments: FRAGMENTS_1930['мочусинский'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#9F9190',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1930['кюкяйский'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#ABBEC1',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1930['сунтарский'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#956192',
+          color: '#D06287',
           fragments: FRAGMENTS_1930['хаданский'],
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
-          color: '#D4A5A5',
+          color: '#88D392',
           fragments: FRAGMENTS_1930['бакамдинский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#8FBC8F',
+          color: '#62D071',
           fragments: FRAGMENTS_1930['ii-бордонский'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#DAA520',
+          color: '#ABD9B1',
           fragments: FRAGMENTS_1930['арылахский'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#5F9EA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1930['ii-жарханский'],
         },
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#CD853F',
+          color: '#D388C4',
           fragments: FRAGMENTS_1930['верхне-меитский'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: FRAGMENTS_1930['вилючанский'],
           info: {
             summary:
@@ -3188,19 +3194,19 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#BC8F8F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1930['нахарский'],
         },
         {
           id: 'i-нерюктяйский',
           name: 'I Нерюктяйский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: FRAGMENTS_1930['i-нерюктяйский'],
         },
         {
           id: 'торбоховский',
           name: 'Торбоховский',
-          color: '#DDA0DD',
+          color: '#B57640',
           fragments: FRAGMENTS_1930['торбоховский'],
         },
       ],
@@ -3217,19 +3223,19 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1934['бутукайский'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: FRAGMENTS_1934['тюбяй-жарханский'],
         },
         {
           id: 'милякинкий',
           name: 'Милякинкий',
-          color: '#78C643',
+          color: '#B0BC62',
           fragments: FRAGMENTS_1934['милякинкий'],
           info: {
             summary:
@@ -3239,7 +3245,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#B597BD',
+          color: '#628AD0',
           fragments: FRAGMENTS_1934['тюбяйский'],
           info: {
             summary:
@@ -3249,13 +3255,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#FFDD75',
+          color: '#B9C186',
           fragments: FRAGMENTS_1934['ii-нерюктяйский'],
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#99FFB8',
+          color: '#BC8C62',
           fragments: FRAGMENTS_1934['чакырский'],
           info: {
             summary:
@@ -3265,61 +3271,61 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#E79FA0',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1934['i-бордонский'],
         },
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#B1A43F',
+          color: '#ABD9D0',
           fragments: FRAGMENTS_1934['iii-бордонский'],
         },
         {
           id: 'разделен-между-ii-жарханским-арылахским-и-тойбохойским',
           name: 'Разделен Между II Жарханским, Арылахским И Тойбохойским',
-          color: '#CCEBFF',
+          color: '#88A3D3',
           fragments: FRAGMENTS_1934['разделен-между-ii-жарханским-арылахским-и-тойбохойским'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#DDCCFF',
+          color: '#D3888A',
           fragments: FRAGMENTS_1934['хоринский'],
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#97AEBC',
+          color: '#D062BA',
           fragments: FRAGMENTS_1934['кангаласский'],
         },
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#C68958',
+          color: '#D06266',
           fragments: FRAGMENTS_1934['мочусинский'],
         },
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#6B9194',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1934['кюкяйский'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#9F9190',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1934['сунтарский'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#ABBEC1',
+          color: '#D06287',
           fragments: FRAGMENTS_1934['хаданский'],
         },
         {
           id: 'илимнирский',
           name: 'Илимнирский',
-          color: '#956192',
+          color: '#D9ABBA',
           fragments: FRAGMENTS_1934['илимнирский'],
           info: {
             summary:
@@ -3329,26 +3335,26 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'разделен-между-нахаринским-куокунинским-тойбохойским-и-арылахским',
           name: 'Разделен Между Нахаринским, Куокунинским, Тойбохойским И Арылахским',
-          color: '#D4A5A5',
+          color: '#88D392',
           fragments:
             FRAGMENTS_1934['разделен-между-нахаринским-куокунинским-тойбохойским-и-арылахским'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#8FBC8F',
+          color: '#62D071',
           fragments: FRAGMENTS_1934['ii-бордонский'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#DAA520',
+          color: '#ABD9B1',
           fragments: FRAGMENTS_1934['арылахский'],
         },
         {
           id: 'аллагинский',
           name: 'Аллагинский',
-          color: '#D8BFD8',
+          color: '#A262D0',
           fragments: FRAGMENTS_1934['аллагинский'],
           info: {
             summary:
@@ -3358,7 +3364,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#5F9EA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1934['ii-жарханский'],
           info: {
             summary:
@@ -3368,25 +3374,25 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#CD853F',
+          color: '#D388C4',
           fragments: FRAGMENTS_1934['верхне-меитский'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: FRAGMENTS_1934['вилючанский'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#BC8F8F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1934['нахарский'],
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: FRAGMENTS_1934['куокунинский'],
           info: {
             summary:
@@ -3396,7 +3402,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#DDA0DD',
+          color: '#B57640',
           fragments: FRAGMENTS_1934['тойбохойский'],
           info: {
             summary:
@@ -3417,13 +3423,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бутукайский',
           name: 'Бутукайский',
-          color: '#7696FF',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1934['бутукайский'],
         },
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#FF9776',
+          color: '#ABBCD9',
           fragments: FRAGMENTS_1934['тюбяй-жарханский'],
           info: {
             summary:
@@ -3433,7 +3439,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'милякинкий',
           name: 'Милякинкий',
-          color: '#78C643',
+          color: '#B0BC62',
           fragments: FRAGMENTS_1934['милякинкий'],
           info: {
             summary:
@@ -3443,13 +3449,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#B597BD',
+          color: '#628AD0',
           fragments: FRAGMENTS_1934['тюбяйский'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
-          color: '#FFDD75',
+          color: '#B9C186',
           fragments: FRAGMENTS_1934['ii-нерюктяйский'],
           info: {
             summary:
@@ -3459,7 +3465,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#99FFB8',
+          color: '#BC8C62',
           fragments: FRAGMENTS_1934['чакырский'],
           info: {
             summary:
@@ -3469,7 +3475,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
-          color: '#E79FA0',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1934['i-бордонский'],
           info: {
             summary:
@@ -3479,7 +3485,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'iii-бордонский',
           name: 'III Бордонский',
-          color: '#B1A43F',
+          color: '#ABD9D0',
           fragments: FRAGMENTS_1934['iii-бордонский'],
           info: {
             summary:
@@ -3489,13 +3495,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'разделен-между-ii-жарханским-арылахским-и-тойбохойским',
           name: 'Разделен Между II Жарханским, Арылахским И Тойбохойским',
-          color: '#CCEBFF',
+          color: '#88A3D3',
           fragments: FRAGMENTS_1934['разделен-между-ii-жарханским-арылахским-и-тойбохойским'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#DDCCFF',
+          color: '#D3888A',
           fragments: FRAGMENTS_1934['хоринский'],
           info: {
             summary:
@@ -3505,7 +3511,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кангаласский',
           name: 'Кангаласский',
-          color: '#97AEBC',
+          color: '#D062BA',
           fragments: FRAGMENTS_1934['кангаласский'],
           info: {
             summary:
@@ -3515,7 +3521,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'мочусинский',
           name: 'Мочусинский',
-          color: '#C68958',
+          color: '#D06266',
           fragments: FRAGMENTS_1934['мочусинский'],
           info: {
             summary:
@@ -3525,7 +3531,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#6B9194',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1934['кюкяйский'],
           info: {
             summary:
@@ -3535,7 +3541,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#9F9190',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1934['сунтарский'],
           info: {
             summary:
@@ -3545,7 +3551,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#ABBEC1',
+          color: '#D06287',
           fragments: FRAGMENTS_1934['хаданский'],
           info: {
             summary:
@@ -3555,7 +3561,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'илимнирский',
           name: 'Илимнирский',
-          color: '#956192',
+          color: '#D9ABBA',
           fragments: FRAGMENTS_1934['илимнирский'],
           info: {
             summary:
@@ -3565,14 +3571,14 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'разделен-между-нахаринским-куокунинским-тойбохойским-и-арылахским',
           name: 'Разделен Между Нахаринским, Куокунинским, Тойбохойским И Арылахским',
-          color: '#D4A5A5',
+          color: '#88D392',
           fragments:
             FRAGMENTS_1934['разделен-между-нахаринским-куокунинским-тойбохойским-и-арылахским'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#8FBC8F',
+          color: '#62D071',
           fragments: FRAGMENTS_1934['ii-бордонский'],
           info: {
             summary:
@@ -3582,7 +3588,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#DAA520',
+          color: '#ABD9B1',
           fragments: FRAGMENTS_1934['арылахский'],
           info: {
             summary:
@@ -3592,7 +3598,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'аллагинский',
           name: 'Аллагинский',
-          color: '#D8BFD8',
+          color: '#A262D0',
           fragments: FRAGMENTS_1934['аллагинский'],
           info: {
             summary:
@@ -3602,7 +3608,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#5F9EA0',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1934['ii-жарханский'],
           info: {
             summary:
@@ -3612,13 +3618,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'верхне-меитский',
           name: 'Верхне-Меитский',
-          color: '#CD853F',
+          color: '#D388C4',
           fragments: FRAGMENTS_1934['верхне-меитский'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: FRAGMENTS_1934['вилючанский'],
           info: {
             summary:
@@ -3628,7 +3634,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'нахарский',
           name: 'Нахарский',
-          color: '#BC8F8F',
+          color: '#C6ABD9',
           fragments: FRAGMENTS_1934['нахарский'],
           info: {
             summary:
@@ -3638,7 +3644,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: FRAGMENTS_1934['куокунинский'],
           info: {
             summary:
@@ -3648,7 +3654,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#DDA0DD',
+          color: '#B57640',
           fragments: FRAGMENTS_1934['тойбохойский'],
           info: {
             summary:
@@ -3669,7 +3675,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-003', 'frag-021'],
           info: {
             summary:
@@ -3679,19 +3685,19 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-002', 'frag-026', 'frag-025'],
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
-          color: '#78C643',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#B597BD',
+          color: '#B0BC62',
           fragments: ['frag-016', 'frag-017', 'frag-020', 'frag-027', 'frag-028', 'frag-033'],
           info: {
             summary:
@@ -3701,7 +3707,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
           info: {
             summary:
@@ -3711,19 +3717,19 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#99FFB8',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#E79FA0',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#B1A43F',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
           info: {
             summary:
@@ -3733,13 +3739,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-004', 'frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#DDCCFF',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
           info: {
             summary:
@@ -3749,13 +3755,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#97AEBC',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#C68958',
+          color: '#62B5D0',
           fragments: ['frag-005', 'frag-009'],
           info: {
             summary:
@@ -3765,7 +3771,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#6B9194',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -3782,13 +3788,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: FRAGMENTS_1956['шеинский'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#FF9776',
+          color: '#BC8C62',
           fragments: FRAGMENTS_1956['кюндяинский'],
           info: {
             summary:
@@ -3798,61 +3804,61 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#78C643',
+          color: '#B0BC62',
           fragments: FRAGMENTS_1956['эльгяйский'],
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1956['кутанинский'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1956['сунтарский'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#99FFB8',
+          color: '#D06287',
           fragments: FRAGMENTS_1956['хаданский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#E79FA0',
+          color: '#62D071',
           fragments: FRAGMENTS_1956['ii-бордонский'],
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#B1A43F',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#CCEBFF',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1956['ii-жарханский'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#DDCCFF',
+          color: '#B488D3',
           fragments: FRAGMENTS_1956['вилючанский'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#97AEBC',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1956['крестяхский'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#C68958',
+          color: '#B57640',
           fragments: FRAGMENTS_1956['тойбохойский'],
         },
       ],
@@ -3869,73 +3875,73 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: FRAGMENTS_1956['шеинский'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#FF9776',
+          color: '#BC8C62',
           fragments: FRAGMENTS_1956['кюндяинский'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#78C643',
+          color: '#B0BC62',
           fragments: FRAGMENTS_1956['эльгяйский'],
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1956['кутанинский'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1956['сунтарский'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#99FFB8',
+          color: '#D06287',
           fragments: FRAGMENTS_1956['хаданский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#E79FA0',
+          color: '#62D071',
           fragments: FRAGMENTS_1956['ii-бордонский'],
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#B1A43F',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#CCEBFF',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1956['ii-жарханский'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#DDCCFF',
+          color: '#B488D3',
           fragments: FRAGMENTS_1956['вилючанский'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#97AEBC',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1956['крестяхский'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#C68958',
+          color: '#B57640',
           fragments: FRAGMENTS_1956['тойбохойский'],
         },
       ],
@@ -3971,43 +3977,43 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: FRAGMENTS_1956['шеинский'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#FF9776',
+          color: '#BC8C62',
           fragments: FRAGMENTS_1956['кюндяинский'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#78C643',
+          color: '#B0BC62',
           fragments: FRAGMENTS_1956['эльгяйский'],
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: FRAGMENTS_1956['кутанинский'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: FRAGMENTS_1956['сунтарский'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#99FFB8',
+          color: '#D06287',
           fragments: FRAGMENTS_1956['хаданский'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#E79FA0',
+          color: '#62D071',
           fragments: FRAGMENTS_1956['ii-бордонский'],
           info: {
             summary:
@@ -4017,13 +4023,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#B1A43F',
+          color: '#D9BFAB',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#CCEBFF',
+          color: '#6B62D0',
           fragments: FRAGMENTS_1956['ii-жарханский'],
           info: {
             summary:
@@ -4033,19 +4039,19 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#DDCCFF',
+          color: '#B488D3',
           fragments: FRAGMENTS_1956['вилючанский'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#97AEBC',
+          color: '#62B5D0',
           fragments: FRAGMENTS_1956['крестяхский'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#C68958',
+          color: '#B57640',
           fragments: FRAGMENTS_1956['тойбохойский'],
         },
       ],
@@ -4081,67 +4087,67 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#FF9776',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#78C643',
+          color: '#B0BC62',
           fragments: ['frag-016', 'frag-017', 'frag-020', 'frag-027', 'frag-028', 'frag-033'],
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#99FFB8',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#E79FA0',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#B1A43F',
+          color: '#D9BFAB',
           fragments: ['frag-004', 'frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
-          color: '#CCEBFF',
+          color: '#6B62D0',
           fragments: ['frag-001', 'frag-024'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#DDCCFF',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#97AEBC',
+          color: '#A5B540',
           fragments: ['frag-005'],
           info: {
             summary:
@@ -4151,13 +4157,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#C68958',
+          color: '#62B5D0',
           fragments: ['frag-009'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#6B9194',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -4174,61 +4180,61 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#FF9776',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#78C643',
+          color: '#B0BC62',
           fragments: ['frag-016', 'frag-017', 'frag-020', 'frag-027', 'frag-028', 'frag-033'],
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B597BD',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#FFDD75',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#99FFB8',
+          color: '#6B62D0',
           fragments: ['frag-029'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#E79FA0',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#B1A43F',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-004', 'frag-007'],
         },
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#DDCCFF',
+          color: '#D06266',
           fragments: ['frag-001'],
           info: {
             summary: '(30 августа) от Жарханского наслега отделился Мар-Кюельский наслег.',
@@ -4237,7 +4243,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#97AEBC',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
           info: {
             summary:
@@ -4247,25 +4253,25 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#C68958',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#6B9194',
+          color: '#A5B540',
           fragments: ['frag-005'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#9F9190',
+          color: '#62B5D0',
           fragments: ['frag-009'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#ABBEC1',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -4282,67 +4288,67 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-002', 'frag-003', 'frag-021'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#78C643',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#B597BD',
+          color: '#B0BC62',
           fragments: ['frag-016', 'frag-017', 'frag-020', 'frag-027', 'frag-028', 'frag-033'],
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#FFDD75',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#99FFB8',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#E79FA0',
+          color: '#6B62D0',
           fragments: ['frag-029'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#B1A43F',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#CCEBFF',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#DDCCFF',
+          color: '#D9BFAB',
           fragments: ['frag-004', 'frag-007'],
         },
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#97AEBC',
+          color: '#D06266',
           fragments: ['frag-001'],
           info: {
             summary:
@@ -4352,31 +4358,31 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#C68958',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#6B9194',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#9F9190',
+          color: '#A5B540',
           fragments: ['frag-005'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#ABBEC1',
+          color: '#62B5D0',
           fragments: ['frag-009'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#956192',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -4393,31 +4399,31 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-002', 'frag-003', 'frag-021'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#78C643',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#B597BD',
+          color: '#B0BC62',
           fragments: ['frag-020', 'frag-027', 'frag-028', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#FFDD75',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary:
@@ -4427,73 +4433,73 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#E79FA0',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#B1A43F',
+          color: '#6B62D0',
           fragments: ['frag-029'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#CCEBFF',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#DDCCFF',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
           name: 'Арылахский',
-          color: '#97AEBC',
+          color: '#D9BFAB',
           fragments: ['frag-004', 'frag-007'],
         },
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#C68958',
+          color: '#D06266',
           fragments: ['frag-001'],
         },
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#6B9194',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#9F9190',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#ABBEC1',
+          color: '#A5B540',
           fragments: ['frag-005'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#956192',
+          color: '#62B5D0',
           fragments: ['frag-009'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#D4A5A5',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -4510,73 +4516,73 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-002', 'frag-003', 'frag-021'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#78C643',
+          color: '#BC8C62',
           fragments: ['frag-030'],
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#B597BD',
+          color: '#B0BC62',
           fragments: ['frag-020', 'frag-027', 'frag-028', 'frag-033'],
         },
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#FFDD75',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#E79FA0',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#B1A43F',
+          color: '#6B62D0',
           fragments: ['frag-029'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#CCEBFF',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#DDCCFF',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#97AEBC',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
         },
         {
           id: 'аллагинский',
           name: 'Аллагинский',
-          color: '#C68958',
+          color: '#A262D0',
           fragments: ['frag-004'],
           info: {
             summary:
@@ -4586,37 +4592,37 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#6B9194',
+          color: '#D06266',
           fragments: ['frag-001'],
         },
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#9F9190',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#ABBEC1',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#956192',
+          color: '#A5B540',
           fragments: ['frag-005'],
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#D4A5A5',
+          color: '#62B5D0',
           fragments: ['frag-009'],
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#8FBC8F',
+          color: '#B57640',
           fragments: ['frag-011'],
         },
       ],
@@ -4633,7 +4639,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-002', 'frag-003', 'frag-021'],
           info: {
             summary:
@@ -4643,13 +4649,13 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#78C643',
+          color: '#BC8C62',
           fragments: ['frag-030'],
           info: {
             summary:
@@ -4659,7 +4665,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#B597BD',
+          color: '#B0BC62',
           fragments: ['frag-020', 'frag-027', 'frag-028', 'frag-033'],
           info: {
             summary:
@@ -4669,7 +4675,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#FFDD75',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary:
@@ -4679,7 +4685,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#99FFB8',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
           info: {
             summary:
@@ -4689,7 +4695,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#E79FA0',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-032'],
           info: {
             summary:
@@ -4699,7 +4705,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'туойдахский',
           name: 'Туойдахский',
-          color: '#B1A43F',
+          color: '#88D392',
           fragments: ['frag-031'],
           info: {
             summary:
@@ -4709,7 +4715,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#CCEBFF',
+          color: '#6B62D0',
           fragments: ['frag-029'],
           info: {
             summary:
@@ -4719,7 +4725,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#DDCCFF',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
           info: {
             summary:
@@ -4729,7 +4735,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
-          color: '#97AEBC',
+          color: '#62D071',
           fragments: ['frag-006', 'frag-014'],
           info: {
             summary:
@@ -4739,7 +4745,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#C68958',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
           info: {
             summary:
@@ -4749,7 +4755,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'аллагинский',
           name: 'Аллагинский',
-          color: '#6B9194',
+          color: '#A262D0',
           fragments: ['frag-004'],
           info: {
             summary:
@@ -4759,7 +4765,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#9F9190',
+          color: '#D06266',
           fragments: ['frag-001'],
           info: {
             summary:
@@ -4769,7 +4775,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#ABBEC1',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
           info: {
             summary:
@@ -4779,7 +4785,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#956192',
+          color: '#B488D3',
           fragments: ['frag-008', 'frag-010'],
           info: {
             summary:
@@ -4789,7 +4795,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#D4A5A5',
+          color: '#A5B540',
           fragments: ['frag-005'],
           info: {
             summary:
@@ -4799,7 +4805,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#8FBC8F',
+          color: '#62B5D0',
           fragments: ['frag-009'],
           info: {
             summary:
@@ -4809,7 +4815,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#DAA520',
+          color: '#B57640',
           fragments: ['frag-011'],
           info: {
             summary:
@@ -4849,7 +4855,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-021'],
           info: {
             summary: 'Организована Администрация Шеинского наслега (закон от 11 ноября 1991 г.).',
@@ -4858,7 +4864,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-026', 'frag-025'],
           info: {
             summary:
@@ -4868,7 +4874,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#78C643',
+          color: '#ABBCD9',
           fragments: ['frag-002', 'frag-003'],
           info: {
             summary:
@@ -4878,7 +4884,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#B597BD',
+          color: '#BC8C62',
           fragments: ['frag-030'],
           info: {
             summary:
@@ -4888,7 +4894,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#FFDD75',
+          color: '#B0BC62',
           fragments: ['frag-027', 'frag-028'],
           info: {
             summary: 'Организована Администрация Эльгяйского наслега (закон от 11 ноября 1991 г.).',
@@ -4897,7 +4903,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'толонский',
           name: 'Толонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: ['frag-020', 'frag-033'],
           info: {
             summary:
@@ -4907,7 +4913,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary: 'Организована Администрация Хоринского наслега (закон от 11 ноября 1991 г.).',
@@ -4916,7 +4922,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B1A43F',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019'],
           info: {
             summary:
@@ -4926,7 +4932,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-022', 'frag-023'],
           info: {
             summary:
@@ -4936,7 +4942,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#DDCCFF',
+          color: '#62D0BA',
           fragments: ['frag-015', 'frag-032'],
           info: {
             summary: 'Организована Администрация Сунтарского наслега (закон от 11 ноября 1991 г.).',
@@ -4945,7 +4951,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'туойдахский',
           name: 'Туойдахский',
-          color: '#97AEBC',
+          color: '#88D392',
           fragments: ['frag-031'],
           info: {
             summary: 'Организована Администрация наслега (закон от 11 ноября 1991 г.).',
@@ -4954,7 +4960,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#C68958',
+          color: '#6B62D0',
           fragments: ['frag-029'],
           info: {
             summary:
@@ -4964,7 +4970,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#6B9194',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013'],
           info: {
             summary: 'Организована Администрация Хаданского наслега (закон от 11 ноября 1991 г.).',
@@ -4973,7 +4979,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'илимнирский',
           name: 'Илимнирский',
-          color: '#9F9190',
+          color: '#D9ABBA',
           fragments: ['frag-034'],
           info: {
             summary:
@@ -4983,7 +4989,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бордонский',
           name: 'Бордонский',
-          color: '#ABBEC1',
+          color: '#ABD9D0',
           fragments: ['frag-014'],
           info: {
             summary: 'Организована Администрация Бордонского наслега (закон от 11 ноября 1991 г.).',
@@ -4992,7 +4998,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тенкинский',
           name: 'Тенкинский',
-          color: '#956192',
+          color: '#B9C186',
           fragments: ['frag-006'],
           info: {
             summary:
@@ -5002,7 +5008,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#D4A5A5',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
           info: {
             summary: 'Организована Администрация Арылахского наслега (закон от 11 ноября 1991 г.).',
@@ -5011,7 +5017,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'аллагинский',
           name: 'Аллагинский',
-          color: '#8FBC8F',
+          color: '#A262D0',
           fragments: ['frag-004'],
           info: {
             summary:
@@ -5021,7 +5027,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#DAA520',
+          color: '#D06266',
           fragments: ['frag-001'],
           info: {
             summary: 'Организована Администрация Жарханского наслега (закон от 11 ноября 1991 г.).',
@@ -5030,7 +5036,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#5F9EA0',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
           info: {
             summary:
@@ -5040,7 +5046,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#CD853F',
+          color: '#B488D3',
           fragments: ['frag-010'],
           info: {
             summary:
@@ -5050,7 +5056,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'нахаринский',
           name: 'Нахаринский',
-          color: '#708090',
+          color: '#D388C4',
           fragments: ['frag-008'],
           info: {
             summary:
@@ -5060,7 +5066,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#BC8F8F',
+          color: '#A5B540',
           fragments: ['frag-005'],
           info: {
             summary:
@@ -5070,7 +5076,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#4682B4',
+          color: '#62B5D0',
           fragments: ['frag-009'],
           info: {
             summary:
@@ -5080,7 +5086,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#DDA0DD',
+          color: '#B57640',
           fragments: ['frag-011'],
           info: {
             summary:
@@ -5101,7 +5107,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-021'],
           info: {
             summary:
@@ -5111,7 +5117,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-026', 'frag-025'],
           info: {
             summary:
@@ -5121,7 +5127,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#78C643',
+          color: '#ABBCD9',
           fragments: ['frag-002', 'frag-003'],
           info: {
             summary:
@@ -5131,7 +5137,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#B597BD',
+          color: '#BC8C62',
           fragments: ['frag-030'],
           info: {
             summary:
@@ -5141,7 +5147,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#FFDD75',
+          color: '#B0BC62',
           fragments: ['frag-027', 'frag-028'],
           info: {
             summary:
@@ -5151,7 +5157,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'толонский',
           name: 'Толонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: ['frag-020', 'frag-033'],
           info: {
             summary:
@@ -5161,7 +5167,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хоринский',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary:
@@ -5171,7 +5177,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B1A43F',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019'],
           info: {
             summary:
@@ -5181,7 +5187,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кюкяйский',
           name: 'Кюкяйский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-022', 'frag-023'],
           info: {
             summary:
@@ -5191,7 +5197,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#DDCCFF',
+          color: '#62D0BA',
           fragments: ['frag-032'],
           info: {
             summary:
@@ -5201,7 +5207,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'устьинский',
           name: 'Устьинский',
-          color: '#97AEBC',
+          color: '#88A3D3',
           fragments: ['frag-015'],
           info: {
             summary:
@@ -5211,7 +5217,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'туойдахский',
           name: 'Туойдахский',
-          color: '#C68958',
+          color: '#88D392',
           fragments: ['frag-031'],
           info: {
             summary:
@@ -5221,7 +5227,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#6B9194',
+          color: '#6B62D0',
           fragments: ['frag-029'],
           info: {
             summary:
@@ -5231,7 +5237,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#9F9190',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013'],
           info: {
             summary:
@@ -5241,7 +5247,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'илимнирский',
           name: 'Илимнирский',
-          color: '#ABBEC1',
+          color: '#D9ABBA',
           fragments: ['frag-034'],
           info: {
             summary:
@@ -5251,7 +5257,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бордонский',
           name: 'Бордонский',
-          color: '#956192',
+          color: '#ABD9D0',
           fragments: ['frag-014'],
           info: {
             summary:
@@ -5261,7 +5267,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тенкинский',
           name: 'Тенкинский',
-          color: '#D4A5A5',
+          color: '#B9C186',
           fragments: ['frag-006'],
           info: {
             summary:
@@ -5271,7 +5277,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#8FBC8F',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
           info: {
             summary:
@@ -5281,7 +5287,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'аллагинский',
           name: 'Аллагинский',
-          color: '#DAA520',
+          color: '#A262D0',
           fragments: ['frag-004'],
           info: {
             summary:
@@ -5291,7 +5297,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#5F9EA0',
+          color: '#D06266',
           fragments: ['frag-001'],
           info: {
             summary:
@@ -5301,7 +5307,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#CD853F',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
           info: {
             summary:
@@ -5311,7 +5317,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: ['frag-010'],
           info: {
             summary:
@@ -5321,7 +5327,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'нахаринский',
           name: 'Нахаринский',
-          color: '#BC8F8F',
+          color: '#D388C4',
           fragments: ['frag-008'],
           info: {
             summary:
@@ -5331,7 +5337,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: ['frag-005'],
           info: {
             summary:
@@ -5341,7 +5347,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#DDA0DD',
+          color: '#62B5D0',
           fragments: ['frag-009'],
           info: {
             summary:
@@ -5351,7 +5357,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#F5F09A',
+          color: '#B57640',
           fragments: ['frag-011'],
           info: {
             summary:
@@ -5391,7 +5397,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'шеинский-с-шея',
           name: 'Шеинский',
-          color: '#7696FF',
+          color: '#D062BA',
           fragments: ['frag-021'],
           info: {
             summary:
@@ -5401,7 +5407,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяйский-стюбяй',
           name: 'Тюбяйский',
-          color: '#FF9776',
+          color: '#628AD0',
           fragments: ['frag-026', 'frag-025'],
           info: {
             summary:
@@ -5411,7 +5417,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
-          color: '#78C643',
+          color: '#ABBCD9',
           fragments: ['frag-002', 'frag-003'],
           info: {
             summary:
@@ -5421,7 +5427,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
-          color: '#B597BD',
+          color: '#BC8C62',
           fragments: ['frag-030'],
           info: {
             summary:
@@ -5431,7 +5437,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
-          color: '#FFDD75',
+          color: '#B0BC62',
           fragments: ['frag-027', 'frag-028'],
           info: {
             summary:
@@ -5441,7 +5447,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'толонский-столон',
           name: 'Толонский',
-          color: '#99FFB8',
+          color: '#62D071',
           fragments: ['frag-020', 'frag-033'],
           info: {
             summary:
@@ -5451,7 +5457,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хоринский-схоро',
           name: 'Хоринский',
-          color: '#E79FA0',
+          color: '#D3888A',
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary:
@@ -5461,7 +5467,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кутанинский',
           name: 'Кутанинский',
-          color: '#B1A43F',
+          color: '#D0AF62',
           fragments: ['frag-018', 'frag-019'],
           info: {
             summary:
@@ -5471,7 +5477,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кюкяйский-скюкяй',
           name: 'Кюкяйский',
-          color: '#CCEBFF',
+          color: '#D9BFAB',
           fragments: ['frag-022', 'frag-023'],
           info: {
             summary:
@@ -5481,7 +5487,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'сунтарский',
           name: 'Сунтарский',
-          color: '#DDCCFF',
+          color: '#62D0BA',
           fragments: ['frag-032'],
           info: {
             summary:
@@ -5491,7 +5497,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
-          color: '#97AEBC',
+          color: '#6B62D0',
           fragments: ['frag-029'],
           info: {
             summary:
@@ -5501,7 +5507,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'туойдахский',
           name: 'Туойдахский',
-          color: '#C68958',
+          color: '#88D392',
           fragments: ['frag-031'],
           info: {
             summary:
@@ -5511,7 +5517,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'устьинский-сустье',
           name: 'Устьинский',
-          color: '#6B9194',
+          color: '#88A3D3',
           fragments: ['frag-015'],
           info: {
             summary:
@@ -5521,7 +5527,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'хаданский',
           name: 'Хаданский',
-          color: '#9F9190',
+          color: '#D06287',
           fragments: ['frag-012', 'frag-013'],
           info: {
             summary:
@@ -5531,7 +5537,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'илимнирский',
           name: 'Илимнирский',
-          color: '#ABBEC1',
+          color: '#D9ABBA',
           fragments: ['frag-034'],
           info: {
             summary:
@@ -5541,7 +5547,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'бордонский',
           name: 'Бордонский',
-          color: '#956192',
+          color: '#ABD9D0',
           fragments: ['frag-014'],
           info: {
             summary:
@@ -5551,7 +5557,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тенкинский-стенкя',
           name: 'Тенкинский',
-          color: '#D4A5A5',
+          color: '#B9C186',
           fragments: ['frag-006'],
           info: {
             summary:
@@ -5561,7 +5567,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'арылахский',
           name: 'Арылахский',
-          color: '#8FBC8F',
+          color: '#ABD9B1',
           fragments: ['frag-007'],
           info: {
             summary:
@@ -5571,7 +5577,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'аллагинский',
           name: 'Аллагинский',
-          color: '#DAA520',
+          color: '#A262D0',
           fragments: ['frag-004'],
           info: {
             summary:
@@ -5581,7 +5587,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'жарханский',
           name: 'Жарханский',
-          color: '#5F9EA0',
+          color: '#D06266',
           fragments: ['frag-001'],
           info: {
             summary:
@@ -5591,7 +5597,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
-          color: '#CD853F',
+          color: '#C6ABD9',
           fragments: ['frag-024'],
           info: {
             summary:
@@ -5601,7 +5607,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'вилючанский',
           name: 'Вилючанский',
-          color: '#708090',
+          color: '#B488D3',
           fragments: ['frag-010'],
           info: {
             summary:
@@ -5611,7 +5617,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'нахаринский',
           name: 'Нахаринский',
-          color: '#BC8F8F',
+          color: '#D388C4',
           fragments: ['frag-008'],
           info: {
             summary:
@@ -5621,7 +5627,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'куокунинский',
           name: 'Куокунинский',
-          color: '#4682B4',
+          color: '#A5B540',
           fragments: ['frag-005'],
           info: {
             summary:
@@ -5631,7 +5637,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'крестяхский',
           name: 'Крестяхский',
-          color: '#DDA0DD',
+          color: '#62B5D0',
           fragments: ['frag-009'],
           info: {
             summary:
@@ -5641,7 +5647,7 @@ export const ATLAS_BY_YEAR = {
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
-          color: '#F5F09A',
+          color: '#B57640',
           fragments: ['frag-011'],
           info: {
             summary:
