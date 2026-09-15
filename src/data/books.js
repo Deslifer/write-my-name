@@ -48,6 +48,7 @@ import coverKalendar15 from '../assets/images/books/Сунтаар улууһу�
 import coverKalendar16 from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2022.jpg';
 import coverKalendar17 from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2023.jpg';
 import coverSuntarskyUlusVPechati from '../assets/images/books/сунтарский улус в печати.jpg';
+import coverSuntarskyUlusKraevedenie from '../assets/images/books/Сунтарский улус (район) Республики Саха (Якутия).jpg';
 import coverVoImyaZhizni from '../assets/images/books/Во имя жизни.jpg';
 import coverSuntarskyUlusIstoriya from '../assets/images/books/Сунтарский улус история экономика культура фольклор.jpg';
 import coverKatehizis from '../assets/images/books/Катихизис.jpg';
@@ -120,6 +121,7 @@ import coverKalendar15Data from '../assets/images/books/Сунтаар улуу�
 import coverKalendar16Data from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2022 данные.jpg';
 import coverKalendar17Data from '../assets/images/books/Сунтаар улууһун бэлиэ күннэрэ 2023 данные.jpg';
 import coverSuntarskyUlusVPechatiData from '../assets/images/books/сунтарский улус в печати данные.jpg';
+import coverSuntarskyUlusKraevedenieData from '../assets/images/books/Сунтарский улус (район) Республики Саха (Якутия) данные.jpg';
 import coverVoImyaZhizniData from '../assets/images/books/Во имя жизни данные.jpg';
 import coverSuntarskyUlusIstoriyaData from '../assets/images/books/Сунтарский улус история экономика культура фольклор данные.jpg';
 import coverKatehizisData from '../assets/images/books/Катихизис данные.jpg';
@@ -373,6 +375,25 @@ export const BOOKS = [
     bbk: '91.9:26.89(2Рос.Яку-5) С90',
     cover: coverSuntarskyUlusVPechati,
     images: [coverSuntarskyUlusVPechati, coverSuntarskyUlusVPechatiData],
+  },
+  {
+    id: 'suntarsky-ulus-kraevedenie',
+    title:
+      'Сунтарский улус (район) Республики Саха (Якутия): справочные материалы по краеведению',
+    authors:
+      'Л.А. Архипова, В.П. Афанасьева, О.М. Кривошапкина, С.Г. Мартынова, Т.Б. Семёнова, В.И. Сергучёв, С.Е. Фёдорова, А.Е. Яковлев, С.Б. Яковлева; сост., науч. ред. О.М. Кривошапкина',
+    authorshipType: 'author-compiler',
+    year: 2010,
+    place: 'Якутск',
+    publisher: 'Изд-во ИПКРО РС (Я)',
+    pages: 60,
+    udk: '912.44(574.56-37)',
+    bbk: '26.89(2Рос.Яку-5)я6 С89',
+    description:
+      'Справочные материалы по краеведению предназначены для учащихся, учителей и для широкого круга читателей.',
+    externalUrl: '/documents/books/Suntarski_ulus_LQ.pdf',
+    cover: coverSuntarskyUlusKraevedenie,
+    images: [coverSuntarskyUlusKraevedenie, coverSuntarskyUlusKraevedenieData],
   },
   {
     id: 'vestniki-pobedy',
