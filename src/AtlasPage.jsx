@@ -572,13 +572,13 @@ export default function AtlasPage() {
       <section className="atlas-page">
         <div className="atlas-page__top">
           <div className="atlas-page__title">
-            <h1>
-              {view.title}
+            <h1>{view.title}</h1>
+            <div className="atlas-page__period-row">
+              <p>{view.period}</p>
               {view.summary && (
                 <button
                   type="button"
                   className="atlas-page__title-info"
-                  aria-label="Подробнее"
                   onClick={() =>
                     setSelected({
                       name: view.title,
@@ -586,10 +586,10 @@ export default function AtlasPage() {
                     })
                   }>
                   <Info20Icon />
+                  <span>Подробнее</span>
                 </button>
               )}
-            </h1>
-            <p>{view.period}</p>
+            </div>
           </div>
           <div className="atlas-page__toggle">
             <button
