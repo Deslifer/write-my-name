@@ -8,60 +8,10 @@ import keyEvents3 from './assets/images/key-events/key-events3.jpg';
 import keyEvents4 from './assets/images/key-events/key-events4.jpg';
 import keyEvents5 from './assets/images/key-events/key-events5.jpg';
 import keyEvents6 from './assets/images/key-events/key-events6.jpg';
+import { PERIOD_CARDS, DOCUMENTS, PROMO_BOOK_HREF, LIFE_CARDS } from './data/keyEvents.js';
 
 const INTRO_TEXT =
   'Есть общеизвестные данные, что из Сунтарского района приняли участие в Великой Отечественной войне 2756 человек. Эти данные и сегодня требуют уточнений, документальных подтверждений, детализации. Аркадий Егорович в своих краеведческих исследованиях уделял большое внимание анализу имеющихся данных, выявлению недостающих данных. Приводим работы краеведа Яковлева А.Е., посвящённые изучению жизни района в годы Великой Отечественной войны (статьи, выписки из архивных документов, справки, составленные сводные списки, текст начатой книги об участниках ВОВ). Особого внимания заслуживает скрупулёзное изучение биографии снайпера Петрова Егора Константиновича. Уточнение данных о первом призыве в июле 1941 года также стало открытием краеведа Яковлева А.Е. Для всех, кто интересуется историей края, эти работы могут стать основой для знакомства с жизнью района в годы Великой Отечественной войны и источником для дальнейших исследований.';
-
-// Две вводные темы — по замыслу макета ведут в Атлас (там, судя по всему,
-// со временем появятся привязанные к этим периодам года/территории).
-const PERIOD_CARDS = [
-  {
-    title: 'Гражданская война на территории района',
-    text: 'Хроника антисоветского восстания, боёв в Привилюйске и экспедиции Ивана Строда, завершившейся уникальным мирным соглашением и всеобщей амнистией',
-  },
-  {
-    title: 'Коллективизация с 1930 по 1942 гг.',
-    text: 'За этот период количество объединённых крестьянских дворов выросло почти в 10 раз — с 503 хозяйств до более чем 5 тысяч на пике коллективизации',
-  },
-];
-
-// Список документов/материалов о участниках войны. Отдельных страниц под
-// каждый пункт пока нет — как появятся, достаточно проставить `to`.
-const DOCUMENTS = [
-  'Боевой путь снайпера Петрова Е.К.',
-  'Призывы на фронт',
-  'Свод книги «Сунтаардар сэрии сылларыгар»',
-  'Автобиографии ветеранов',
-  'Автобиографии ветеранов Крестяхского наслега',
-  'Сунтарцы в Крыму',
-  'Книга памяти Сунтарского улуса',
-  'Сунтарцы — участники Курской битвы',
-];
-
-// "Жизнь Сунтарского района в годы войны" — сетка карточек-статей. У части
-// уже есть готовое описание, у части — материал ещё готовится (просто не
-// показываем плейсхолдер-слово "Описание" как будто это настоящий текст).
-const LIFE_CARDS = [
-  {
-    title: 'Наслега района к 1941 г.',
-    text: 'Систематизированные данные о 35 наслегах Сунтарского района со времен ВОВ, актуализированные названия и границы на основе переписи 1939 года и краеведческих материалов',
-  },
-  {
-    title: 'Колхозы Сунтарского района к 1940 г.',
-    text: 'Публикация содержит сводную таблицу «Наслега и колхозы Сунтарского района к 1941 году», составленную А. Е. Яковлевым для книги «Во имя жизни» (2015 г.)',
-  },
-  {
-    title: 'Руководители учреждений во время Великой Отечественной войны',
-    text: 'Списки фиксируют пофамильный состав и точные даты кадровых изменений руководителей наслежных советов',
-  },
-  { title: 'Причины и последствия голода Великой Отечественной войны', text: '' },
-  { title: 'Демографические потери', text: '' },
-  { title: 'Отчёт Сунтарского РОНО за годы Великой Отечественной войны', text: '' },
-  { title: 'Список награждённых медалью «За доблестный труд»', text: '' },
-  { title: 'Помощь семьям фронтовиков', text: '' },
-  { title: 'Количество скота', text: '' },
-  { title: 'Таблица награждённых по наслегам', text: '' },
-];
 
 const DocIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -125,7 +75,7 @@ function ReadMoreModal({ open, onClose }) {
   );
 }
 
-function PeriodCard({ title, text }) {
+function PeriodCard({ title, text, href }) {
   return (
     <article className="keyevents-period">
       <div className="keyevents-period__img" />
@@ -134,23 +84,42 @@ function PeriodCard({ title, text }) {
           <h3 className="keyevents-period__title">{title}</h3>
           <p className="keyevents-period__text">{text}</p>
         </div>
-        <Link to="/" className="btn btn--light keyevents-period__btn">
-          Открыть
-        </Link>
+        {href ? (
+          <a
+            href={href}
+            className="btn btn--light keyevents-period__btn"
+            target="_blank"
+            rel="noreferrer">
+            Открыть
+          </a>
+        ) : (
+          <Link to="/" className="btn btn--light keyevents-period__btn">
+            Открыть
+          </Link>
+        )}
       </div>
     </article>
   );
 }
 
-function LifeCard({ title, text }) {
-  return (
-    <article className="keyevents-life">
+function LifeCard({ title, text, href }) {
+  const inner = (
+    <>
       <span className="keyevents-life__tag">Статья</span>
       <div className="keyevents-life__body">
         <h4 className="keyevents-life__title">{title}</h4>
-        <p className="keyevents-life__text">{text || 'Материал готовится'}</p>
+        {(text || !href) && (
+          <p className="keyevents-life__text">{text || 'Материал готовится'}</p>
+        )}
       </div>
-    </article>
+    </>
+  );
+  return href ? (
+    <a href={href} className="keyevents-life" target="_blank" rel="noreferrer">
+      {inner}
+    </a>
+  ) : (
+    <article className="keyevents-life">{inner}</article>
   );
 }
 
@@ -231,22 +200,26 @@ export default function KeyEventsPage() {
                   В сборник вошли 130 автобиографий участников Великой Отечественной войны 1941–1945
                   гг., проживавших в Сунтарском улусе
                 </p>
-                <button className="btn keyevents-promo__btn" type="button">
+                <a
+                  href={PROMO_BOOK_HREF}
+                  className="btn keyevents-promo__btn"
+                  target="_blank"
+                  rel="noreferrer">
                   Читать
-                </button>
+                </a>
               </article>
 
               <div className="keyevents-doclist">
                 {DOCUMENTS.map((d) => (
-                  <div className="keyevents-docrow" key={d}>
+                  <a href={d.href} className="keyevents-docrow" key={d.title} target="_blank" rel="noreferrer">
                     <span className="keyevents-docrow__icon">
                       <Document32Icon />
                     </span>
-                    <span className="keyevents-docrow__title">{d}</span>
+                    <span className="keyevents-docrow__title">{d.title}</span>
                     <span className="keyevents-docrow__chevron">
                       <ArrowRight24Icon />
                     </span>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>

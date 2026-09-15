@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, useCallback, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
+import { Info20Icon } from './assets/icons/Info20Icon.jsx';
 
 // Вспомогательные функции для расчета шкалы на основе переданного массива годов
 function yearIndexToPercent(index, yearsList) {
@@ -48,9 +49,7 @@ function nearestYear(year, yearsList) {
 // конкретный год), не гадая, как на это отреагирует формула. Год, которого
 // нет в этом списке, всё равно кликабелен — просто у его засечки нет цифры
 // под ней (см. рендер .timeline__major и .timeline__major--unlabeled).
-export const LABELED_YEARS = [
-  1760, 1783, 1801, 1804, 1816, 1832, 1899, 1914, 1930, 1963, 1966, 1992, 2026,
-];
+export const LABELED_YEARS = [1760, 1801, 1816, 1832, 1899, 1914, 1930, 1963, 1966, 1992, 2026];
 
 const PlusIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -495,7 +494,20 @@ export default function AtlasPage() {
       <section className="atlas-page">
         <div className="atlas-page__top">
           <div className="atlas-page__title">
-            <h1>{view.title}</h1>
+            <h1>
+              {view.title}
+              {view.summary && (
+                <button
+                  type="button"
+                  className="atlas-page__title-info"
+                  aria-label="Подробнее"
+                  onClick={() =>
+                    setSelected({ name: view.title, info: { summary: view.summary } })
+                  }>
+                  <Info20Icon />
+                </button>
+              )}
+            </h1>
             <p>{view.period}</p>
           </div>
           <div className="atlas-page__toggle">
@@ -539,6 +551,11 @@ export default function AtlasPage() {
                       style={{ background: t.color || 'var(--color-150)' }}
                     />
                     <span className="atlas-legend__name">{t.name}</span>
+                    {t.info?.summary && (
+                      <span className="atlas-legend__info-icon" aria-hidden="true">
+                        <Info20Icon />
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}

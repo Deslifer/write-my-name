@@ -26,12 +26,33 @@
 
 .atlas-page__title h1 {
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 24px;
   line-height: 28px;
   color: var(--color-700);
   max-width: 420px;
+}
+
+.atlas-page__title-info {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-300);
+  cursor: pointer;
+}
+
+.atlas-page__title-info:hover {
+  color: var(--color-500);
 }
 
 .atlas-page__title p {
@@ -154,6 +175,13 @@
 
 .atlas-legend__name {
   flex: 1;
+}
+
+.atlas-legend__info-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--color-300);
+  opacity: 0.7;
 }
 
 /* ---------- Облачко-подсказка при наведении на карту ---------- */

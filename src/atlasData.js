@@ -77,9 +77,9 @@ export const YEARS = [
 ];
 export const EXTERNAL_YEARS = [1760, 1899, 1930, 1963, 1966, 1992, 2026];
 export const INTERNAL_YEARS = [
-  1760, 1816, 1832, 1835, 1836, 1841, 1846, 1893, 1894, 1899, 1902, 1906, 1908, 1910, 1913, 1914,
-  1915, 1917, 1920, 1923, 1930, 1932, 1934, 1947, 1954, 1956, 1960, 1963, 1966, 1967, 1973, 1975,
-  1977, 1980, 1992, 2003, 2026,
+  1760, 1783, 1801, 1804, 1816, 1832, 1835, 1836, 1841, 1846, 1893, 1894, 1899, 1902, 1906, 1908,
+  1910, 1913, 1914, 1915, 1917, 1920, 1923, 1930, 1932, 1934, 1947, 1954, 1956, 1960, 1963, 1966,
+  1967, 1973, 1975, 1977, 1980, 1992, 2003, 2026,
 ];
 
 const PLACEHOLDER_D =
@@ -89,12 +89,13 @@ const PLACEHOLDER_D =
 // (границы физически не менялись между этими годами — общий список
 // не копируется, а разделяется, чтобы правка/опечатка чинилась в одном месте)
 const FRAGMENTS_1832 = {
-  'i-жарханский': ['frag-003', 'frag-021', 'frag-025', 'frag-026'],
-  'i-бордонский': ['frag-002', 'frag-020', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  'i-жарханский': ['frag-002', 'frag-003', 'frag-021', 'frag-025'],
+  'i-бордонский': ['frag-020', 'frag-026', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
   хоринский: ['frag-016', 'frag-017', 'frag-019'],
   кангаласский: ['frag-018', 'frag-022'],
   кюкяйский: ['frag-023'],
   'iii-жарханский': [
+    'frag-004',
     'frag-012',
     'frag-013',
     'frag-015',
@@ -104,20 +105,21 @@ const FRAGMENTS_1832 = {
     'frag-034',
   ],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  'ii-жарханский': ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+  'ii-жарханский': ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
   нахарский: ['frag-005'],
   нерюктяйский: ['frag-009', 'frag-011'],
 };
 
 const FRAGMENTS_1835__37 = {
   'i-жарханский': ['frag-021'],
-  'i-жарханский-2': ['frag-026'],
-  тюбяйский: ['frag-003', 'frag-025'],
-  'i-бордонский': ['frag-002', 'frag-020', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  'i-жарханский-2': ['frag-003'],
+  тюбяйский: ['frag-002', 'frag-025'],
+  'i-бордонский': ['frag-020', 'frag-026', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
   хоринский: ['frag-016', 'frag-017', 'frag-019'],
   кангаласский: ['frag-018', 'frag-022'],
   кюкяйский: ['frag-023'],
   'iii-жарханский': [
+    'frag-004',
     'frag-012',
     'frag-013',
     'frag-015',
@@ -127,7 +129,7 @@ const FRAGMENTS_1835__37 = {
     'frag-034',
   ],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  'ii-жарханский': ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+  'ii-жарханский': ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
   нахарский: ['frag-005'],
   'i-нерюктяйский': ['frag-009'],
   торбоховский: ['frag-011'],
@@ -135,9 +137,9 @@ const FRAGMENTS_1835__37 = {
 
 const FRAGMENTS_1930 = {
   бутукайский: ['frag-021'],
-  'тюбяй-жарханский': ['frag-026'],
-  тюбяйский: ['frag-003', 'frag-025'],
-  'ii-нерюктяйский': ['frag-002'],
+  'тюбяй-жарханский': ['frag-003'],
+  тюбяйский: ['frag-002', 'frag-025'],
+  'ii-нерюктяйский': ['frag-026'],
   чакырский: ['frag-030'],
   'i-бордонский': ['frag-028'],
   эльгяйский: ['frag-027'],
@@ -148,11 +150,11 @@ const FRAGMENTS_1930 = {
   кангаласский: ['frag-018'],
   мочусинский: ['frag-022'],
   кюкяйский: ['frag-023'],
-  сунтарский: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
+  сунтарский: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
   хаданский: ['frag-012', 'frag-013'],
   бакамдинский: ['frag-034'],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  арылахский: ['frag-004', 'frag-007'],
+  арылахский: ['frag-007'],
   'ii-жарханский': ['frag-001', 'frag-024'],
   'верхне-меитский': ['frag-010'],
   вилючанский: ['frag-008'],
@@ -163,10 +165,10 @@ const FRAGMENTS_1930 = {
 
 const FRAGMENTS_1934 = {
   бутукайский: ['frag-021'],
-  'тюбяй-жарханский': ['frag-026'],
-  милякинкий: ['frag-025'],
-  тюбяйский: ['frag-003'],
-  'ii-нерюктяйский': ['frag-002'],
+  'тюбяй-жарханский': ['frag-003'],
+  милякинкий: ['frag-002'],
+  тюбяйский: ['frag-025'],
+  'ii-нерюктяйский': ['frag-026'],
   чакырский: ['frag-030'],
   'i-бордонский': ['frag-027', 'frag-028'],
   'iii-бордонский': ['frag-020'],
@@ -180,7 +182,8 @@ const FRAGMENTS_1934 = {
   илимнирский: ['frag-012'],
   'разделен-между-нахаринским-куокунинским-тойбохойским-и-арылахским': ['frag-034'],
   'ii-бордонский': ['frag-006', 'frag-014'],
-  арылахский: ['frag-004', 'frag-007'],
+  арылахский: ['frag-007'],
+  аллагинский: ['frag-004'],
   'ii-жарханский': ['frag-001', 'frag-024'],
   'верхне-меитский': ['frag-010'],
   вилючанский: ['frag-008'],
@@ -190,7 +193,7 @@ const FRAGMENTS_1934 = {
 };
 
 const FRAGMENTS_1956 = {
-  шеинский: ['frag-002', 'frag-003', 'frag-021', 'frag-025', 'frag-026'],
+  шеинский: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
   кюндяинский: ['frag-030'],
   эльгяйский: ['frag-016', 'frag-017', 'frag-020', 'frag-027', 'frag-028', 'frag-033'],
   кутанинский: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
@@ -204,126 +207,89 @@ const FRAGMENTS_1956 = {
   тойбохойский: ['frag-011'],
 };
 
+// Геометрия 1760/1783/1801/1804/1816 идентична (см. пояснение выше про
+// общую геометрию) — набор фрагментов вынесен в одну константу.
+const FRAGMENTS_1816 = {
+  'i-жарханский': ['frag-002', 'frag-003', 'frag-021', 'frag-025'],
+  'i-бордонский': ['frag-020', 'frag-026', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  хоринский: ['frag-016', 'frag-017', 'frag-019'],
+  кангаласский: ['frag-018', 'frag-022', 'frag-023'],
+  'iii-жарханский': [
+    'frag-004',
+    'frag-012',
+    'frag-013',
+    'frag-015',
+    'frag-029',
+    'frag-031',
+    'frag-032',
+    'frag-034',
+  ],
+  'ii-бордонский': ['frag-006', 'frag-014'],
+  'ii-жарханский': ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+  нахарский: ['frag-005'],
+  нерюктяйский: ['frag-009', 'frag-011'],
+};
+
 export const ATLAS_BY_YEAR = {
   1760: {
     internal: {
-      title: 'Верхневилюйское комиссарство (зимовье)', // TODO: заменить на реальное
+      title: 'Верхневилюйское комиссарство (зимовье)',
       period: '1760 гг.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
-          id: 'raion-02',
-          name: 'Район 2',
-          color: '#C3A6BA',
-          fragments: ['frag-002'],
+          id: 'i-жарханский',
+          name: 'I Жарханский',
+          color: '#7696FF',
+          fragments: FRAGMENTS_1816['i-жарханский'],
         },
         {
-          id: 'raion-04',
-          name: 'Район 4',
-          color: '#87A4A8',
-          fragments: ['frag-005'],
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
-          id: 'raion-05',
-          name: 'Район 5',
-          color: '#D6CC70',
-          fragments: ['frag-006'],
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
         },
         {
-          id: 'raion-08',
-          name: 'Район 8',
-          color: '#956192',
-          fragments: ['frag-009'],
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
         },
         {
-          id: 'raion-09',
-          name: 'Район 9',
-          color: '#6B9194',
-          fragments: ['frag-010', 'frag-008', 'frag-007', 'frag-004', 'frag-001'],
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
         },
         {
-          id: 'raion-10',
-          name: 'Район 10',
-          color: '#9F9190',
-          fragments: ['frag-011'],
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
         },
         {
-          id: 'raion-11',
-          name: 'Район 11',
-          color: '#ABBEC1',
-          fragments: ['frag-012', 'frag-013', 'frag-020', 'frag-033', 'frag-024'],
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
         },
         {
-          id: 'raion-12',
-          name: 'Район 12',
-          color: '#ECAA6D',
-          fragments: ['frag-014'],
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
         },
         {
-          id: 'raion-13',
-          name: 'Район 13',
-          color: '#AC8681',
-          fragments: ['frag-015'],
-        },
-        {
-          id: 'raion-14',
-          name: 'Район 14',
-          color: '#DBB079',
-          fragments: ['frag-016', 'frag-017'],
-        },
-        {
-          id: 'raion-15',
-          name: 'Район 15',
-          color: '#446668',
-          fragments: ['frag-018', 'frag-019'],
-        },
-        {
-          id: 'raion-17',
-          name: 'Район 17',
-          color: '#BDB268',
-          fragments: ['frag-022', 'frag-023'],
-        },
-        {
-          id: 'raion-19',
-          name: 'Район 19',
-          color: '#BE9B47',
-          fragments: ['frag-025', 'frag-026', 'frag-003', 'frag-021'],
-        },
-        {
-          id: 'raion-20',
-          name: 'Район 20',
-          color: '#D16F52',
-          fragments: ['frag-027', 'frag-028'],
-        },
-        {
-          id: 'raion-21',
-          name: 'Район 21',
-          color: '#C7C4E2',
-          fragments: ['frag-029'],
-        },
-        {
-          id: 'raion-22',
-          name: 'Район 22',
-          color: '#B78DA4',
-          fragments: ['frag-030'],
-        },
-        {
-          id: 'raion-23',
-          name: 'Район 23',
-          color: '#87AB8F',
-          fragments: ['frag-031'],
-        },
-        {
-          id: 'raion-24',
-          name: 'Район 24',
-          color: '#B2A091',
-          fragments: ['frag-032'],
-        },
-        {
-          id: 'raion-25',
-          name: 'Район 25',
-          color: '#C68958',
-          fragments: ['frag-034'],
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
         },
       ],
     },
@@ -339,29 +305,196 @@ export const ATLAS_BY_YEAR = {
       ],
     },
   },
+  1783: {
+    internal: {
+      title: 'Олекминский уезд Якутской области Иркутской губернии',
+      period: '1783 гг.',
+      svgUrl: '/maps/main/main3.svg',
+      territories: [
+        {
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
+        },
+        {
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
+        },
+        {
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
+        },
+        {
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
+        },
+        {
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
+        },
+        {
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
+        },
+        {
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
+        },
+        {
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
+        },
+      ],
+    },
+  },
+  1801: {
+    internal: {
+      title: 'Олекминский округ',
+      period: '1801 гг.',
+      svgUrl: '/maps/main/main3.svg',
+      territories: [
+        {
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
+        },
+        {
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
+        },
+        {
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
+        },
+        {
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
+        },
+        {
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
+        },
+        {
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
+        },
+        {
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
+        },
+        {
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
+        },
+      ],
+    },
+  },
+  1804: {
+    internal: {
+      title: 'Верхневилюйское ведомство Якутской области',
+      period: '1804 гг.',
+      svgUrl: '/maps/main/main3.svg',
+      territories: [
+        {
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
+        },
+        {
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
+        },
+        {
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
+        },
+        {
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
+        },
+        {
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
+        },
+        {
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
+        },
+        {
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
+        },
+        {
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
+        },
+      ],
+    },
+  },
   1816: {
     internal: {
       title: 'Верхневилюйское комиссарство',
       period: '1816 гг.',
+      summary:
+        '20 апреля 1805 г. было принято решение Верховилюйского комиссарства о перечислении Жарханской волости князца Платона Слепцова (в будущем I Жарханского наслега) из состава Верховилюйского в состав Сунтарского улуса.\n\nИз архивного документа от 14 марта 1816 г. известно, где проживали князцы волостей Сунтарского улуса — то есть где фактически находились центры наслегов: Жарханская-1, Бордонская-2, Жарханская-3, Жарханская-4, Кангаласская, Нерюктяйская, Нахарская, Бордонская-5 — со старостами Николай Попов, Андрей Филиппов, Платон Слепцов, Павел Попов, Алексей Винокуров, Егор Гуринов, Данила Артемьев, Григорий Кривошапкин; урочища — Кубалах, Имсы, Сорохтах, Ольгухтах, Сасар, Тенкя, Хомустах, Ельяй (где учреждена быть и ярмонга каждогодно с 1-го генваря по 1-е число февраля месяца).',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'i-жарханский',
           name: 'I Жарханский',
           color: '#7696FF',
-          fragments: ['frag-003', 'frag-021', 'frag-025', 'frag-026'],
-          info: {
-            summary: 'Урочище Сорохтоох',
-          },
+          fragments: FRAGMENTS_1816['i-жарханский'],
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-020', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
-          info: {
-            summary: 'Урочище Эльяй',
-          },
+          fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
           id: 'хоринский',
@@ -374,15 +507,13 @@ export const ATLAS_BY_YEAR = {
           name: 'Кангаласский',
           color: '#B597BD',
           fragments: ['frag-018', 'frag-022', 'frag-023'],
-          info: {
-            summary: 'Урочище Сасар',
-          },
         },
         {
           id: 'iii-жарханский',
           name: 'III Жарханский',
           color: '#FFDD75',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -391,26 +522,20 @@ export const ATLAS_BY_YEAR = {
             'frag-032',
             'frag-034',
           ],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#99FFB8',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#E79FA0',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
           info: {
-            summary: 'Урочище Кубалах',
+            summary: 'Князец Николай Попов (Мойне Нохчуков) жил на урочище Кубалах.',
           },
         },
         {
@@ -418,18 +543,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Нахарский',
           color: '#B1A43F',
           fragments: ['frag-005'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
           color: '#CCEBFF',
           fragments: ['frag-009', 'frag-011'],
-          info: {
-            summary: 'Урочище Тенкя',
-          },
         },
       ],
     },
@@ -438,6 +557,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Верхневилюйское комиссарство',
       period: '1832 гг.',
+      summary:
+        'В 1832 г. из состава Кангаласского выделился Кюкяйский наслег. Первым старостой нового наслега был избран Никита Самсонов.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -445,18 +566,12 @@ export const ATLAS_BY_YEAR = {
           name: 'I Жарханский',
           color: '#7696FF',
           fragments: FRAGMENTS_1832['i-жарханский'],
-          info: {
-            summary: 'Урочище Сорохтоох',
-          },
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
           color: '#FF9776',
           fragments: FRAGMENTS_1832['i-бордонский'],
-          info: {
-            summary: 'Урочище Эльяй',
-          },
         },
         {
           id: 'хоринский',
@@ -481,45 +596,30 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#99FFB8',
           fragments: FRAGMENTS_1832['iii-жарханский'],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#E79FA0',
           fragments: FRAGMENTS_1832['ii-бордонский'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1832['ii-жарханский'],
-          info: {
-            summary: 'Урочище Кубалах',
-          },
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1832['нахарский'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1832['нерюктяйский'],
-          info: {
-            summary: 'Урочище Тенкя',
-          },
         },
       ],
     },
@@ -528,6 +628,7 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Верхневилюйское комиссарство',
       period: '1835 гг.',
+      summary: 'До 1835 г. из I Жарханского наслега выделен Кугдарский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -541,9 +642,6 @@ export const ATLAS_BY_YEAR = {
           name: 'I Бордонский',
           color: '#FF9776',
           fragments: FRAGMENTS_1832['i-бордонский'],
-          info: {
-            summary: 'Урочище Эльяй',
-          },
         },
         {
           id: 'хоринский',
@@ -568,45 +666,30 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#99FFB8',
           fragments: FRAGMENTS_1832['iii-жарханский'],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#E79FA0',
           fragments: FRAGMENTS_1832['ii-бордонский'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1832['ii-жарханский'],
-          info: {
-            summary: 'Урочище Кубалах',
-          },
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1832['нахарский'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'нерюктяйский',
           name: 'Нерюктяйский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1832['нерюктяйский'],
-          info: {
-            summary: 'Урочище Тенкя',
-          },
         },
       ],
     },
@@ -615,17 +698,18 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Верхневилюйское комиссарство',
       period: '1835-37 гг.',
+      summary: 'В 1835–1837 гг. из Нерюктейского выделился Торбоховский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Кугдарский',
           color: '#7696FF',
           fragments: FRAGMENTS_1835__37['i-жарханский'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
           fragments: FRAGMENTS_1835__37['i-жарханский-2'],
         },
@@ -640,9 +724,6 @@ export const ATLAS_BY_YEAR = {
           name: 'I Бордонский',
           color: '#B597BD',
           fragments: FRAGMENTS_1835__37['i-бордонский'],
-          info: {
-            summary: 'Урочище Эльяй',
-          },
         },
         {
           id: 'хоринский',
@@ -667,36 +748,24 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1835__37['iii-жарханский'],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1835__37['ii-бордонский'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1835__37['ii-жарханский'],
-          info: {
-            summary: 'Урочище Кубалах',
-          },
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
           color: '#97AEBC',
           fragments: FRAGMENTS_1835__37['нахарский'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'i-нерюктяйский',
@@ -709,6 +778,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Торбоховский',
           color: '#6B9194',
           fragments: FRAGMENTS_1835__37['торбоховский'],
+          info: {
+            summary:
+              'К 1837 году Нерюктейский наслег Сунтарского улуса уже был разделён на Нерюктейский и Торбохойский; список 11 наслегов Сунтарского улуса на январь 1836 года ещё не включает Торбоховский наслег — наслег предположительно возник в 1836 году.',
+          },
         },
       ],
     },
@@ -717,17 +790,18 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Верхневилюйское комиссарство',
       period: '1841 гг.',
+      summary: 'В декабре 1841 г. из состава I Жарханского наслега выделен Тюбяйский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Кугдарский',
           color: '#7696FF',
           fragments: FRAGMENTS_1835__37['i-жарханский'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
           fragments: FRAGMENTS_1835__37['i-жарханский-2'],
         },
@@ -742,9 +816,6 @@ export const ATLAS_BY_YEAR = {
           name: 'I Бордонский',
           color: '#B597BD',
           fragments: FRAGMENTS_1835__37['i-бордонский'],
-          info: {
-            summary: 'Урочище Эльяй',
-          },
         },
         {
           id: 'хоринский',
@@ -769,36 +840,24 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1835__37['iii-жарханский'],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1835__37['ii-бордонский'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1835__37['ii-жарханский'],
-          info: {
-            summary: 'Урочище Кубалах',
-          },
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
           color: '#97AEBC',
           fragments: FRAGMENTS_1835__37['нахарский'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'i-нерюктяйский',
@@ -823,27 +882,27 @@ export const ATLAS_BY_YEAR = {
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Кугдарский',
           color: '#7696FF',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -874,6 +933,7 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#CCEBFF',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -882,36 +942,24 @@ export const ATLAS_BY_YEAR = {
             'frag-032',
             'frag-034',
           ],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#DDCCFF',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#97AEBC',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
-          info: {
-            summary: 'Урочище Кубалах',
-          },
+          fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
           color: '#C68958',
           fragments: ['frag-005'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'i-нерюктяйский',
@@ -932,31 +980,33 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Верхневилюйское комиссарство',
       period: '1893 гг.',
+      summary:
+        'По указу Якутского областного правления, утверждённому губернатором Якутской области 15 апреля 1893 г., Бутукайский и части Мындайского, Бутского и Токосовского родов Кугдарского наслега отделились в отдельный Бутукайский наслег. Первым старостой наслега стал Георгий Петрович Терешкин.\n\nВ 1893 г. Тюбя-Ороховский, Чукарский и Тойбохойский роды I Бордонского наслега выделились в самостоятельный III Бордонский наслег. Старостой нового наслега был избран Григорий Антонов.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Бутукайский',
           color: '#7696FF',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -971,7 +1021,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-020', 'frag-033'],
           info: {
             summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
+              'В 1893 году произошло отделение III Бордонского наслега от I Бордонского: по списку населённых мест Вилюйского округа 1858 года в составе I Бордонского наслега значилось населённое место «Чукар» (41 юрта, 167 муж., 169 жен.).',
           },
         },
         {
@@ -997,6 +1047,7 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#DDCCFF',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -1005,36 +1056,24 @@ export const ATLAS_BY_YEAR = {
             'frag-032',
             'frag-034',
           ],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#97AEBC',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#C68958',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
-          info: {
-            summary: 'Урочище Кубалах',
-          },
+          fragments: ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
           color: '#6B9194',
           fragments: ['frag-005'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'i-нерюктяйский',
@@ -1055,31 +1094,33 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Верхневилюйское комиссарство',
       period: '1894 гг.',
+      summary:
+        'Якутским областным правлением 13 декабря 1894 г. Бюлючанский и части Тюсюмяльского и Комараковского родов II Жарханского наслега с 1 января 1895 г. были выделены в Меитский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'i-жарханский',
-          name: 'I Жарханский',
+          name: 'Бутукайский',
           color: '#7696FF',
           fragments: ['frag-021'],
         },
         {
           id: 'i-жарханский-2',
-          name: 'I Жарханский',
+          name: '3 Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1092,10 +1133,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -1120,6 +1157,7 @@ export const ATLAS_BY_YEAR = {
           name: 'III Жарханский',
           color: '#DDCCFF',
           fragments: [
+            'frag-004',
             'frag-012',
             'frag-013',
             'frag-015',
@@ -1128,24 +1166,22 @@ export const ATLAS_BY_YEAR = {
             'frag-032',
             'frag-034',
           ],
-          info: {
-            summary: 'Урочище Ольгухтах',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#97AEBC',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'Урочище Имсы',
-          },
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#C68958',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
+          info: {
+            summary:
+              'От II Жарханского наслега отделился Меитский наслег (постановлено 1 января 1895 г.).',
+          },
         },
         {
           id: 'меитский',
@@ -1158,9 +1194,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Нахарский',
           color: '#9F9190',
           fragments: ['frag-005'],
-          info: {
-            summary: 'Урочище Хомустах',
-          },
         },
         {
           id: 'i-нерюктяйский',
@@ -1212,6 +1245,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1899 гг.',
+      summary:
+        'В течение 1898 г. крупнейший наслег Якутии — III Жарханский, где по переписи 1897 г. проживало 3,7 тыс. человек, распался на четыре части: 30 апреля 1898 г. общее присутствие Якутского областного правления вынесло постановление об образовании «отдельного сельского общества из жителей Сунтарского урочища», входившего до этого в состав III Жарханского наслега. Несколько позднее Сунтар и Ново-Александровская деревня (отдельного башкирского общества) вошли в состав Нюрбинской волости. По решению общего присутствия Якутского областного управления от 12/17 ноября 1898 г. III Жарханский наслег был разделён на три самостоятельных наслега: Хаданский, из родов Хадан, Карамда и Бордон; Сунтарский, из родов Сунтар-Абага, Сылай, Павлов и Айдага; Бакамдинский, из родов Бакамда, Дунай и Молджой.\n\nПо данным на 31 августа 1899 года 1-й Нерюктейский наслег состоял из шести родов (Бикей Билючанский — 265, Крюковский — 256, Сири Кирбитский — 270, Тойдахский — 252, Хара Нерюктейский — 224, Юрюн Нерюктейский — 236; итого 1503 чел.), Торбоховский наслег — из трёх родов (Атага Сохский — 238, Кокновский — 246, Собыйский — 278; итого 762 чел.).',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -1224,13 +1259,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-003', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#78C643',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1243,10 +1278,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#FFDD75',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -1270,29 +1301,19 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#CCEBFF',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровская',
           name: 'Ново-Александровская',
           color: '#DDCCFF',
           fragments: ['frag-013'],
-          info: {
-            summary:
-              'Отдельное башкирское общество (не якутский наслег) — деревня Ново-Александровская.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#97AEBC',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
@@ -1300,8 +1321,7 @@ export const ATLAS_BY_YEAR = {
           color: '#C68958',
           fragments: ['frag-034'],
           info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
+            summary: 'Первым старостой наслега избран Архип Федоров.',
           },
         },
         {
@@ -1314,7 +1334,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#9F9190',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
@@ -1347,6 +1367,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1902-1903 гг.',
+      summary:
+        'Тюбяй-Жарханский наслег. Решением общего присутствия Якутского областного управления от 10 сентября 1902 / 11 января 1903 г. из Оюновского, части Батурского рода I Жарханского и части Жуккюянского рода Тюбяйского наслегов был образован Тюбяйско-Жарханский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -1359,23 +1381,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1388,10 +1406,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -1415,39 +1429,25 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#DDCCFF',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровская',
           name: 'Ново-Александровская',
           color: '#97AEBC',
           fragments: ['frag-013'],
-          info: {
-            summary:
-              'Отдельное башкирское общество (не якутский наслег) — деревня Ново-Александровская.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#C68958',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#6B9194',
           fragments: ['frag-034'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -1459,7 +1459,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#ABBEC1',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
@@ -1492,6 +1492,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1906 гг.',
+      summary:
+        'Хоро. По решению Якутского областного управления от 25 января 1906 г. Кокоринский и Омоттонский роды Хоринского наслега выделились в самостоятельные наслеги. Первыми старостами новых наслегов стали соответственно Павел Кокорин и Еремей Петров.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -1504,23 +1506,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1533,10 +1531,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -1572,10 +1566,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#C68958',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровка',
@@ -1588,19 +1579,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Хаданский',
           color: '#9F9190',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#ABBEC1',
           fragments: ['frag-034'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -1612,7 +1596,7 @@ export const ATLAS_BY_YEAR = {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#D4A5A5',
-          fragments: ['frag-001', 'frag-004', 'frag-007', 'frag-024'],
+          fragments: ['frag-001', 'frag-007', 'frag-024'],
         },
         {
           id: 'меитский',
@@ -1645,6 +1629,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1908 гг.',
+      summary:
+        'Арылахский наслег. Решением Якутского областного управления от 8 марта 1908 г. инородцы II Жарханского наслега Хочинского улуса в числе 327 ревизских душ при 184 работниках были выделены в особый самостоятельный Арылахский наслег. Первым старостой Арылахского наслега был избран Николай Люченко.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -1657,23 +1643,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1686,10 +1668,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -1725,10 +1703,7 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#C68958',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'ново-александровка',
@@ -1741,19 +1716,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Хаданский',
           color: '#9F9190',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#ABBEC1',
           fragments: ['frag-034'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -1765,13 +1733,17 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#D4A5A5',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
           name: 'II Жарханский',
           color: '#8FBC8F',
           fragments: ['frag-001', 'frag-024'],
+          info: {
+            summary:
+              '(8 марта) от II Жарханского наслега отделился Арылахский наслег (центр в местности Тысакыс).',
+          },
         },
         {
           id: 'меитский',
@@ -1804,6 +1776,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1910 гг.',
+      summary:
+        'Сунтарское сельское общество. Решением общего присутствия Якутского областного управления от 24 ноября 1910 г. из селений Сунтар и Ново-Александровка Нюрбинской волости было образовано отдельное Сунтарское сельское общество.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -1816,23 +1790,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1845,10 +1815,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -1884,16 +1850,13 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#C68958',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#6B9194',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
@@ -1901,8 +1864,7 @@ export const ATLAS_BY_YEAR = {
           color: '#9F9190',
           fragments: ['frag-034'],
           info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
+            summary: 'Наслегом руководил Игнатий Семёнов (1910–1912 гг.).',
           },
         },
         {
@@ -1915,7 +1877,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#956192',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -1954,6 +1916,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1913 гг.',
+      summary:
+        'Мочусинский наслег. Постановлением общего присутствия Якутского областного управления от 31 января 1913 г. Мочусинский род Кангаласского наслега выделен в самостоятельный наслег. Первым старостой нового наслега стал Николай Максимов.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -1966,23 +1930,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1995,10 +1955,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -2040,16 +1996,13 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#6B9194',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#9F9190',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
@@ -2057,8 +2010,7 @@ export const ATLAS_BY_YEAR = {
           color: '#ABBEC1',
           fragments: ['frag-034'],
           info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
+            summary: 'Наслегом руководил Фёдор Николаев (1913–1915 гг.).',
           },
         },
         {
@@ -2071,7 +2023,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#D4A5A5',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2110,6 +2062,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1914 гг.',
+      summary:
+        'Чонский наслег. 3 мая 1914 г. общее присутствие Якутского областного управления приняло решение образовать в составе Хочинского улуса Чонский наслег, куда вошли части наслегов, жители которых проживали по р. Чоне: Арылахского, Бакамдинского, II и III Бордонских, Меитского, Нахарского, II Нерюктейского, а также часть Брагатского тунгусского рода. Старостой нового наслега стал Андрей Егоров.\n\nБрагатский наслег. Примерно в этот период Брагатский тунгусский род официально вошёл в состав Хочинского улуса и преобразован в Брагатский наслег.\n\nВерхне-Меитский наслег. Решением общего присутствия Якутского областного правления из части Арылахского рода Меитского наслега был образован Верхне-Меитский наслег. Старостой нового наслега был избран и утверждён Семён Павлов.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -2122,23 +2076,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -2151,10 +2101,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -2196,26 +2142,19 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#6B9194',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#9F9190',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#ABBEC1',
           fragments: ['frag-034'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -2227,7 +2166,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#D4A5A5',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2272,6 +2211,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1915 гг.',
+      summary:
+        'Чукарский наслег. 28 ноября 1915 г. общим присутствием Якутского областного управления принято решение об образовании из Чукарского и Чубулукского родов III Бордонского наслега отдельного Чукарского наслега. Первым (и последним) старостой нового наслега был утверждён Василий Петров.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -2284,23 +2225,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -2313,10 +2250,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#99FFB8',
           fragments: ['frag-020'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'чуукаар',
@@ -2325,7 +2258,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-033'],
           info: {
             summary:
-              'Образован 28 ноября 1915 года из Чукарского и Чубулукского родов III Бордонского наслега.',
+              '(28 ноября) постановлено отделить Чукарский и Чубулукский роды 3-го Бордонского наслега в отдельный Чукарский наслег.',
           },
         },
         {
@@ -2368,26 +2301,19 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#9F9190',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#ABBEC1',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#956192',
           fragments: ['frag-034'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -2399,7 +2325,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#8FBC8F',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2444,6 +2370,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1917 гг.',
+      summary:
+        'Кубалахский и Аккыровский наслеги. Как видно из данных сельскохозяйственной переписи 1917 г., в составе Хочинского улуса значатся Кубалахский и Аккырасовский наслеги. Вероятно, Кубалахский наслег выделился из Хаданского, а Аккырасовский — из Сунтарского.\n\nЭльгяйский наслег. В 1917 г. из состава I Бордонского наслега выделился Эльгяйский наслег (на современной территории Толонского).\n\nЧакырский наслег. В 1917 г. из состава I Бордонского наслега выделился и Чакырский. Таким образом, к концу 1917 г. в составе Сунтарского улуса было 17, а в составе Хочинского улуса 15 наслегов, кроме того, имелось Сунтарское сельское общество, не входившее в состав улусов.\n\nПосле 1917 г. Омоттонский наслег был переименован в Омот-Омотгонский, Меитский в Нижне-Меитский и Брагатский в Брагатско-Садынский.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -2456,23 +2384,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
@@ -2497,10 +2421,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#B1A43F',
           fragments: ['frag-020'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'чуукаар',
@@ -2509,7 +2429,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-033'],
           info: {
             summary:
-              'Образован 28 ноября 1915 года из Чукарского и Чубулукского родов III Бордонского наслега.',
+              'Опубликовано объявление об образовании Чукарского наслега (5 марта 1916 г.); первым старостой утверждён Василий Пахомов Петров (приказ от 7 апреля 1916 г.).',
           },
         },
         {
@@ -2552,16 +2472,13 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарское-сельское-сообщество',
           name: 'Сунтарское Сельское Сообщество',
           color: '#956192',
-          fragments: ['frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
+          fragments: ['frag-004', 'frag-013', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#D4A5A5',
           fragments: ['frag-012'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
@@ -2570,7 +2487,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-034'],
           info: {
             summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
+              'Наслегом руководил Никита Евсеевич Данилов (январь 1916 — январь 1917); ранее исполнял обязанности чаччыына и избирался в улусную управу Хочинского улуса (1907–1910, 1913–1915 гг.).',
           },
         },
         {
@@ -2583,7 +2500,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#5F9EA0',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2628,6 +2545,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1919-1921 гг.',
+      summary:
+        'В период земства проводилась работа по устранению чересполосицы наслегов. Так, постановлением Вилюйского 3-го чрезвычайного уездного земского собрания от 4 октября 1918 г. Билючанский род I Кангаласского наслега Мархинской волости был перечислен к Нахаринскому наслегу Хочинской волости, а роды Нила и Одо Кангаласского наслега Сунтарской волости были перечислены к Хаданскому наслегу той же Хочинской волости. В 1919—1921 гг. Кокоринский наслег был упразднён и обратно вошёл в состав Хоринского наслега.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -2640,23 +2559,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
@@ -2681,20 +2596,12 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#B1A43F',
           fragments: ['frag-020'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
           color: '#CCEBFF',
           fragments: ['frag-033'],
-          info: {
-            summary:
-              'Образован 28 ноября 1915 года из Чукарского и Чубулукского родов III Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -2730,29 +2637,19 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#ABBEC1',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#956192',
           fragments: ['frag-012', 'frag-013'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#D4A5A5',
           fragments: ['frag-034'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -2764,7 +2661,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#DAA520',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2809,6 +2706,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Хочинский и Сунтарский улус Вилюйского округа',
       period: '1922-1925 гг.',
+      summary:
+        'Примерно в 1921—1922 гг. из двух Токосовских родов I Жарханского и Кугдарского наслегов был образован Токосовский наслег. Примерно в 1922—1925 гг. Нижне-Меитский наслег был преобразован в Матчагинский. В тот же период проживающее по реке Малая Ботуобия население выделилось в отдельный Ботуобинский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -2821,23 +2720,19 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяй-жарханский',
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
-          fragments: ['frag-026'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-003'],
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-002'],
+          fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
@@ -2862,20 +2757,12 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#B1A43F',
           fragments: ['frag-020'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
           color: '#CCEBFF',
           fragments: ['frag-033'],
-          info: {
-            summary:
-              'Образован 28 ноября 1915 года из Чукарского и Чубулукского родов III Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -2911,29 +2798,19 @@ export const ATLAS_BY_YEAR = {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#ABBEC1',
-          fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
+          fragments: ['frag-004', 'frag-015', 'frag-029', 'frag-031', 'frag-032'],
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#956192',
           fragments: ['frag-012', 'frag-013'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#D4A5A5',
           fragments: ['frag-034'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -2945,7 +2822,7 @@ export const ATLAS_BY_YEAR = {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#DAA520',
-          fragments: ['frag-004', 'frag-007'],
+          fragments: ['frag-007'],
         },
         {
           id: 'ii-жарханский',
@@ -2964,9 +2841,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Матчагинский',
           color: '#708090',
           fragments: ['frag-008'],
-          info: {
-            summary: 'часть терр.Нахарского и 1 Нерюктяй',
-          },
         },
         {
           id: 'нахарский',
@@ -3025,10 +2899,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
           fragments: FRAGMENTS_1930['тюбяй-жарханский'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
         },
         {
           id: 'тюбяйский',
@@ -3065,20 +2935,12 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1930['iii-бордонский'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1930['чуукаар'],
-          info: {
-            summary:
-              'Образован 28 ноября 1915 года из Чукарского и Чубулукского родов III Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -3091,10 +2953,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Омотский',
           color: '#97AEBC',
           fragments: FRAGMENTS_1930['омотский'],
-          info: {
-            summary:
-              '14 октября 1934 года наслег был упразднён: большая часть территории вошла в состав Хоринского, меньшая часть — в состав Кангаласского наслега.',
-          },
         },
         {
           id: 'кангаласский',
@@ -3119,28 +2977,18 @@ export const ATLAS_BY_YEAR = {
           name: 'Сунтарский',
           color: '#ABBEC1',
           fragments: FRAGMENTS_1930['сунтарский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#956192',
           fragments: FRAGMENTS_1930['хаданский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#D4A5A5',
           fragments: FRAGMENTS_1930['бакамдинский'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -3197,6 +3045,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Сунтарский район Якутской АССР',
       period: '1932 гг.',
+      summary:
+        'В январе 1932 г. I Жарханский, Кугдарский и Токосовский наслеги были переданы в состав Мегежекского (современного Нюрбинского) района. В результате этих изменений Сунтарский район потерял шесть наслегов площадью примерно 175 тыс. км² и с населением (по данным переписи 1927 г.) 3338 человек.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -3210,10 +3060,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
           fragments: FRAGMENTS_1930['тюбяй-жарханский'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
         },
         {
           id: 'тюбяйский',
@@ -3250,20 +3096,12 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1930['iii-бордонский'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'чуукаар',
           name: 'Чуукаар',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1930['чуукаар'],
-          info: {
-            summary:
-              'Образован 28 ноября 1915 года из Чукарского и Чубулукского родов III Бордонского наслега.',
-          },
         },
         {
           id: 'хоринский',
@@ -3276,10 +3114,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Омотский',
           color: '#97AEBC',
           fragments: FRAGMENTS_1930['омотский'],
-          info: {
-            summary:
-              '14 октября 1934 года наслег был упразднён: большая часть территории вошла в состав Хоринского, меньшая часть — в состав Кангаласского наслега.',
-          },
         },
         {
           id: 'кангаласский',
@@ -3304,28 +3138,18 @@ export const ATLAS_BY_YEAR = {
           name: 'Сунтарский',
           color: '#ABBEC1',
           fragments: FRAGMENTS_1930['сунтарский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#956192',
           fragments: FRAGMENTS_1930['хаданский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'бакамдинский',
           name: 'Бакамдинский',
           color: '#D4A5A5',
           fragments: FRAGMENTS_1930['бакамдинский'],
-          info: {
-            summary:
-              'Образован в 1898 году из родов Бакамда, Дунай и Молджой. 14 октября 1934 года был разделён между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -3356,6 +3180,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Вилючанский',
           color: '#708090',
           fragments: FRAGMENTS_1930['вилючанский'],
+          info: {
+            summary:
+              'Матчагинский наслежный Совет переименован в Вилючанский наслежный Совет депутатов (дата приблизительная).',
+          },
         },
         {
           id: 'нахарский',
@@ -3368,10 +3196,6 @@ export const ATLAS_BY_YEAR = {
           name: 'I Нерюктяйский',
           color: '#4682B4',
           fragments: FRAGMENTS_1930['i-нерюктяйский'],
-          info: {
-            summary:
-              '14 октября 1934 года наслег был упразднён, его территория разделена между Куокунинским, Тойбохойским и Нахаринским наслегами.',
-          },
         },
         {
           id: 'торбоховский',
@@ -3386,6 +3210,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Сунтарский район Якутской АССР',
       period: '1934 гг.',
+      summary:
+        'После завершения реформы административно-территориального деления республики стояла задача упорядочивания состава наслегов вновь образованных районов. Поэтому 31 января 1931 г. VII Всеякутский съезд принял постановление «Об итогах ликвидации округов и укреплении районов», где указывалось: «Улучшить расположение наслежных обществ, ликвидируя чересполосицу, чрезмерную растянутость и проч. Принять меры к ликвидации чересчур мелких наслегов и разукрупнению крупных наслегов». Во исполнение этого постановления Сунтарский районный исполком 14 октября 1934 г. принял постановление о проведении реформы в административно-территориальном делении района: были уточнены границы между всеми наслегами, а также состав самих наслегов.\n\nБыло ликвидировано пять наслегов: Бакамдинский наслег был разделён между Нахаринским, Куокунинским, Тойбохойским и Арылахским; I Нерюктейский наслег — разделён между Куокунинским, Тойбохойским и Нахаринским; Омот-Омоттонский наслег, в основном, вошёл в состав Хоринского, а часть — в состав Кангаласского; Чукарский наслег был разделён между II Жарханским, Арылахским и Тойбохойским; Эльгяйский наслег, в основном, вошёл в состав I Бордонского, а заречные жители упраздняемого наслега были причислены к III Бордонскому.\n\nЭтим же постановлением было образовано три новых наслега: Илимнирский — из частей Хаданского и II Бордонского наслегов; Куокунинский — из частей Тойбохойского, I Нерюктейского, Бакамдинского, Арылахского и II Бордонского наслегов; Милякинский — в основном из части Тюбяйского наслега, а также из жителей II Жарханского и Верхне-Меитского наслегов, живших в бассейне р. Ыгыатта. Кроме того, Торбоховский наслег был переименован в Тойбохойский, а Сунтарский — в Аллагинский.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -3399,10 +3225,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Тюбяй-Жарханский',
           color: '#FF9776',
           fragments: FRAGMENTS_1934['тюбяй-жарханский'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
         },
         {
           id: 'милякинкий',
@@ -3411,7 +3233,7 @@ export const ATLAS_BY_YEAR = {
           fragments: FRAGMENTS_1934['милякинкий'],
           info: {
             summary:
-              'основная часть Тюбяйского наслега, “ Жарханского и ВерхнеМеитского наслегов на р.Ыгыатта',
+              'Образован Милякинский наслежный Совет депутатов (постановление от 14 октября).',
           },
         },
         {
@@ -3419,6 +3241,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Тюбяйский',
           color: '#B597BD',
           fragments: FRAGMENTS_1934['тюбяйский'],
+          info: {
+            summary:
+              'Тюбяйский наслежный Совет депутатов переименован в Тюбяйский наслежный Совет депутатов (постановление от 14 октября).',
+          },
         },
         {
           id: 'ii-нерюктяйский',
@@ -3431,6 +3257,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Чакырский',
           color: '#99FFB8',
           fragments: FRAGMENTS_1934['чакырский'],
+          info: {
+            summary:
+              'Кюндяйинский наслег сформирован в современных границах (к Чакырскому наслегу присоединены Кюндяинский род Кангаласского и Кокоринский род Хоринского наслегов).',
+          },
         },
         {
           id: 'i-бордонский',
@@ -3443,10 +3273,6 @@ export const ATLAS_BY_YEAR = {
           name: 'III Бордонский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1934['iii-бордонский'],
-          info: {
-            summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
-          },
         },
         {
           id: 'разделен-между-ii-жарханским-арылахским-и-тойбохойским',
@@ -3459,20 +3285,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Хоринский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1934['хоринский'],
-          info: {
-            summary:
-              '14 октября 1934 года в состав наслега вошла большая часть территории упразднённого Омот-Омотского наслега.',
-          },
         },
         {
           id: 'кангаласский',
           name: 'Кангаласский',
           color: '#97AEBC',
           fragments: FRAGMENTS_1934['кангаласский'],
-          info: {
-            summary:
-              '14 октября 1934 года в состав наслега вошла часть территории упразднённого Омот-Омотского наслега.',
-          },
         },
         {
           id: 'мочусинский',
@@ -3491,18 +3309,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Сунтарский',
           color: '#9F9190',
           fragments: FRAGMENTS_1934['сунтарский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#ABBEC1',
           fragments: FRAGMENTS_1934['хаданский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'илимнирский',
@@ -3510,7 +3322,8 @@ export const ATLAS_BY_YEAR = {
           color: '#956192',
           fragments: FRAGMENTS_1934['илимнирский'],
           info: {
-            summary: 'часть 2 Бордонского насдега',
+            summary:
+              'Образован Илимнирский наслежный Совет депутатов (постановление от 14 октября).',
           },
         },
         {
@@ -3531,8 +3344,15 @@ export const ATLAS_BY_YEAR = {
           name: 'Арылахский',
           color: '#DAA520',
           fragments: FRAGMENTS_1934['арылахский'],
+        },
+        {
+          id: 'аллагинский',
+          name: 'Аллагинский',
+          color: '#D8BFD8',
+          fragments: FRAGMENTS_1934['аллагинский'],
           info: {
-            summary: 'присоединение терр. Чуукаар',
+            summary:
+              'Сунтарский наслежный Совет депутатов переименован в Аллагинский наслежный Совет депутатов (постановление от 14 октября).',
           },
         },
         {
@@ -3541,7 +3361,8 @@ export const ATLAS_BY_YEAR = {
           color: '#5F9EA0',
           fragments: FRAGMENTS_1934['ii-жарханский'],
           info: {
-            summary: 'присоединение терр. Чуукаар',
+            summary:
+              'К Жарханскому наслегу присоединён Чукарский наслег (ликвидирован как отдельная единица), часть территории отошла к Арылахскому; центр наслега переведён на Чукар.',
           },
         },
         {
@@ -3568,7 +3389,8 @@ export const ATLAS_BY_YEAR = {
           color: '#4682B4',
           fragments: FRAGMENTS_1934['куокунинский'],
           info: {
-            summary: 'из части Тойбохойского, Бакамдинского, Арылахского и 2 Бордонского',
+            summary:
+              'Образован Куокунинский наслежный Совет депутатов (постановление от 14 октября).',
           },
         },
         {
@@ -3576,6 +3398,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Тойбохойский',
           color: '#DDA0DD',
           fragments: FRAGMENTS_1934['тойбохойский'],
+          info: {
+            summary:
+              'Торбоховский наслежный Совет депутатов переименован в Тойбохойский наслежный Совет депутатов (постановление от 14 октября); тем же решением наслег «Торбох» переименован в «Тойбохой».',
+          },
         },
       ],
     },
@@ -3584,6 +3410,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Сунтарский район Якутской АССР',
       period: '1947 гг.',
+      summary:
+        'Ещё перед самой войной Сунтарский райсовет на основании запроса Верховного Совета ЯАССР от 29 апреля 1941 г. ходатайствовал о перечислении из состава Сунтарского в состав Садынского района Верхне-Меитского, Вилючанского и Милякинского наслегов, с перенесением центра Садынского района из Туой-Хая в центр Верхне-Меитского наслега — село Ойусут. За перечисление данных наслегов приводились доводы: эти три наслега являются охотническими, у них не развито земледельческое хозяйство, а Садынский район по количеству населения очень маленький и не имел перспективы на самостоятельное существование, к тому же отдалённость этих наслегов от райцентра затрудняла руководство ими. Начавшаяся война, вероятно, помешала осуществлению этого проекта. 12 февраля 1945 г. было возбуждено повторное ходатайство, а 2 апреля 1947 г. появилось решение исполкома Сунтарского райсовета «О мероприятиях по оказанию помощи Садынскому району для переноса районного центра из местности Туой-Хая в местность Хордогой». Однако по Указу Президиума Верховного Совета РСФСР от 27 октября 1947 г. Садынский район был упразднён, и в состав Сунтарского района были включены Чонский и Садынский наслеги.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -3599,7 +3427,7 @@ export const ATLAS_BY_YEAR = {
           fragments: FRAGMENTS_1934['тюбяй-жарханский'],
           info: {
             summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3609,7 +3437,7 @@ export const ATLAS_BY_YEAR = {
           fragments: FRAGMENTS_1934['милякинкий'],
           info: {
             summary:
-              'основная часть Тюбяйского наслега, “ Жарханского и ВерхнеМеитского наслегов на р.Ыгыатта',
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3623,18 +3451,30 @@ export const ATLAS_BY_YEAR = {
           name: 'II Нерюктяйский',
           color: '#FFDD75',
           fragments: FRAGMENTS_1934['ii-нерюктяйский'],
+          info: {
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
         {
           id: 'чакырский',
           name: 'Чакырский',
           color: '#99FFB8',
           fragments: FRAGMENTS_1934['чакырский'],
+          info: {
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
         {
           id: 'i-бордонский',
           name: 'I Бордонский',
           color: '#E79FA0',
           fragments: FRAGMENTS_1934['i-бордонский'],
+          info: {
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
         {
           id: 'iii-бордонский',
@@ -3643,7 +3483,7 @@ export const ATLAS_BY_YEAR = {
           fragments: FRAGMENTS_1934['iii-бордонский'],
           info: {
             summary:
-              'Выделился в отдельный наслег в 1893 году из Тюбя-Ороховского, Чукарского и Тойбохойского родов I Бордонского наслега.',
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3659,7 +3499,7 @@ export const ATLAS_BY_YEAR = {
           fragments: FRAGMENTS_1934['хоринский'],
           info: {
             summary:
-              '14 октября 1934 года в состав наслега вошла большая часть территории упразднённого Омот-Омотского наслега.',
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3669,7 +3509,7 @@ export const ATLAS_BY_YEAR = {
           fragments: FRAGMENTS_1934['кангаласский'],
           info: {
             summary:
-              '14 октября 1934 года в состав наслега вошла часть территории упразднённого Омот-Омотского наслега.',
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3679,7 +3519,7 @@ export const ATLAS_BY_YEAR = {
           fragments: FRAGMENTS_1934['мочусинский'],
           info: {
             summary:
-              '26 июня 1954 года наслег был упразднён и включён в состав Кутанинского наслега.',
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3687,6 +3527,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Кюкяйский',
           color: '#6B9194',
           fragments: FRAGMENTS_1934['кюкяйский'],
+          info: {
+            summary:
+              'Переименован в Кюкяйский сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
         {
           id: 'сунтарский',
@@ -3694,7 +3538,8 @@ export const ATLAS_BY_YEAR = {
           color: '#9F9190',
           fragments: FRAGMENTS_1934['сунтарский'],
           info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
+            summary:
+              'Сунтарский сельский Совет депутатов переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3703,7 +3548,8 @@ export const ATLAS_BY_YEAR = {
           color: '#ABBEC1',
           fragments: FRAGMENTS_1934['хаданский'],
           info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3712,7 +3558,8 @@ export const ATLAS_BY_YEAR = {
           color: '#956192',
           fragments: FRAGMENTS_1934['илимнирский'],
           info: {
-            summary: 'часть 2 Бордонского насдега',
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3727,6 +3574,10 @@ export const ATLAS_BY_YEAR = {
           name: 'II Бордонский',
           color: '#8FBC8F',
           fragments: FRAGMENTS_1934['ii-бордонский'],
+          info: {
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
         {
           id: 'арылахский',
@@ -3734,7 +3585,18 @@ export const ATLAS_BY_YEAR = {
           color: '#DAA520',
           fragments: FRAGMENTS_1934['арылахский'],
           info: {
-            summary: 'присоединение терр. Чуукаар',
+            summary:
+              'Арылахский наслежный Совет переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
+        },
+        {
+          id: 'аллагинский',
+          name: 'Аллагинский',
+          color: '#D8BFD8',
+          fragments: FRAGMENTS_1934['аллагинский'],
+          info: {
+            summary:
+              'Аллагинский наслежный Совет переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.); по данным переписи 1939 года центр наслега по-прежнему назывался Ерт Кюёл.',
           },
         },
         {
@@ -3743,7 +3605,8 @@ export const ATLAS_BY_YEAR = {
           color: '#5F9EA0',
           fragments: FRAGMENTS_1934['ii-жарханский'],
           info: {
-            summary: 'присоединение терр. Чуукаар',
+            summary:
+              '2-й Жарханский наслежный Совет переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3751,22 +3614,26 @@ export const ATLAS_BY_YEAR = {
           name: 'Верхне-Меитский',
           color: '#CD853F',
           fragments: FRAGMENTS_1934['верхне-меитский'],
-          info: {
-            summary:
-              '26 июня 1954 года наслег был упразднён и включён в состав Вилючанского наслега.',
-          },
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
           color: '#708090',
           fragments: FRAGMENTS_1934['вилючанский'],
+          info: {
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
         {
           id: 'нахарский',
           name: 'Нахарский',
           color: '#BC8F8F',
           fragments: FRAGMENTS_1934['нахарский'],
+          info: {
+            summary:
+              'Нахарский наслежный Совет переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
         {
           id: 'куокунинский',
@@ -3774,7 +3641,8 @@ export const ATLAS_BY_YEAR = {
           color: '#4682B4',
           fragments: FRAGMENTS_1934['куокунинский'],
           info: {
-            summary: 'из части Тойбохойского, Бакамдинского, Арылахского и 2 Бордонского',
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
           },
         },
         {
@@ -3782,6 +3650,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Тойбохойский',
           color: '#DDA0DD',
           fragments: FRAGMENTS_1934['тойбохойский'],
+          info: {
+            summary:
+              'Переименован в сельский (наслежный) Совет депутатов трудящихся (Конституция ЯАССР, 9 марта 1937 г.).',
+          },
         },
       ],
     },
@@ -3790,23 +3662,25 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Сунтарский район Якутской АССР',
       period: '1954 гг.',
+      summary:
+        'В результате всех преобразований первой половины 1950-х гг. вместо 26 наслегов в 1950 г. к концу 1956 г. осталось только 14. В связи с укрупнением колхозов происходило и укрупнение наслегов: архивные документы показывают, что решения об этом были приняты уже в 1951 г. по инициативе не населения или местной власти, а Сунтарского райсельхозотдела. По первоначальному проекту 1951 г. должны были быть ликвидированы Илимнирский, III Бордонский и Нерюктейский наслеги; тогда же были объединены колхозы Кангаласского и Мочусинского наслегов.\n\nНа основании Указа Президиума Верховного Совета РСФСР от 14 июня 1954 г. и Постановления Совета Министров ЯАССР от 26 июня 1954 г. были объединены следующие наслеги: I и III Бордонские и Хоринский — в один Эльгяйский; Кангаласский, Мочусинский и Кюкяйский — в один Кутанинский; Бутукайский, II Нерюктейский и Тюбяй-Жарханский — в один Шеинский; в состав Арылахского наслега был включён Аллагинский; в состав Вилючанского — Верхне-Меитский; в состав Тюбяйского — Милякинский; в состав II Бордонского — часть Куокунинского (территория современного Тенкинского наслега); в состав Хаданского — Илимнирский.\n\nВ ноябре 1954 г. Нахаринский и Куокунинский наслеги были объединены в один Крестяхский.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-026'],
+          fragments: ['frag-003', 'frag-021'],
           info: {
             summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
+              'Образован в результате объединения Бутукайского, 2-го Нерюктяйинского и Тюбяй-Жарханского сельских Советов (указ от 14 июня).',
           },
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003', 'frag-025'],
+          fragments: ['frag-002', 'frag-026', 'frag-025'],
         },
         {
           id: 'чакырский',
@@ -3819,6 +3693,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Эльгяйский',
           color: '#B597BD',
           fragments: ['frag-016', 'frag-017', 'frag-020', 'frag-027', 'frag-028', 'frag-033'],
+          info: {
+            summary:
+              'Образован в результате объединения 1-го Бордонского, 3-го Бордонского и Хоринского сельских Советов (указ от 14 июня).',
+          },
         },
         {
           id: 'кутанинский',
@@ -3826,7 +3704,8 @@ export const ATLAS_BY_YEAR = {
           color: '#FFDD75',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
           info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
+            summary:
+              'Образован в результате объединения Мочусунского, Кангаласского и Кюкейского сельских Советов (указ от 14 июня).',
           },
         },
         {
@@ -3834,18 +3713,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Сунтарский',
           color: '#99FFB8',
           fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#E79FA0',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -3853,12 +3726,13 @@ export const ATLAS_BY_YEAR = {
           color: '#B1A43F',
           fragments: ['frag-006', 'frag-014'],
           info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
+            summary:
+              '2-й Бордонский сельский Совет переименован в Бордонский сельский Совет депутатов трудящихся (указ от 14 июня).',
           },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#CCEBFF',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -3868,7 +3742,8 @@ export const ATLAS_BY_YEAR = {
           color: '#DDCCFF',
           fragments: ['frag-001', 'frag-024'],
           info: {
-            summary: 'присоединение терр. Чуукаар',
+            summary:
+              'Переименован в Жарханский сельский Совет депутатов трудящихся (с середины 1954 г.); решением Сунтарского райсовета от 30 ноября 1952 г. центр наслега перенесён из Чукара в Мар-Кюель.',
           },
         },
         {
@@ -3876,15 +3751,16 @@ export const ATLAS_BY_YEAR = {
           name: 'Вилючанский',
           color: '#97AEBC',
           fragments: ['frag-008', 'frag-010'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
           color: '#C68958',
           fragments: ['frag-005', 'frag-009'],
+          info: {
+            summary:
+              'Нахаринский сельский Совет переименован в Крестяхский сельский Совет депутатов трудящихся (постановление от 26 ноября).',
+          },
         },
         {
           id: 'тойбохойский',
@@ -3899,6 +3775,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1956 гг.',
+      summary:
+        'Чакырский сельский Совет 14 июня 1956 года был переименован в Кюндяйский.\n\n17 декабря 1956 г. произошло последнее укрупнение наслегов, когда по Указу Президиума Верховного Совета Якутской АССР Тюбяйский наслег вошёл в состав Шеинского.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -3906,16 +3784,16 @@ export const ATLAS_BY_YEAR = {
           name: 'Шеинский',
           color: '#7696FF',
           fragments: FRAGMENTS_1956['шеинский'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
           color: '#FF9776',
           fragments: FRAGMENTS_1956['кюндяинский'],
+          info: {
+            summary:
+              'Чакырский сельский Совет переименован в Кюндяйинский сельский Совет депутатов трудящихся (указ от 14 июня).',
+          },
         },
         {
           id: 'эльгяйский',
@@ -3928,40 +3806,28 @@ export const ATLAS_BY_YEAR = {
           name: 'Кутанинский',
           color: '#B597BD',
           fragments: FRAGMENTS_1956['кутанинский'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#FFDD75',
           fragments: FRAGMENTS_1956['сунтарский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#99FFB8',
           fragments: FRAGMENTS_1956['хаданский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#E79FA0',
           fragments: FRAGMENTS_1956['ii-бордонский'],
-          info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
-          },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
@@ -3970,18 +3836,12 @@ export const ATLAS_BY_YEAR = {
           name: 'II Жарханский',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1956['ii-жарханский'],
-          info: {
-            summary: 'присоединение терр. Чуукаар',
-          },
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1956['вилючанский'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'крестяхский',
@@ -4002,6 +3862,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1960 гг.',
+      summary:
+        'После открытия первых алмазных трубок началось интенсивное хозяйственное освоение Западной Якутии, в том числе на территории Чонского и Садынского наслегов. В Садынском наслеге на месте строительства Вилюйской ГЭС возникло поселение, зарегистрированное исполкомом Сунтарского райсовета 7 декабря 1959 г. и получившее имя Чернышевского. В том же 1959 г. возник город Мирный, а в 1960 г. для снабжения его населения был создан пригородный совхоз «Новый», куда вошли колхозы, расположенные на территории Чонского и Садынского наслегов. В связи с этим 26 мая 1960 г. данные наслеги из состава Сунтарского района были окончательно переданы в административное подчинение Мирнинскому горсовету.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -4009,10 +3871,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Шеинский',
           color: '#7696FF',
           fragments: FRAGMENTS_1956['шеинский'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
         },
         {
           id: 'кюндяинский',
@@ -4031,40 +3889,28 @@ export const ATLAS_BY_YEAR = {
           name: 'Кутанинский',
           color: '#B597BD',
           fragments: FRAGMENTS_1956['кутанинский'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#FFDD75',
           fragments: FRAGMENTS_1956['сунтарский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#99FFB8',
           fragments: FRAGMENTS_1956['хаданский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#E79FA0',
           fragments: FRAGMENTS_1956['ii-бордонский'],
-          info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
-          },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
@@ -4079,9 +3925,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Вилючанский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1956['вилючанский'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'крестяхский',
@@ -4121,6 +3964,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1963-65 гг.',
+      summary:
+        'Указом Президиума Верховного Совета РСФСР от 1 февраля 1963 г. на всей территории России было проведено укрупнение районов: укрупнённые районы по производственному признаку подразделили на сельские и промышленные, и на территории Якутии было создано 20 сельских и 5 промышленных районов. 8 февраля того же года Сунтарский и Нюрбинский районы были объединены в один Ленинский сельский район с центром в посёлке Нюрба. Эта система просуществовала немногим более полутора лет: Указом Президиума Верховного Совета РСФСР от 12 января 1965 г. районы были разукрупнены, и Сунтарский район восстановлен в прежних границах.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -4128,10 +3973,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Шеинский',
           color: '#7696FF',
           fragments: FRAGMENTS_1956['шеинский'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
         },
         {
           id: 'кюндяинский',
@@ -4150,27 +3991,18 @@ export const ATLAS_BY_YEAR = {
           name: 'Кутанинский',
           color: '#B597BD',
           fragments: FRAGMENTS_1956['кутанинский'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#FFDD75',
           fragments: FRAGMENTS_1956['сунтарский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#99FFB8',
           fragments: FRAGMENTS_1956['хаданский'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
@@ -4178,12 +4010,13 @@ export const ATLAS_BY_YEAR = {
           color: '#E79FA0',
           fragments: FRAGMENTS_1956['ii-бордонский'],
           info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
+            summary:
+              'Бордонский сельский Совет переименован во 2-й Бордонский сельский Совет (указ от 23 марта 1963 г.), затем вновь в Бордонский сельский Совет (постановление от 27 января 1965 г.).',
           },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#B1A43F',
           fragments: FRAGMENTS_1956['арылахский-присоедтеррсовраллагинского-сымалаах'],
         },
@@ -4192,15 +4025,16 @@ export const ATLAS_BY_YEAR = {
           name: 'II Жарханский',
           color: '#CCEBFF',
           fragments: FRAGMENTS_1956['ii-жарханский'],
+          info: {
+            summary:
+              'Переименован во 2-й Жарханский сельский Совет (указ от 23 марта 1963 г.), затем вновь в Жарханский сельский Совет (постановление от 27 января 1965 г.); в 1963 г. административный центр переведён в посёлок Арылах.',
+          },
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
           color: '#DDCCFF',
           fragments: FRAGMENTS_1956['вилючанский'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'крестяхский',
@@ -4240,17 +4074,15 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1966 гг.',
+      summary:
+        '29 декабря 1966 г. из Крестяхского наслега был выделен Куокунинский наслег, а из состава Сунтарского — Кемпендяйский.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-025', 'frag-026'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
+          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4269,40 +4101,28 @@ export const ATLAS_BY_YEAR = {
           name: 'Кутанинский',
           color: '#B597BD',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#FFDD75',
           fragments: ['frag-015', 'frag-029', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'хаданский',
           name: 'Хаданский',
           color: '#99FFB8',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#E79FA0',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
-          },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#B1A43F',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4317,15 +4137,16 @@ export const ATLAS_BY_YEAR = {
           name: 'Вилючанский',
           color: '#DDCCFF',
           fragments: ['frag-008', 'frag-010'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
           color: '#97AEBC',
           fragments: ['frag-005'],
+          info: {
+            summary:
+              'За счёт разукрупнения Крестяхского Совета вновь образован Куокунинский сельский Совет депутатов трудящихся (указ от 29 декабря).',
+          },
         },
         {
           id: 'крестяхский',
@@ -4346,17 +4167,15 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1967 гг.',
+      summary:
+        'Указом Президиума Верховного Совета ЯАССР от 30 августа 1967 г. из Жарханского наслега был выделен Мар-Кюёльский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-025', 'frag-026'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
+          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4375,18 +4194,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Кутанинский',
           color: '#B597BD',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#FFDD75',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'кемпендяйский',
@@ -4399,22 +4212,16 @@ export const ATLAS_BY_YEAR = {
           name: 'Хаданский',
           color: '#E79FA0',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#B1A43F',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
-          },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#CCEBFF',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4423,21 +4230,25 @@ export const ATLAS_BY_YEAR = {
           name: 'Жарханский',
           color: '#DDCCFF',
           fragments: ['frag-001'],
+          info: {
+            summary: '(30 августа) от Жарханского наслега отделился Мар-Кюельский наслег.',
+          },
         },
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
           color: '#97AEBC',
           fragments: ['frag-024'],
+          info: {
+            summary:
+              'За счёт разукрупнения Жарханского сельского Совета образован Мар-Кюёльский сельский Совет депутатов трудящихся (указ от 30 августа).',
+          },
         },
         {
           id: 'вилючанский',
           name: 'Вилючанский',
           color: '#C68958',
           fragments: ['frag-008', 'frag-010'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'куокунинский',
@@ -4464,27 +4275,21 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1973 гг.',
+      summary:
+        'Указом от 13 сентября 1973 г. в результате разукрупнения Шеинского наслега был восстановлен Тюбяй-Жарханский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4503,18 +4308,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Кутанинский',
           color: '#FFDD75',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#99FFB8',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'кемпендяйский',
@@ -4527,22 +4326,16 @@ export const ATLAS_BY_YEAR = {
           name: 'Хаданский',
           color: '#B1A43F',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#CCEBFF',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
-          },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#DDCCFF',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4551,6 +4344,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Жарханский',
           color: '#97AEBC',
           fragments: ['frag-001'],
+          info: {
+            summary:
+              '(1969 г.) Багдарын Сюлбэ записал предание о происхождении жарханцев со слов жителя наслега А. С. Кырыалова.',
+          },
         },
         {
           id: 'мар-кюельский',
@@ -4563,9 +4360,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Вилючанский',
           color: '#6B9194',
           fragments: ['frag-008', 'frag-010'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'куокунинский',
@@ -4592,27 +4386,21 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1975 гг.',
+      summary:
+        'Указом от 29 декабря 1975 г. в результате разукрупнения Эльгяйского наслега был восстановлен Хоринский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4633,7 +4421,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary:
-              '14 октября 1934 года в состав наслега вошла большая часть территории упразднённого Омот-Омотского наслега.',
+              'За счёт разукрупнения Эльгяйского Совета образован Хоринский сельский Совет депутатов трудящихся (указ от 29 декабря).',
           },
         },
         {
@@ -4641,18 +4429,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Кутанинский',
           color: '#99FFB8',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#E79FA0',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'кемпендяйский',
@@ -4665,22 +4447,16 @@ export const ATLAS_BY_YEAR = {
           name: 'Хаданский',
           color: '#CCEBFF',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#DDCCFF',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
-          },
         },
         {
           id: 'арылахский-присоедтеррсовраллагинского-сымалаах',
-          name: 'Арылахский (присоед.терр.совр.аллагинского (сымалаах',
+          name: 'Арылахский',
           color: '#97AEBC',
           fragments: ['frag-004', 'frag-007'],
         },
@@ -4701,9 +4477,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Вилючанский',
           color: '#9F9190',
           fragments: ['frag-008', 'frag-010'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'куокунинский',
@@ -4730,27 +4503,21 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1977 гг.',
+      summary:
+        'Указом от 4 марта 1977 г. в результате разукрупнения Арылахского наслега был восстановлен Аллагинский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
-          info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
-          },
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4769,28 +4536,18 @@ export const ATLAS_BY_YEAR = {
           name: 'Хоринский',
           color: '#FFDD75',
           fragments: ['frag-016', 'frag-017'],
-          info: {
-            summary:
-              '14 октября 1934 года в состав наслега вошла большая часть территории упразднённого Омот-Омотского наслега.',
-          },
         },
         {
           id: 'кутанинский',
           name: 'Кутанинский',
           color: '#99FFB8',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
-          info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
-          },
         },
         {
           id: 'сунтарский',
           name: 'Сунтарский',
           color: '#E79FA0',
           fragments: ['frag-015', 'frag-031', 'frag-032'],
-          info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
-          },
         },
         {
           id: 'кемпендяйский',
@@ -4803,18 +4560,12 @@ export const ATLAS_BY_YEAR = {
           name: 'Хаданский',
           color: '#CCEBFF',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
-          info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
-          },
         },
         {
           id: 'ii-бордонский',
           name: 'II Бордонский',
           color: '#DDCCFF',
           fragments: ['frag-006', 'frag-014'],
-          info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
-          },
         },
         {
           id: 'арылахский',
@@ -4827,6 +4578,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Аллагинский',
           color: '#C68958',
           fragments: ['frag-004'],
+          info: {
+            summary:
+              'За счёт разукрупнения Арылахского Совета образован Аллагинский сельский Совет (указ от 4 апреля); село вновь стало центром восстановленного наслега.',
+          },
         },
         {
           id: 'жарханский',
@@ -4845,9 +4600,6 @@ export const ATLAS_BY_YEAR = {
           name: 'Вилючанский',
           color: '#ABBEC1',
           fragments: ['frag-008', 'frag-010'],
-          info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
-          },
         },
         {
           id: 'куокунинский',
@@ -4874,39 +4626,45 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Ленинский район Якутской АССР',
       period: '1980 гг.',
+      summary:
+        'Указом от 24 ноября 1980 г. за счёт разукрупнения Сунтарского наслега был образован Туойдахский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-021', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-021'],
           info: {
             summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
           },
         },
         {
-          id: 'тюбяй-жарханский',
-          name: 'Тюбяй-Жарханский',
+          id: 'тюбяйский',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003'],
-          info: {
-            summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
-          },
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
           name: 'Кюндяинский',
           color: '#78C643',
           fragments: ['frag-030'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
           color: '#B597BD',
           fragments: ['frag-020', 'frag-027', 'frag-028', 'frag-033'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'хоринский',
@@ -4915,7 +4673,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary:
-              '14 октября 1934 года в состав наслега вошла большая часть территории упразднённого Омот-Омотского наслега.',
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
           },
         },
         {
@@ -4924,7 +4682,8 @@ export const ATLAS_BY_YEAR = {
           color: '#99FFB8',
           fragments: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
           info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
           },
         },
         {
@@ -4933,7 +4692,8 @@ export const ATLAS_BY_YEAR = {
           color: '#E79FA0',
           fragments: ['frag-015', 'frag-032'],
           info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
           },
         },
         {
@@ -4941,12 +4701,20 @@ export const ATLAS_BY_YEAR = {
           name: 'Туойдахский',
           color: '#B1A43F',
           fragments: ['frag-031'],
+          info: {
+            summary:
+              'За счёт разукрупнения Сунтарского сельского Совета образован Туойдахский сельский Совет народных депутатов (указ от 24 ноября).',
+          },
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
           color: '#CCEBFF',
           fragments: ['frag-029'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'хаданский',
@@ -4954,7 +4722,8 @@ export const ATLAS_BY_YEAR = {
           color: '#DDCCFF',
           fragments: ['frag-012', 'frag-013', 'frag-034'],
           info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
           },
         },
         {
@@ -4963,7 +4732,8 @@ export const ATLAS_BY_YEAR = {
           color: '#97AEBC',
           fragments: ['frag-006', 'frag-014'],
           info: {
-            summary: 'часть терр Куокунинского наслега - свор.терр.Тенкя',
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
           },
         },
         {
@@ -4971,24 +4741,40 @@ export const ATLAS_BY_YEAR = {
           name: 'Арылахский',
           color: '#C68958',
           fragments: ['frag-007'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'аллагинский',
           name: 'Аллагинский',
           color: '#6B9194',
           fragments: ['frag-004'],
+          info: {
+            summary:
+              'Аллагинский сельский Совет депутатов трудящихся переименован в Совет народных депутатов (Конституция ЯАССР с 31 мая 1978 г.).',
+          },
         },
         {
           id: 'жарханский',
           name: 'Жарханский',
           color: '#9F9190',
           fragments: ['frag-001'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
           color: '#ABBEC1',
           fragments: ['frag-024'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'вилючанский',
@@ -4996,7 +4782,8 @@ export const ATLAS_BY_YEAR = {
           color: '#956192',
           fragments: ['frag-008', 'frag-010'],
           info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
           },
         },
         {
@@ -5004,18 +4791,30 @@ export const ATLAS_BY_YEAR = {
           name: 'Куокунинский',
           color: '#D4A5A5',
           fragments: ['frag-005'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
           color: '#8FBC8F',
           fragments: ['frag-009'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
           color: '#DAA520',
           fragments: ['frag-011'],
+          info: {
+            summary:
+              'Переименован в сельский Совет народных депутатов (Конституция ЯАССР, 31 мая 1978 г.).',
+          },
         },
       ],
     },
@@ -5043,6 +4842,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Сунтарский улус (район)',
       period: '1992 гг.',
+      summary:
+        'В течение 1992 г. были образованы шесть новых наслегов: 23 апреля восстановлены Кюкяйский (в результате разукрупнения Кутанинского) и Тюбяйский (выделен из Шеинского) наслеги; 5 октября образованы Илимнирский (выделен из Хаданского), Нахаринский (из Вилючанского), Тэнкинский (из Бордонского) и Толонский (из Эльгяйского) наслеги.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -5051,15 +4852,18 @@ export const ATLAS_BY_YEAR = {
           color: '#7696FF',
           fragments: ['frag-021'],
           info: {
-            summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
+            summary: 'Организована Администрация Шеинского наслега (закон от 11 ноября 1991 г.).',
           },
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
+          info: {
+            summary:
+              'За счёт разукрупнения Шеинского Совета образован Тюбяйский сельский Совет народных депутатов и Администрация наслега (постановление от 22 апреля).',
+          },
         },
         {
           id: 'тюбяй-жарханский',
@@ -5068,7 +4872,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-002', 'frag-003'],
           info: {
             summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+              'Организована Администрация Тюбяй-Жарханского наслега (закон от 11 ноября 1991 г.).',
           },
         },
         {
@@ -5076,18 +4880,29 @@ export const ATLAS_BY_YEAR = {
           name: 'Кюндяинский',
           color: '#B597BD',
           fragments: ['frag-030'],
+          info: {
+            summary:
+              'Организована Администрация Кюндяйинского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
           color: '#FFDD75',
           fragments: ['frag-027', 'frag-028'],
+          info: {
+            summary: 'Организована Администрация Эльгяйского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'толонский',
           name: 'Толонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
+          info: {
+            summary:
+              'За счёт разукрупнения Эльгяйского Совета образован Толонский сельский Совет народных депутатов и Администрация наслега (постановление от 5 октября).',
+          },
         },
         {
           id: 'хоринский',
@@ -5095,8 +4910,7 @@ export const ATLAS_BY_YEAR = {
           color: '#E79FA0',
           fragments: ['frag-016', 'frag-017'],
           info: {
-            summary:
-              '14 октября 1934 года в состав наслега вошла большая часть территории упразднённого Омот-Омотского наслега.',
+            summary: 'Организована Администрация Хоринского наслега (закон от 11 ноября 1991 г.).',
           },
         },
         {
@@ -5105,7 +4919,8 @@ export const ATLAS_BY_YEAR = {
           color: '#B1A43F',
           fragments: ['frag-018', 'frag-019'],
           info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
+            summary:
+              'Организована Администрация Кутанинского наслега (закон от 11 ноября 1991 г.).',
           },
         },
         {
@@ -5113,6 +4928,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Кюкяйский',
           color: '#CCEBFF',
           fragments: ['frag-022', 'frag-023'],
+          info: {
+            summary:
+              'За счёт разукрупнения Кутанинского Совета образован Кюкейский сельский Совет народных депутатов и Администрация наслега (постановление от 22 апреля).',
+          },
         },
         {
           id: 'сунтарский',
@@ -5120,7 +4939,7 @@ export const ATLAS_BY_YEAR = {
           color: '#DDCCFF',
           fragments: ['frag-015', 'frag-032'],
           info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
+            summary: 'Организована Администрация Сунтарского наслега (закон от 11 ноября 1991 г.).',
           },
         },
         {
@@ -5128,12 +4947,19 @@ export const ATLAS_BY_YEAR = {
           name: 'Туойдахский',
           color: '#97AEBC',
           fragments: ['frag-031'],
+          info: {
+            summary: 'Организована Администрация наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
           color: '#C68958',
           fragments: ['frag-029'],
+          info: {
+            summary:
+              'Организована Администрация Кемпендяйского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'хаданский',
@@ -5141,7 +4967,7 @@ export const ATLAS_BY_YEAR = {
           color: '#6B9194',
           fragments: ['frag-012', 'frag-013'],
           info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
+            summary: 'Организована Администрация Хаданского наслега (закон от 11 ноября 1991 г.).',
           },
         },
         {
@@ -5149,42 +4975,67 @@ export const ATLAS_BY_YEAR = {
           name: 'Илимнирский',
           color: '#9F9190',
           fragments: ['frag-034'],
+          info: {
+            summary:
+              'За счёт разукрупнения Хаданского Совета образован Илимнирский сельский Совет народных депутатов и Администрация наслега (постановление от 5 октября).',
+          },
         },
         {
           id: 'бордонский',
           name: 'Бордонский',
           color: '#ABBEC1',
           fragments: ['frag-014'],
+          info: {
+            summary: 'Организована Администрация Бордонского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'тенкинский',
           name: 'Тенкинский',
           color: '#956192',
           fragments: ['frag-006'],
+          info: {
+            summary:
+              'За счёт разукрупнения Бордонского Совета образован Тенкинский сельский Совет народных депутатов и Администрация наслега (постановление от 5 октября).',
+          },
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#D4A5A5',
           fragments: ['frag-007'],
+          info: {
+            summary: 'Организована Администрация Арылахского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'аллагинский',
           name: 'Аллагинский',
           color: '#8FBC8F',
           fragments: ['frag-004'],
+          info: {
+            summary:
+              'Организована Администрация Аллагинского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'жарханский',
           name: 'Жарханский',
           color: '#DAA520',
           fragments: ['frag-001'],
+          info: {
+            summary: 'Организована Администрация Жарханского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
           color: '#5F9EA0',
           fragments: ['frag-024'],
+          info: {
+            summary:
+              'Организована Администрация Мар-Кюёльского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'вилючанский',
@@ -5192,7 +5043,8 @@ export const ATLAS_BY_YEAR = {
           color: '#CD853F',
           fragments: ['frag-010'],
           info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
+            summary:
+              'Организована Администрация Вилючанского наслега (закон от 11 ноября 1991 г.).',
           },
         },
         {
@@ -5200,24 +5052,40 @@ export const ATLAS_BY_YEAR = {
           name: 'Нахаринский',
           color: '#708090',
           fragments: ['frag-008'],
+          info: {
+            summary:
+              'За счёт разукрупнения Вилючанского Совета восстановлен Нахаринский сельский Совет народных депутатов и Администрация наслега (постановление от 5 октября).',
+          },
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
           color: '#BC8F8F',
           fragments: ['frag-005'],
+          info: {
+            summary:
+              'Организована Администрация Куокунинского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
           color: '#4682B4',
           fragments: ['frag-009'],
+          info: {
+            summary:
+              'Организована Администрация Крестяхского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
           color: '#DDA0DD',
           fragments: ['frag-011'],
+          info: {
+            summary:
+              'Организована Администрация Тойбохойского наслега (закон от 11 ноября 1991 г.).',
+          },
         },
       ],
     },
@@ -5226,6 +5094,8 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Сунтарский улус (район)',
       period: '2003 гг.',
+      summary:
+        'Последнее изменение в административно-территориальном делении улуса произошло в 2003 г., когда из состава Сунтарского наслега был выделен Устьинский наслег.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
@@ -5235,14 +5105,18 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-021'],
           info: {
             summary:
-              'Образован 26 июня 1954 года объединением 2-го Нерюктяйского, Бутукайского и Тюбяй-Жарханского наслегов.',
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
           },
         },
         {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'тюбяй-жарханский',
@@ -5251,7 +5125,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-002', 'frag-003'],
           info: {
             summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
           },
         },
         {
@@ -5259,18 +5133,30 @@ export const ATLAS_BY_YEAR = {
           name: 'Кюндяинский',
           color: '#B597BD',
           fragments: ['frag-030'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'эльгяйский',
           name: 'Эльгяйский',
           color: '#FFDD75',
           fragments: ['frag-027', 'frag-028'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'толонский',
           name: 'Толонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'хоринский',
@@ -5279,7 +5165,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-016', 'frag-017'],
           info: {
             summary:
-              '14 октября 1934 года в состав наслега вошла большая часть территории упразднённого Омот-Омотского наслега.',
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
           },
         },
         {
@@ -5288,7 +5174,8 @@ export const ATLAS_BY_YEAR = {
           color: '#B1A43F',
           fragments: ['frag-018', 'frag-019'],
           info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
           },
         },
         {
@@ -5296,6 +5183,10 @@ export const ATLAS_BY_YEAR = {
           name: 'Кюкяйский',
           color: '#CCEBFF',
           fragments: ['frag-022', 'frag-023'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'сунтарский',
@@ -5303,7 +5194,8 @@ export const ATLAS_BY_YEAR = {
           color: '#DDCCFF',
           fragments: ['frag-032'],
           info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.); Администрация наслега ликвидирована, создано Управление по Сунтарскому наслегу (распоряжение № 255 от 11 марта, с 20 мая 1998 г.); Управление ликвидировано, вновь создана Администрация Сунтарского наслега (распоряжение № 1209 от 5 октября, с 1 октября 1999 г.).',
           },
         },
         {
@@ -5311,18 +5203,30 @@ export const ATLAS_BY_YEAR = {
           name: 'Устьинский',
           color: '#97AEBC',
           fragments: ['frag-015'],
+          info: {
+            summary:
+              '(20 июня 2002 г.) за счёт разукрупнения Кемпендяйского наслега образована Администрация Устьинского наслега.',
+          },
         },
         {
           id: 'туойдахский',
           name: 'Туойдахский',
           color: '#C68958',
           fragments: ['frag-031'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
           color: '#6B9194',
           fragments: ['frag-029'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'хаданский',
@@ -5330,7 +5234,8 @@ export const ATLAS_BY_YEAR = {
           color: '#9F9190',
           fragments: ['frag-012', 'frag-013'],
           info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
           },
         },
         {
@@ -5338,42 +5243,70 @@ export const ATLAS_BY_YEAR = {
           name: 'Илимнирский',
           color: '#ABBEC1',
           fragments: ['frag-034'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'бордонский',
           name: 'Бордонский',
           color: '#956192',
           fragments: ['frag-014'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'тенкинский',
           name: 'Тенкинский',
           color: '#D4A5A5',
           fragments: ['frag-006'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'арылахский',
           name: 'Арылахский',
           color: '#8FBC8F',
           fragments: ['frag-007'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'аллагинский',
           name: 'Аллагинский',
           color: '#DAA520',
           fragments: ['frag-004'],
+          info: {
+            summary:
+              'Аллагинский сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'жарханский',
           name: 'Жарханский',
           color: '#5F9EA0',
           fragments: ['frag-001'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'мар-кюельский',
           name: 'Мар-Кюельский',
           color: '#CD853F',
           fragments: ['frag-024'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'вилючанский',
@@ -5381,7 +5314,8 @@ export const ATLAS_BY_YEAR = {
           color: '#708090',
           fragments: ['frag-010'],
           info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
           },
         },
         {
@@ -5389,24 +5323,40 @@ export const ATLAS_BY_YEAR = {
           name: 'Нахаринский',
           color: '#BC8F8F',
           fragments: ['frag-008'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'куокунинский',
           name: 'Куокунинский',
           color: '#4682B4',
           fragments: ['frag-005'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'крестяхский',
           name: 'Крестяхский',
           color: '#DDA0DD',
           fragments: ['frag-009'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
         {
           id: 'тойбохойский',
           name: 'Тойбохойский',
           color: '#F5F09A',
           fragments: ['frag-011'],
+          info: {
+            summary:
+              'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
+          },
         },
       ],
     },
@@ -5434,19 +5384,29 @@ export const ATLAS_BY_YEAR = {
     internal: {
       title: 'Сунтарский улус (район)',
       period: '2026 гг.',
+      summary:
+        'В настоящее время в результате всех вышеописанных изменений в Сунтарском улусе насчитывается 26 наслегов, объединяющих 39 населённых пунктов.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: 'шеинский-с-шея',
-          name: 'Шеинский (с. Шея',
+          name: 'Шеинский',
           color: '#7696FF',
           fragments: ['frag-021'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Шеинский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'тюбяйский-стюбяй',
-          name: 'Тюбяйский (с.тюбяй',
+          name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Тюбяйский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'тюбяй-жарханский',
@@ -5455,7 +5415,7 @@ export const ATLAS_BY_YEAR = {
           fragments: ['frag-002', 'frag-003'],
           info: {
             summary:
-              'Образован из Оюнского рода, части Батурского рода I Жарханского наслега и части Жуккоянского рода Тюбяйского наслега.',
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Тюбяй-Жарханский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5464,7 +5424,8 @@ export const ATLAS_BY_YEAR = {
           color: '#B597BD',
           fragments: ['frag-030'],
           info: {
-            summary: 'с.Кюндяе',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Кюндяйинский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5473,20 +5434,29 @@ export const ATLAS_BY_YEAR = {
           color: '#FFDD75',
           fragments: ['frag-027', 'frag-028'],
           info: {
-            summary: 'с.Эльгяй',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Эльгяйский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
           id: 'толонский-столон',
-          name: 'Толонский (с.толон',
+          name: 'Толонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Толонский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'хоринский-схоро',
-          name: 'Хоринский (с.хоро',
+          name: 'Хоринский',
           color: '#E79FA0',
           fragments: ['frag-016', 'frag-017'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Хоринский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'кутанинский',
@@ -5494,14 +5464,19 @@ export const ATLAS_BY_YEAR = {
           color: '#B1A43F',
           fragments: ['frag-018', 'frag-019'],
           info: {
-            summary: 'Образован 26 июня 1954 года; в его состав включён Мочусинский наслег.',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Кутанинский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
           id: 'кюкяйский-скюкяй',
-          name: 'Кюкяйский (с.кюкяй',
+          name: 'Кюкяйский',
           color: '#CCEBFF',
           fragments: ['frag-022', 'frag-023'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Кюкейский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'сунтарский',
@@ -5509,16 +5484,18 @@ export const ATLAS_BY_YEAR = {
           color: '#DDCCFF',
           fragments: ['frag-032'],
           info: {
-            summary: 'Образован в 1898 году из родов Сунтар-Абага, Сылай, Павлов и Айдага.',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Сунтарский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
           color: '#97AEBC',
-          fragments: ['frag-015'],
+          fragments: ['frag-029'],
           info: {
-            summary: 'с.Кемпендяй',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Кемпендяйский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5526,12 +5503,20 @@ export const ATLAS_BY_YEAR = {
           name: 'Туойдахский',
           color: '#C68958',
           fragments: ['frag-031'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Туойдахский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'устьинский-сустье',
-          name: 'Устьинский (с.устье',
+          name: 'Устьинский',
           color: '#6B9194',
-          fragments: ['frag-029'],
+          fragments: ['frag-015'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Устьинский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'хаданский',
@@ -5539,7 +5524,8 @@ export const ATLAS_BY_YEAR = {
           color: '#9F9190',
           fragments: ['frag-012', 'frag-013'],
           info: {
-            summary: 'Образован в 1898 году из родов Хадан, Карамда и Бордон.',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Хаданский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5548,7 +5534,8 @@ export const ATLAS_BY_YEAR = {
           color: '#ABBEC1',
           fragments: ['frag-034'],
           info: {
-            summary: 'с.Илимнир',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Илимнирский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5557,14 +5544,19 @@ export const ATLAS_BY_YEAR = {
           color: '#956192',
           fragments: ['frag-014'],
           info: {
-            summary: 'с.Сарданга',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Бордонский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
           id: 'тенкинский-стенкя',
-          name: 'Тенкинский (с.тенкя',
+          name: 'Тенкинский',
           color: '#D4A5A5',
           fragments: ['frag-006'],
+          info: {
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Тенкинский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
+          },
         },
         {
           id: 'арылахский',
@@ -5572,7 +5564,8 @@ export const ATLAS_BY_YEAR = {
           color: '#8FBC8F',
           fragments: ['frag-007'],
           info: {
-            summary: 'с.Усун-Кюель',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Арылахский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5581,7 +5574,8 @@ export const ATLAS_BY_YEAR = {
           color: '#DAA520',
           fragments: ['frag-004'],
           info: {
-            summary: 'с.Аллага',
+            summary:
+              'Администрация Аллагинского наслега ликвидирована, учреждена Администрация сельского поселения «Аллагинский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5590,7 +5584,8 @@ export const ATLAS_BY_YEAR = {
           color: '#5F9EA0',
           fragments: ['frag-001'],
           info: {
-            summary: 'с.Арылах',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Жарханский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5599,7 +5594,8 @@ export const ATLAS_BY_YEAR = {
           color: '#CD853F',
           fragments: ['frag-024'],
           info: {
-            summary: 'с.Мар-Кюель',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Мар-Кюёльский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5608,7 +5604,8 @@ export const ATLAS_BY_YEAR = {
           color: '#708090',
           fragments: ['frag-010'],
           info: {
-            summary: '26 июня 1954 года в состав наслега был включён Верхне-Меитский наслег.',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Вилючанский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5617,7 +5614,8 @@ export const ATLAS_BY_YEAR = {
           color: '#BC8F8F',
           fragments: ['frag-008'],
           info: {
-            summary: 'с.Нахара',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация сельского поселения «Нахаринский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5626,7 +5624,8 @@ export const ATLAS_BY_YEAR = {
           color: '#4682B4',
           fragments: ['frag-005'],
           info: {
-            summary: 'с.Куокуну',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Куокунинский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5635,7 +5634,8 @@ export const ATLAS_BY_YEAR = {
           color: '#DDA0DD',
           fragments: ['frag-009'],
           info: {
-            summary: 'с.Крестях',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Крестяхский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
         {
@@ -5644,7 +5644,8 @@ export const ATLAS_BY_YEAR = {
           color: '#F5F09A',
           fragments: ['frag-011'],
           info: {
-            summary: 'с.Тойбохой',
+            summary:
+              'Администрация ликвидирована, учреждена Администрация муниципального образования «Тойбохойский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
         },
       ],
