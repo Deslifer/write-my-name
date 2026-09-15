@@ -89,8 +89,8 @@ const PLACEHOLDER_D =
 // (границы физически не менялись между этими годами — общий список
 // не копируется, а разделяется, чтобы правка/опечатка чинилась в одном месте)
 const FRAGMENTS_1832 = {
-  'i-жарханский': ['frag-002', 'frag-003', 'frag-021', 'frag-026'],
-  'i-бордонский': ['frag-020', 'frag-025', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  'i-жарханский': ['frag-002', 'frag-003', 'frag-021', 'frag-025'],
+  'i-бордонский': ['frag-020', 'frag-026', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
   хоринский: ['frag-016', 'frag-017', 'frag-019'],
   кангаласский: ['frag-018', 'frag-022'],
   кюкяйский: ['frag-023'],
@@ -113,8 +113,8 @@ const FRAGMENTS_1832 = {
 const FRAGMENTS_1835__37 = {
   'i-жарханский': ['frag-021'],
   'i-жарханский-2': ['frag-003'],
-  тюбяйский: ['frag-002', 'frag-026'],
-  'i-бордонский': ['frag-020', 'frag-025', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  тюбяйский: ['frag-002', 'frag-025'],
+  'i-бордонский': ['frag-020', 'frag-026', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
   хоринский: ['frag-016', 'frag-017', 'frag-019'],
   кангаласский: ['frag-018', 'frag-022'],
   кюкяйский: ['frag-023'],
@@ -138,8 +138,8 @@ const FRAGMENTS_1835__37 = {
 const FRAGMENTS_1930 = {
   бутукайский: ['frag-021'],
   'тюбяй-жарханский': ['frag-003'],
-  тюбяйский: ['frag-002', 'frag-026'],
-  'ii-нерюктяйский': ['frag-025'],
+  тюбяйский: ['frag-002', 'frag-025'],
+  'ii-нерюктяйский': ['frag-026'],
   чакырский: ['frag-030'],
   'i-бордонский': ['frag-028'],
   эльгяйский: ['frag-027'],
@@ -167,8 +167,8 @@ const FRAGMENTS_1934 = {
   бутукайский: ['frag-021'],
   'тюбяй-жарханский': ['frag-003'],
   милякинкий: ['frag-002'],
-  тюбяйский: ['frag-026'],
-  'ii-нерюктяйский': ['frag-025'],
+  тюбяйский: ['frag-025'],
+  'ii-нерюктяйский': ['frag-026'],
   чакырский: ['frag-030'],
   'i-бордонский': ['frag-027', 'frag-028'],
   'iii-бордонский': ['frag-020'],
@@ -193,7 +193,7 @@ const FRAGMENTS_1934 = {
 };
 
 const FRAGMENTS_1956 = {
-  шеинский: ['frag-002', 'frag-003', 'frag-021', 'frag-025', 'frag-026'],
+  шеинский: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
   кюндяинский: ['frag-030'],
   эльгяйский: ['frag-016', 'frag-017', 'frag-020', 'frag-027', 'frag-028', 'frag-033'],
   кутанинский: ['frag-018', 'frag-019', 'frag-022', 'frag-023'],
@@ -210,8 +210,8 @@ const FRAGMENTS_1956 = {
 // Геометрия 1760/1783/1801/1804/1816 идентична (см. пояснение выше про
 // общую геометрию) — набор фрагментов вынесен в одну константу.
 const FRAGMENTS_1816 = {
-  'i-жарханский': ['frag-002', 'frag-003', 'frag-021', 'frag-026'],
-  'i-бордонский': ['frag-020', 'frag-025', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  'i-жарханский': ['frag-002', 'frag-003', 'frag-021', 'frag-025'],
+  'i-бордонский': ['frag-020', 'frag-026', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
   хоринский: ['frag-016', 'frag-017', 'frag-019'],
   кангаласский: ['frag-018', 'frag-022', 'frag-023'],
   'iii-жарханский': [
@@ -893,13 +893,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -996,13 +996,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1108,13 +1108,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1251,13 +1251,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-003', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#78C643',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1378,13 +1378,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1502,13 +1502,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1638,13 +1638,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1783,13 +1783,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -1922,13 +1922,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -2067,13 +2067,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -2215,13 +2215,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'i-бордонский',
@@ -2372,13 +2372,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
@@ -2544,13 +2544,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
@@ -2704,13 +2704,13 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#78C643',
-          fragments: ['frag-002', 'frag-026'],
+          fragments: ['frag-002', 'frag-025'],
         },
         {
           id: 'ii-нерюктяйский',
           name: 'II Нерюктяйский',
           color: '#B597BD',
-          fragments: ['frag-025'],
+          fragments: ['frag-026'],
         },
         {
           id: 'чакырский',
@@ -3623,7 +3623,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-002', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-026', 'frag-025'],
         },
         {
           id: 'чакырский',
@@ -4013,7 +4013,7 @@ export const ATLAS_BY_YEAR = {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4104,7 +4104,7 @@ export const ATLAS_BY_YEAR = {
           id: 'шеинский',
           name: 'Шеинский',
           color: '#7696FF',
-          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-025', 'frag-026'],
+          fragments: ['frag-002', 'frag-003', 'frag-021', 'frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4216,7 +4216,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4325,7 +4325,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4440,7 +4440,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4564,7 +4564,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
         },
         {
           id: 'кюндяинский',
@@ -4761,7 +4761,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
           info: {
             summary: 'За счёт разукрупнения Шеинского Совета образован Тюбяйский сельский Совет народных депутатов и Администрация наслега (постановление от 22 апреля).',
           },
@@ -4996,7 +4996,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
           info: {
             summary: 'Сельский Совет народных депутатов ликвидирован (постановление от 12 октября 1993 г.).',
           },
@@ -5259,7 +5259,7 @@ export const ATLAS_BY_YEAR = {
           id: 'тюбяйский-стюбяй',
           name: 'Тюбяйский',
           color: '#FF9776',
-          fragments: ['frag-025', 'frag-026'],
+          fragments: ['frag-026', 'frag-025'],
           info: {
             summary: 'Администрация ликвидирована, учреждена Администрация муниципального образования «Тюбяйский наслег» (решение от 28 октября 2005 г., с 1 января 2006 г.).',
           },
