@@ -2977,11 +2977,13 @@ export const ATLAS_BY_YEAR = {
     external: {
       title: 'Сунтарский район Якутской АССР',
       period: '1930 гг.',
-      svgUrl: '/maps/external/1930.svg',
+      svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: '1930-external',
           name: 'Сунтарский район Якутской АССР',
+          color: '#DCD7CF',
+          fragments: ['frag-001', 'frag-002', 'frag-003', 'frag-004', 'frag-005', 'frag-006', 'frag-007', 'frag-008', 'frag-009', 'frag-010', 'frag-011', 'frag-012', 'frag-013', 'frag-014', 'frag-015', 'frag-016', 'frag-017', 'frag-018', 'frag-019', 'frag-020', 'frag-021', 'frag-022', 'frag-023', 'frag-024', 'frag-025', 'frag-026', 'frag-027', 'frag-028', 'frag-029', 'frag-030', 'frag-031', 'frag-032', 'frag-033', 'frag-034'],
           info: {
             summary:
               'Улус Вилюйского округа, выделившийся из более крупного административного деления к концу XIX века. Занимал восточную часть современного Сунтарского района.',
@@ -4204,11 +4206,13 @@ export const ATLAS_BY_YEAR = {
     external: {
       title: 'Сунтарский район Якутской АССР',
       period: '1966 гг.',
-      svgUrl: '/maps/external/1966.svg',
+      svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: '1966-external',
           name: 'Сунтарский район Якутской АССР',
+          color: '#DCD7CF',
+          fragments: ['frag-001', 'frag-002', 'frag-003', 'frag-004', 'frag-005', 'frag-006', 'frag-007', 'frag-008', 'frag-009', 'frag-010', 'frag-011', 'frag-012', 'frag-013', 'frag-014', 'frag-015', 'frag-016', 'frag-017', 'frag-018', 'frag-019', 'frag-020', 'frag-021', 'frag-022', 'frag-023', 'frag-024', 'frag-025', 'frag-026', 'frag-027', 'frag-028', 'frag-029', 'frag-030', 'frag-031', 'frag-032', 'frag-033', 'frag-034'],
           info: {
             summary:
               'Улус Вилюйского округа, выделившийся из более крупного административного деления к концу XIX века. Занимал восточную часть современного Сунтарского района.',
@@ -4972,11 +4976,13 @@ export const ATLAS_BY_YEAR = {
     external: {
       title: 'Сунтарский улус Республики Саха (Якутия)',
       period: '1992 гг.',
-      svgUrl: '/maps/external/1992.svg',
+      svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: '1992-external',
           name: 'Сунтарский улус Республики Саха (Якутия)',
+          color: '#DCD7CF',
+          fragments: ['frag-001', 'frag-002', 'frag-003', 'frag-004', 'frag-005', 'frag-006', 'frag-007', 'frag-008', 'frag-009', 'frag-010', 'frag-011', 'frag-012', 'frag-013', 'frag-014', 'frag-015', 'frag-016', 'frag-017', 'frag-018', 'frag-019', 'frag-020', 'frag-021', 'frag-022', 'frag-023', 'frag-024', 'frag-025', 'frag-026', 'frag-027', 'frag-028', 'frag-029', 'frag-030', 'frag-031', 'frag-032', 'frag-033', 'frag-034'],
           info: {
             summary:
               'Улус Вилюйского округа, выделившийся из более крупного административного деления к концу XIX века. Занимал восточную часть современного Сунтарского района.',
@@ -5514,11 +5520,13 @@ export const ATLAS_BY_YEAR = {
     external: {
       title: 'Сунтарский улус Республики Саха (Якутия)',
       period: '2026 гг.',
-      svgUrl: '/maps/external/2026.svg',
+      svgUrl: '/maps/main/main3.svg',
       territories: [
         {
           id: '2026-external',
           name: 'Сунтарский улус Республики Саха (Якутия)',
+          color: '#DCD7CF',
+          fragments: ['frag-001', 'frag-002', 'frag-003', 'frag-004', 'frag-005', 'frag-006', 'frag-007', 'frag-008', 'frag-009', 'frag-010', 'frag-011', 'frag-012', 'frag-013', 'frag-014', 'frag-015', 'frag-016', 'frag-017', 'frag-018', 'frag-019', 'frag-020', 'frag-021', 'frag-022', 'frag-023', 'frag-024', 'frag-025', 'frag-026', 'frag-027', 'frag-028', 'frag-029', 'frag-030', 'frag-031', 'frag-032', 'frag-033', 'frag-034'],
           info: {
             summary:
               'Улус Вилюйского округа, выделившийся из более крупного административного деления к концу XIX века. Занимал восточную часть современного Сунтарского района.',
