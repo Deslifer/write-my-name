@@ -25,8 +25,11 @@ import teacherPhoto from './assets/images/building-teams/building-teams1.jpg';
 import museumPhoto from './assets/images/building-teams/building-teams3.jpg';
 import archivePhoto from './assets/images/building-teams/building-teams4.jpg';
 import keeperPhoto from './assets/images/building-teams/building-teams5.jpg';
+import chirikovaPhoto from './assets/images/building-teams/chirikova.jpg';
+import ivanovaPhoto from './assets/images/building-teams/ivanova.jpg';
 
 const memoryPhoto = null;
+const LIBRARY_PHOTOS = { chirikova: chirikovaPhoto, ivanova: ivanovaPhoto };
 
 const ICONS = { document: Document32Icon, image: Picture24Icon, presentation: Presentation32Icon };
 
@@ -354,7 +357,7 @@ export default function BuildingTeamsPage() {
                 {LIBRARY.people.map((p, i) => (
                   <div className="team-library-person" key={i}>
                     <div className="team-library-person__photo">
-                      <img src={p.photo} alt={p.name} />
+                      <img src={LIBRARY_PHOTOS[p.photo]} alt={p.name} />
                     </div>
                     <span className="team-library-person__name">{p.name}</span>
                     {p.role && <span className="team-library-person__role">{p.role}</span>}
