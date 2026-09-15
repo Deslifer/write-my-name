@@ -300,6 +300,7 @@ a.team-row:hover .team-row__arrow {
 }
 
 .team-timeline__row {
+  position: relative;
   display: grid;
   grid-template-columns: 220px 1fr 240px;
   gap: 16px;
@@ -452,14 +453,14 @@ a.team-row:hover .team-row__arrow {
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
-  gap: 40px;
+  gap: 48px;
   flex-wrap: wrap;
 }
 
 .team-memory-card__photo {
-  flex: 1 1 240px;
-  max-width: 280px;
-  aspect-ratio: 1;
+  flex: 1 1 400px;
+  max-width: 618px;
+  aspect-ratio: 618 / 348;
   border-radius: 8px;
   overflow: hidden;
   background: var(--color-100);
