@@ -17,6 +17,8 @@ function AlbumCard({ album }) {
 }
 
 export default function GalleryPage() {
+  const albums = ALBUMS.filter((album) => !album.hidden);
+
   return (
     <div className="page">
       <Header theme="onLight" />
@@ -30,13 +32,13 @@ export default function GalleryPage() {
           </div>
           <h1 className="awards-page__title">История жизни через фотографии</h1>
 
-          {ALBUMS.length === 0 ? (
+          {albums.length === 0 ? (
             <p className="gallery-page__empty">
               Альбомов пока нет — добавьте папку с фото в <code>public/albums/</code>.
             </p>
           ) : (
             <div className="gallery-grid">
-              {ALBUMS.map((album) => (
+              {albums.map((album) => (
                 <AlbumCard album={album} key={album.id} />
               ))}
             </div>
