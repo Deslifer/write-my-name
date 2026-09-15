@@ -15,7 +15,13 @@
 //      числовым префиксом: 01.jpg, 02.jpg...).
 //   3. (Необязательно) добавьте в папку альбома файл captions.json вида
 //        { "01.jpg": "Подпись к этому фото", "02.jpg": "..." }
-//      Фото без записи в captions.json показываются без подписи.
+//      Фото без записи в captions.json показываются без подписи — если
+//      только в album.json не включён "captionsFromFilename" (см. ниже).
+//   3.1. (Необязательно) чтобы подпись для фото без записи в captions.json
+//      подставлялась автоматически из имени файла (например,
+//      "оз. Мурбай.jpg" -> подпись "оз. Мурбай"; ведущий числовой префикс
+//      вроде "01 " отбрасывается), добавьте в album.json
+//        { "captionsFromFilename": true }
 //   4. (Необязательно) киньте в папку альбома PDF-файл(ы) — на странице
 //      альбома над каруселью появится кнопка со ссылкой на файл (открывается
 //      в новой вкладке). Подпись кнопки по умолчанию — имя файла без
@@ -40,10 +46,14 @@ const OUT_FILE = path.join(ROOT, 'src', 'data', 'albums.generated.json')
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp'])
 const DOC_EXT = new Set(['.pdf'])
 
-// "decoding-names.pdf" -> "decoding names" (используется, когда в album.json
-// нет своей подписи для файла).
+// "01_ozero-murbay.jpg" -> "ozero murbay": убирает расширение, ведущий
+// числовой порядковый префикс и меняет "_"/"-" на пробелы. Используется для
+// подписи PDF-кнопки без своей label в album.json, а также для подписей фото,
+// когда в album.json стоит "captionsFromFilename": true.
 function labelFromFilename(file) {
-  return path.basename(file, path.extname(file)).replace(/[_-]+/g, ' ').trim()
+  const base = path.basename(file, path.extname(file))
+  const withoutIndex = base.replace(/^\d+[\s._-]+/, '')
+  return (withoutIndex || base).replace(/[_-]+/g, ' ').trim()
 }
 
 function stripOrderPrefix(name) {
@@ -100,7 +110,7 @@ function buildAlbums() {
 
     const photos = files.map((file) => ({
       src: `/albums/${encodeURIComponent(folderName)}/${encodeURIComponent(file)}`,
-      caption: captions[file] || '',
+      caption: captions[file] || (meta.captionsFromFilename ? labelFromFilename(file) : ''),
     }))
 
     const docFiles = allFiles
