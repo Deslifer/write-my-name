@@ -5438,15 +5438,21 @@ export const ATLAS_BY_YEAR = {
       territories: [
         {
           id: 'шеинский-с-шея',
-          name: 'Шеинский (с. Шея',
+          name: 'Шеинский',
           color: '#7696FF',
           fragments: ['frag-021'],
+          info: {
+            summary: 'с.Шея',
+          },
         },
         {
           id: 'тюбяйский-стюбяй',
-          name: 'Тюбяйский (с.тюбяй',
+          name: 'Тюбяйский',
           color: '#FF9776',
           fragments: ['frag-025', 'frag-026'],
+          info: {
+            summary: 'с.Тюбяй',
+          },
         },
         {
           id: 'тюбяй-жарханский',
@@ -5478,15 +5484,21 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'толонский-столон',
-          name: 'Толонский (с.толон',
+          name: 'Толонский',
           color: '#99FFB8',
           fragments: ['frag-020', 'frag-033'],
+          info: {
+            summary: 'с.Толон',
+          },
         },
         {
           id: 'хоринский-схоро',
-          name: 'Хоринский (с.хоро',
+          name: 'Хоринский',
           color: '#E79FA0',
           fragments: ['frag-016', 'frag-017'],
+          info: {
+            summary: 'с.Хоро',
+          },
         },
         {
           id: 'кутанинский',
@@ -5499,9 +5511,12 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'кюкяйский-скюкяй',
-          name: 'Кюкяйский (с.кюкяй',
+          name: 'Кюкяйский',
           color: '#CCEBFF',
           fragments: ['frag-022', 'frag-023'],
+          info: {
+            summary: 'с.Кюкяй',
+          },
         },
         {
           id: 'сунтарский',
@@ -5516,7 +5531,7 @@ export const ATLAS_BY_YEAR = {
           id: 'кемпендяйский',
           name: 'Кемпендяйский',
           color: '#97AEBC',
-          fragments: ['frag-015'],
+          fragments: ['frag-029'],
           info: {
             summary: 'с.Кемпендяй',
           },
@@ -5529,9 +5544,12 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'устьинский-сустье',
-          name: 'Устьинский (с.устье',
+          name: 'Устьинский',
           color: '#6B9194',
-          fragments: ['frag-029'],
+          fragments: ['frag-015'],
+          info: {
+            summary: 'с.Устье',
+          },
         },
         {
           id: 'хаданский',
@@ -5562,9 +5580,12 @@ export const ATLAS_BY_YEAR = {
         },
         {
           id: 'тенкинский-стенкя',
-          name: 'Тенкинский (с.тенкя',
+          name: 'Тенкинский',
           color: '#D4A5A5',
           fragments: ['frag-006'],
+          info: {
+            summary: 'с.Тенкя',
+          },
         },
         {
           id: 'арылахский',
