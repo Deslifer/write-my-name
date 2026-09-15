@@ -1333,6 +1333,7 @@ export const ATLAS_BY_YEAR = {
           fragments: [
             'frag-002',
             'frag-003',
+            'frag-004',
             'frag-006',
             'frag-012',
             'frag-013',
@@ -1372,7 +1373,6 @@ export const ATLAS_BY_YEAR = {
           color: '#BEB6AB',
           fragments: [
             'frag-001',
-            'frag-004',
             'frag-005',
             'frag-007',
             'frag-008',
