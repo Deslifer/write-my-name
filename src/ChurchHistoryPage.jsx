@@ -58,12 +58,19 @@ function DocPanel({ title, items }) {
 // Карточка-плитка с мелкой подписью-категорией сверху и названием по
 // центру — паттерн секций "Хроника и летописи церквей" и "Архивные и
 // метрические материалы".
-function TopicCard({ kicker, title }) {
-  return (
-    <div className="church-card">
+function TopicCard({ kicker, title, href }) {
+  const inner = (
+    <>
       <span className="church-card__kicker">{kicker}</span>
       <p className="church-card__title">{title}</p>
-    </div>
+    </>
+  );
+  return href ? (
+    <a href={href} className="church-card" target="_blank" rel="noreferrer">
+      {inner}
+    </a>
+  ) : (
+    <div className="church-card">{inner}</div>
   );
 }
 
@@ -105,12 +112,28 @@ export default function ChurchHistoryPage() {
             <h2 className="church-geo__title">География благочиния (Храмы и Часовни)</h2>
             <div className="church-geo__body">
               <div className="church-geo__tables">
-                {GEOGRAPHY_TABLES.map((t, i) => (
-                  <div className="church-table-card" key={i}>
-                    <span className="church-card__kicker">Таблица</span>
-                    <p className="church-card__title">{t.title}</p>
-                  </div>
-                ))}
+                {GEOGRAPHY_TABLES.map((t, i) => {
+                  const inner = (
+                    <>
+                      <span className="church-card__kicker">Таблица</span>
+                      <p className="church-card__title">{t.title}</p>
+                    </>
+                  );
+                  return t.href ? (
+                    <a
+                      href={t.href}
+                      className="church-table-card"
+                      key={i}
+                      target="_blank"
+                      rel="noreferrer">
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className="church-table-card" key={i}>
+                      {inner}
+                    </div>
+                  );
+                })}
               </div>
 
               <div className="church-parishes">
