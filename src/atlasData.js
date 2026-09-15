@@ -77,9 +77,9 @@ export const YEARS = [
 ];
 export const EXTERNAL_YEARS = [1760, 1899, 1930, 1963, 1966, 1992, 2026];
 export const INTERNAL_YEARS = [
-  1760, 1816, 1832, 1835, 1836, 1841, 1846, 1893, 1894, 1899, 1902, 1906, 1908, 1910, 1913, 1914,
-  1915, 1917, 1920, 1923, 1930, 1932, 1934, 1947, 1954, 1956, 1960, 1963, 1966, 1967, 1973, 1975,
-  1977, 1980, 1992, 2003, 2026,
+  1760, 1783, 1801, 1804, 1816, 1832, 1835, 1836, 1841, 1846, 1893, 1894, 1899, 1902, 1906, 1908,
+  1910, 1913, 1914, 1915, 1917, 1920, 1923, 1930, 1932, 1934, 1947, 1954, 1956, 1960, 1963, 1966,
+  1967, 1973, 1975, 1977, 1980, 1992, 2003, 2026,
 ];
 
 const PLACEHOLDER_D =
@@ -207,126 +207,89 @@ const FRAGMENTS_1956 = {
   тойбохойский: ['frag-011'],
 };
 
+// Геометрия 1760/1783/1801/1804/1816 идентична (см. пояснение выше про
+// общую геометрию) — набор фрагментов вынесен в одну константу.
+const FRAGMENTS_1816 = {
+  'i-жарханский': ['frag-003', 'frag-021', 'frag-025', 'frag-026'],
+  'i-бордонский': ['frag-002', 'frag-020', 'frag-027', 'frag-028', 'frag-030', 'frag-033'],
+  хоринский: ['frag-016', 'frag-017', 'frag-019'],
+  кангаласский: ['frag-018', 'frag-022', 'frag-023'],
+  'iii-жарханский': [
+    'frag-004',
+    'frag-012',
+    'frag-013',
+    'frag-015',
+    'frag-029',
+    'frag-031',
+    'frag-032',
+    'frag-034',
+  ],
+  'ii-бордонский': ['frag-006', 'frag-014'],
+  'ii-жарханский': ['frag-001', 'frag-007', 'frag-008', 'frag-010', 'frag-024'],
+  нахарский: ['frag-005'],
+  нерюктяйский: ['frag-009', 'frag-011'],
+};
+
 export const ATLAS_BY_YEAR = {
   1760: {
     internal: {
-      title: 'Верхневилюйское комиссарство (зимовье)', // TODO: заменить на реальное
+      title: 'Верхневилюйское комиссарство (зимовье)',
       period: '1760 гг.',
       svgUrl: '/maps/main/main3.svg',
       territories: [
         {
-          id: 'raion-02',
-          name: 'Район 2',
-          color: '#C3A6BA',
-          fragments: ['frag-002'],
+          id: 'i-жарханский',
+          name: 'I Жарханский',
+          color: '#7696FF',
+          fragments: FRAGMENTS_1816['i-жарханский'],
         },
         {
-          id: 'raion-04',
-          name: 'Район 4',
-          color: '#87A4A8',
-          fragments: ['frag-005'],
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
         },
         {
-          id: 'raion-05',
-          name: 'Район 5',
-          color: '#D6CC70',
-          fragments: ['frag-006'],
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
         },
         {
-          id: 'raion-08',
-          name: 'Район 8',
-          color: '#956192',
-          fragments: ['frag-009'],
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
         },
         {
-          id: 'raion-09',
-          name: 'Район 9',
-          color: '#6B9194',
-          fragments: ['frag-010', 'frag-008', 'frag-007', 'frag-004', 'frag-001'],
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
         },
         {
-          id: 'raion-10',
-          name: 'Район 10',
-          color: '#9F9190',
-          fragments: ['frag-011'],
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
         },
         {
-          id: 'raion-11',
-          name: 'Район 11',
-          color: '#ABBEC1',
-          fragments: ['frag-012', 'frag-013', 'frag-020', 'frag-033', 'frag-024'],
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
         },
         {
-          id: 'raion-12',
-          name: 'Район 12',
-          color: '#ECAA6D',
-          fragments: ['frag-014'],
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
         },
         {
-          id: 'raion-13',
-          name: 'Район 13',
-          color: '#AC8681',
-          fragments: ['frag-015'],
-        },
-        {
-          id: 'raion-14',
-          name: 'Район 14',
-          color: '#DBB079',
-          fragments: ['frag-016', 'frag-017'],
-        },
-        {
-          id: 'raion-15',
-          name: 'Район 15',
-          color: '#446668',
-          fragments: ['frag-018', 'frag-019'],
-        },
-        {
-          id: 'raion-17',
-          name: 'Район 17',
-          color: '#BDB268',
-          fragments: ['frag-022', 'frag-023'],
-        },
-        {
-          id: 'raion-19',
-          name: 'Район 19',
-          color: '#BE9B47',
-          fragments: ['frag-025', 'frag-026', 'frag-003', 'frag-021'],
-        },
-        {
-          id: 'raion-20',
-          name: 'Район 20',
-          color: '#D16F52',
-          fragments: ['frag-027', 'frag-028'],
-        },
-        {
-          id: 'raion-21',
-          name: 'Район 21',
-          color: '#C7C4E2',
-          fragments: ['frag-029'],
-        },
-        {
-          id: 'raion-22',
-          name: 'Район 22',
-          color: '#B78DA4',
-          fragments: ['frag-030'],
-        },
-        {
-          id: 'raion-23',
-          name: 'Район 23',
-          color: '#87AB8F',
-          fragments: ['frag-031'],
-        },
-        {
-          id: 'raion-24',
-          name: 'Район 24',
-          color: '#B2A091',
-          fragments: ['frag-032'],
-        },
-        {
-          id: 'raion-25',
-          name: 'Район 25',
-          color: '#C68958',
-          fragments: ['frag-034'],
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
         },
       ],
     },
@@ -338,6 +301,177 @@ export const ATLAS_BY_YEAR = {
         {
           id: '1760-external',
           name: 'Верхневилюйское комиссарство (зимовье)',
+        },
+      ],
+    },
+  },
+  1783: {
+    internal: {
+      title: 'Олекминский уезд Якутской области Иркутской губернии',
+      period: '1783 гг.',
+      svgUrl: '/maps/main/main3.svg',
+      territories: [
+        {
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
+        },
+        {
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
+        },
+        {
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
+        },
+        {
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
+        },
+        {
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
+        },
+        {
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
+        },
+        {
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
+        },
+        {
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
+        },
+      ],
+    },
+  },
+  1801: {
+    internal: {
+      title: 'Олекминский округ',
+      period: '1801 гг.',
+      svgUrl: '/maps/main/main3.svg',
+      territories: [
+        {
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
+        },
+        {
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
+        },
+        {
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
+        },
+        {
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
+        },
+        {
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
+        },
+        {
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
+        },
+        {
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
+        },
+        {
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
+        },
+      ],
+    },
+  },
+  1804: {
+    internal: {
+      title: 'Верхневилюйское ведомство Якутской области',
+      period: '1804 гг.',
+      svgUrl: '/maps/main/main3.svg',
+      territories: [
+        {
+          id: 'i-бордонский',
+          name: 'I Бордонский',
+          color: '#FF9776',
+          fragments: FRAGMENTS_1816['i-бордонский'],
+        },
+        {
+          id: 'хоринский',
+          name: 'Хоринский',
+          color: '#78C643',
+          fragments: FRAGMENTS_1816['хоринский'],
+        },
+        {
+          id: 'кангаласский',
+          name: 'Кангаласский',
+          color: '#B597BD',
+          fragments: FRAGMENTS_1816['кангаласский'],
+        },
+        {
+          id: 'iii-жарханский',
+          name: 'III Жарханский',
+          color: '#FFDD75',
+          fragments: FRAGMENTS_1816['iii-жарханский'],
+        },
+        {
+          id: 'ii-бордонский',
+          name: 'II Бордонский',
+          color: '#99FFB8',
+          fragments: FRAGMENTS_1816['ii-бордонский'],
+        },
+        {
+          id: 'ii-жарханский',
+          name: 'II Жарханский',
+          color: '#E79FA0',
+          fragments: FRAGMENTS_1816['ii-жарханский'],
+        },
+        {
+          id: 'нахарский',
+          name: 'Нахарский',
+          color: '#B1A43F',
+          fragments: FRAGMENTS_1816['нахарский'],
+        },
+        {
+          id: 'нерюктяйский',
+          name: 'Нерюктяйский',
+          color: '#CCEBFF',
+          fragments: FRAGMENTS_1816['нерюктяйский'],
         },
       ],
     },
