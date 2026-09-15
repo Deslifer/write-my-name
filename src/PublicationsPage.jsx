@@ -134,7 +134,11 @@ export default function PublicationsPage() {
           </div>
           <h1 className="awards-page__title">Публикаторская деятельность</h1>
 
-          <div className="person-detail__attachment">
+          <a
+            href={`/documents/publications/${encodeURIComponent('Библиография от Яковлева А.Е.')}.pdf`}
+            className="person-detail__attachment"
+            target="_blank"
+            rel="noreferrer">
             <div className="person-detail__attachment-left">
               <span className="person-detail__attachment-icon" aria-hidden="true">
                 📄
@@ -144,7 +148,7 @@ export default function PublicationsPage() {
             <span className="person-detail__attachment-download" aria-hidden="true">
               ⬇
             </span>
-          </div>
+          </a>
 
           <div className="pub-filters">
             <FilterDropdown

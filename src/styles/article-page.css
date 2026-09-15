@@ -312,3 +312,13 @@
   font-size: 18px;
   color: var(--color-300, var(--color-400));
 }
+
+a.person-detail__attachment {
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+a.person-detail__attachment:hover {
+  background: var(--color-150);
+}
