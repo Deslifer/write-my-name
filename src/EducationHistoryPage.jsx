@@ -54,13 +54,20 @@ function DocPanel({ title, items }) {
   );
 }
 
-function TopicCard({ kicker, title, desc }) {
-  return (
-    <div className="edu-card">
+function TopicCard({ kicker, title, desc, href }) {
+  const inner = (
+    <>
       <span className="edu-card__kicker">{kicker}</span>
       <p className="edu-card__title">{title}</p>
       {desc && <span className="edu-card__desc">{desc}</span>}
-    </div>
+    </>
+  );
+  return href ? (
+    <a href={href} className="edu-card edu-card--linked" target="_blank" rel="noreferrer">
+      {inner}
+    </a>
+  ) : (
+    <div className="edu-card">{inner}</div>
   );
 }
 
