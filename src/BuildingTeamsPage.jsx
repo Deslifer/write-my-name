@@ -10,6 +10,7 @@ import {
   MEMORY,
   MUSEUM,
   ARCHIVE,
+  LIBRARY,
 } from './data/buildingTeams.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
@@ -24,8 +25,11 @@ import teacherPhoto from './assets/images/building-teams/building-teams1.jpg';
 import museumPhoto from './assets/images/building-teams/building-teams3.jpg';
 import archivePhoto from './assets/images/building-teams/building-teams4.jpg';
 import keeperPhoto from './assets/images/building-teams/building-teams5.jpg';
+import chirikovaPhoto from './assets/images/building-teams/chirikova.jpg';
+import ivanovaPhoto from './assets/images/building-teams/ivanova.jpg';
 
 const memoryPhoto = null;
+const LIBRARY_PHOTOS = { chirikova: chirikovaPhoto, ivanova: ivanovaPhoto };
 
 const ICONS = { document: Document32Icon, image: Picture24Icon, presentation: Presentation32Icon };
 
@@ -181,10 +185,21 @@ export default function BuildingTeamsPage() {
                     <span className="team-timeline__dot" />
                     <span className="team-timeline__years">{group.years}</span>
                     <span className="team-timeline__spacer" />
-                    <span className="team-timeline__download">
-                      {group.downloadLabel}
-                      <Download24Icon />
-                    </span>
+                    {group.downloadHref ? (
+                      <a
+                        href={group.downloadHref}
+                        className="team-timeline__download"
+                        target="_blank"
+                        rel="noreferrer">
+                        {group.downloadLabel}
+                        <Download24Icon />
+                      </a>
+                    ) : (
+                      <span className="team-timeline__download">
+                        {group.downloadLabel}
+                        <Download24Icon />
+                      </span>
+                    )}
                   </div>
                   <div className="team-timeline__rows">
                     {group.rows.map((r, ri) => (
@@ -212,15 +227,7 @@ export default function BuildingTeamsPage() {
                   </div>
                   <div className="team-sup-card__attachments">
                     {c.attachments.map((a, j) => (
-                      <div className="team-sup-attachment" key={j}>
-                        <span className="team-sup-attachment__icon">
-                          <Document32Icon />
-                        </span>
-                        <span className="team-sup-attachment__label">{a}</span>
-                        <span className="team-sup-attachment__download">
-                          <Download24Icon />
-                        </span>
-                      </div>
+                      <Attachment key={j} label={a.label} href={a.href} />
                     ))}
                   </div>
                 </article>
@@ -260,10 +267,21 @@ export default function BuildingTeamsPage() {
             <div className="team-museum-facts">
               <div className="team-museum-facts__head">
                 <h3 className="team-museum-facts__title">{MUSEUM.factsTitle}</h3>
-                <span className="team-museum-facts__download">
-                  {MUSEUM.downloadLabel}
-                  <Download24Icon />
-                </span>
+                {MUSEUM.downloadHref ? (
+                  <a
+                    href={MUSEUM.downloadHref}
+                    className="team-museum-facts__download"
+                    target="_blank"
+                    rel="noreferrer">
+                    {MUSEUM.downloadLabel}
+                    <Download24Icon />
+                  </a>
+                ) : (
+                  <span className="team-museum-facts__download">
+                    {MUSEUM.downloadLabel}
+                    <Download24Icon />
+                  </span>
+                )}
               </div>
               <div className="team-stats">
                 {MUSEUM.stats.map((s, i) => (
@@ -323,6 +341,27 @@ export default function BuildingTeamsPage() {
               <div className="team-panel__list">
                 {ARCHIVE.creativeItems.map((it, i) => (
                   <DocRow key={i} title={it.title} href={it.href} icon={it.icon} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="team-section">
+            <h2 className="team-section__title">{LIBRARY.title}</h2>
+            <div className="team-archive-row">
+              <div className="team-archive-card">
+                <p className="team-archive-card__desc">{LIBRARY.desc}</p>
+                <Attachment label={LIBRARY.attachmentLabel} href={LIBRARY.attachmentHref} />
+              </div>
+              <div className="team-library-people">
+                {LIBRARY.people.map((p, i) => (
+                  <div className="team-library-person" key={i}>
+                    <div className="team-library-person__photo">
+                      <img src={LIBRARY_PHOTOS[p.photo]} alt={p.name} />
+                    </div>
+                    <span className="team-library-person__name">{p.name}</span>
+                    {p.role && <span className="team-library-person__role">{p.role}</span>}
+                  </div>
                 ))}
               </div>
             </div>
