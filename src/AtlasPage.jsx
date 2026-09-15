@@ -49,9 +49,7 @@ function nearestYear(year, yearsList) {
 // конкретный год), не гадая, как на это отреагирует формула. Год, которого
 // нет в этом списке, всё равно кликабелен — просто у его засечки нет цифры
 // под ней (см. рендер .timeline__major и .timeline__major--unlabeled).
-export const LABELED_YEARS = [
-  1760, 1783, 1801, 1804, 1816, 1832, 1899, 1914, 1930, 1963, 1966, 1992, 2026,
-];
+export const LABELED_YEARS = [1760, 1801, 1816, 1832, 1899, 1914, 1930, 1963, 1966, 1992, 2026];
 
 const PlusIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -503,7 +501,9 @@ export default function AtlasPage() {
                   type="button"
                   className="atlas-page__title-info"
                   aria-label="Подробнее"
-                  onClick={() => setSelected({ name: view.title, info: { summary: view.summary } })}>
+                  onClick={() =>
+                    setSelected({ name: view.title, info: { summary: view.summary } })
+                  }>
                   <Info20Icon />
                 </button>
               )}
