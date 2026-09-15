@@ -230,9 +230,20 @@ a.team-row:hover .team-row__arrow {
 }
 
 .team-timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.team-timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 9px;
+  width: 2px;
+  background: var(--color-150);
 }
 
 .team-timeline__group {
@@ -250,6 +261,8 @@ a.team-row:hover .team-row__arrow {
 }
 
 .team-timeline__dot {
+  position: relative;
+  z-index: 1;
   flex: none;
   width: 20px;
   height: 20px;
@@ -495,8 +508,14 @@ a.team-row:hover .team-row__arrow {
   flex-wrap: wrap;
 }
 
-.team-museum-row__text {
+.team-museum-row__text-col {
   flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.team-museum-row__text {
   margin: 0;
   font-family: var(--font-body);
   font-size: 18px;
@@ -529,7 +548,6 @@ a.team-row:hover .team-row__arrow {
 .team-museum-facts__head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
 }

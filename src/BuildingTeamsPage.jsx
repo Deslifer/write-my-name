@@ -257,11 +257,13 @@ export default function BuildingTeamsPage() {
           </section>
 
           <section className="team-section">
-            <h2 className="team-section__title">
-              Музейное дело. Музей имени С.А.Зверева, школьные музеи
-            </h2>
             <div className="team-museum-row">
-              <p className="team-museum-row__text">{MUSEUM.intro}</p>
+              <div className="team-museum-row__text-col">
+                <h2 className="team-section__title">
+                  Музейное дело. Музей имени С.А.Зверева, школьные музеи
+                </h2>
+                <p className="team-museum-row__text">{MUSEUM.intro}</p>
+              </div>
               <div className="team-museum-row__photo">
                 <img src={museumPhoto} alt="Музейное дело" />
               </div>
