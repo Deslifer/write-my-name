@@ -1,6 +1,7 @@
 {
   "hidden": true,
   "documents": {
-    "decoding.pdf": "Расшифровка названия файлов"
-  }
+    "decoding.pdf": "Расшифровка названия файла-2"
+  },
+  "captionsFromFilename": true
 }
