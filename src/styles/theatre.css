@@ -92,6 +92,9 @@
   color: var(--color-600);
   text-decoration: underline;
   cursor: pointer;
+  background: none;
+  padding: 0;
+  align-self: flex-start;
 }
 
 .theatre-hero__collage {
