@@ -19,7 +19,7 @@ export default function Footer() {
             <p className="footer__col-title">Наследие</p>
             <Link to="/legacy">Наследие краеведа</Link>
             <Link to="/legacy/geographer-historian">Географ-историк</Link>
-            <Link to="/legacy/demographer">Архивист-демограф</Link>
+            <Link to="/legacy/demographer">Исследователь-демограф</Link>
             <Link to="/legacy/building-teams">Выстраивая команды</Link>
           </div>
           <div className="footer__col">
