@@ -17,6 +17,19 @@
   background: linear-gradient(90deg, var(--color-bg-2) 55%, rgba(234, 228, 216, 0) 100%);
 }
 
+/* Картинка сама по себе всегда в родном соотношении сторон (без
+   растяжения), высотой во весь герой и прибита к правому краю — на
+   экранах шире 1512px слева просто останется виден сплошной фон
+   .person-detail__hero-bg, а не растянутая мыльная картинка. */
+.person-detail__hero-bg img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
 .person-detail__hero-inner {
   position: relative;
   height: 100%;
@@ -112,6 +125,12 @@
   .person-detail__hero {
     height: auto;
     padding: 48px 0;
+  }
+  /* height:100% ниже опирается на высоту .person-detail__hero, которая
+     здесь становится auto (по контенту) — процент от auto не считается,
+     так что просто прячем декоративную картинку на этой раскладке. */
+  .person-detail__hero-bg img {
+    display: none;
   }
   .person-detail__hero-photo {
     position: static;

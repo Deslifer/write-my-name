@@ -3,7 +3,8 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
-import backround from './assets/images/institutionArticles/background.jpg';
+import institutionsBg from './assets/images/institutionArticles/background.jpg';
+import timeThreadBg from './assets/images/time-thread/background.jpg';
 
 function ContentBlock({ block }) {
   if (block.type === 'image') {
@@ -94,6 +95,14 @@ function ContentBlock({ block }) {
 export default function ArticlePage(props) {
   const { breadcrumbs, name, role, dates, heroPhoto, heroPhotoSrc, blocks, toc = false } = props;
 
+  // Разные разделы, использующие ArticlePage, получают разный декоративный
+  // фон в геро — какой именно, определяем по breadcrumbs (у каждой статьи
+  // они уже однозначно указывают на "Учреждения и организации района" или
+  // "Времен связующая нить"), а не по отдельному пропу, который пришлось
+  // бы проставлять в каждом файле данных.
+  const isTimeThread = breadcrumbs.some((b) => b.to?.startsWith('/legacy/time-thread'));
+  const heroBg = isTimeThread ? timeThreadBg : institutionsBg;
+
   const tocBlocks = blocks
     .filter((b) => b.type !== 'image' && b.type !== 'image-full')
     .map((b) => (b.type === 'attachment' ? { ...b, title: b.label } : b))
@@ -138,7 +147,7 @@ export default function ArticlePage(props) {
       <main className="person-detail">
         <section className="person-detail__hero">
           <div className="person-detail__hero-bg">
-            <img src={backround} />
+            <img src={heroBg} alt="" />
           </div>
 
           <div className="person-detail__hero-inner">
