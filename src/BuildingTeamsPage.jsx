@@ -15,7 +15,6 @@ import {
 } from './data/buildingTeams.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
-import { Download24Icon } from './assets/icons/Download24Icon.jsx';
 import { Presentation32Icon } from './assets/icons/Presentation32Icon.jsx';
 import { Picture24Icon } from './assets/icons/Picture24Icon.jsx';
 
@@ -84,7 +83,7 @@ function Attachment({ label, href, className = '' }) {
       </span>
       <span className="team-sup-attachment__label">{label}</span>
       <span className="team-sup-attachment__download">
-        <Download24Icon />
+        <ArrowRight24Icon />
       </span>
     </>
   );
@@ -189,12 +188,12 @@ export default function BuildingTeamsPage() {
                         target="_blank"
                         rel="noreferrer">
                         {group.downloadLabel}
-                        <Download24Icon />
+                        <ArrowRight24Icon />
                       </a>
                     ) : (
                       <span className="team-timeline__download">
                         {group.downloadLabel}
-                        <Download24Icon />
+                        <ArrowRight24Icon />
                       </span>
                     )}
                   </div>
@@ -273,12 +272,12 @@ export default function BuildingTeamsPage() {
                     target="_blank"
                     rel="noreferrer">
                     {MUSEUM.downloadLabel}
-                    <Download24Icon />
+                    <ArrowRight24Icon />
                   </a>
                 ) : (
                   <span className="team-museum-facts__download">
                     {MUSEUM.downloadLabel}
-                    <Download24Icon />
+                    <ArrowRight24Icon />
                   </span>
                 )}
               </div>

@@ -5,7 +5,7 @@ import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import { BOOKS, AUTHORSHIP_TYPES, SERIES } from './data/books.js';
 import { Document18Icon } from './assets/icons/Document18Icon.jsx';
-import { Download24Icon } from './assets/icons/Download24Icon.jsx';
+import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 
 // Схлопывает книги одной серии в одну карточку: название серии, диапазон
 // годов всех выпусков и их количество — вместо отдельной карточки на
@@ -148,7 +148,7 @@ export default function PublicationsPage() {
               <span className="person-detail__attachment-label">Библиография от Яковлева А.Е.</span>
             </div>
             <span className="person-detail__attachment-download" aria-hidden="true">
-              <Download24Icon />
+              <ArrowRight24Icon />
             </span>
           </a>
 

@@ -6,7 +6,6 @@ import ALBUMS from './data/albums.generated.json';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
-import { Download24Icon } from './assets/icons/Download24Icon.jsx';
 
 const EXIT_MS = 550;
 
@@ -182,7 +181,7 @@ export default function AlbumPage({ slug, breadcrumb }) {
                   <span className="album-page__document-label">{doc.label}</span>
                 </span>
                 <span className="album-page__document-download">
-                  <Download24Icon />
+                  <ArrowRight24Icon />
                 </span>
               </a>
             ))}

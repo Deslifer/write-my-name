@@ -3,7 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
 import { Info20Icon } from './assets/icons/Info20Icon.jsx';
-import { Download24Icon } from './assets/icons/Download24Icon.jsx';
+import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 
 // Вспомогательные функции для расчета шкалы на основе переданного массива годов
@@ -123,7 +123,7 @@ function TerritoryModal({ territory, onClose }) {
             rel="noreferrer">
             <span className="territory-modal__doc-title">{territory.info.doc.title}</span>
             <span className="territory-modal__doc-download">
-              <Download24Icon />
+              <ArrowRight24Icon />
             </span>
           </a>
         )}
