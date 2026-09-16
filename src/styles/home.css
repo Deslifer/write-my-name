@@ -568,34 +568,47 @@
 
   /* Ниже этой ширины шапка переходит на гамбургер (см. base.css), а
      герой — из абсолютно спозиционированной композиции "текст слева,
-     портрет справа внахлёст" в вертикальный поток: портрет сверху,
-     текст под ним по центру. Фото и градиент теперь занимают только
-     верхнюю "фото-зону" фиксированной высоты (--hero-photo-h), а не
-     всю (растущую от текста) высоту героя — иначе портрет визуально
-     тонул в разросшемся тёмном фоне. Портрет прибит к низу именно
-     этой зоны (тем же трюком, что и на десктопе), а текст просто идёт
-     ниже в потоке — там, где фото уже закончилось, у .hero есть свой
-     тёмный сплошной фон (var(--color-700)), так что светлый текст
-     остаётся читаемым без смены цветов. */
+     портрет справа внахлёст" в два вертикальных блока: сначала текст
+     (на сплошном тёмном фоне самого .hero, сразу под шапкой — так
+     шапка физически не может наложиться на портрет), затем отдельным
+     блоком фото с портретом, прибитым к его низу (тем же трюком, что
+     и на десктопе, только в рамках своего собственного маленького
+     блока с фиксированной высотой, а не всего героя). Оригинальные
+     .hero__bg/.hero__gradient (на всю ширину .hero) тут не нужны —
+     у блока с фото своя картинка через ту же --hero-bg-image. */
   .hero {
-    --hero-photo-h: min(64vh, 560px);
+    --hero-photo-h: 480px;
     height: auto;
     min-height: 0;
   }
   .hero__bg,
   .hero__gradient {
-    top: 0;
-    bottom: auto;
-    height: var(--hero-photo-h);
+    display: none;
   }
   .hero__inner {
     height: auto;
-    padding: 0 24px 60px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .hero__text {
+    position: static;
+    left: auto;
+    top: auto;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 560px;
+    padding: 140px 24px 40px;
+    align-items: center;
+    text-align: center;
   }
   .hero__photo-slot {
     display: block;
     position: relative;
     height: var(--hero-photo-h);
+    background-image: var(--hero-bg-image);
+    background-size: cover;
+    background-position: center;
   }
   .hero__portrait {
     position: absolute;
@@ -606,24 +619,17 @@
     width: min(320px, 60vw);
     max-width: 90vw;
   }
-  .hero__text {
-    position: static;
-    left: auto;
-    top: auto;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 560px;
-    align-items: center;
-    text-align: center;
-  }
 }
 
 @media (max-width: 720px) {
   :root {
     --side-pad: 24px;
   }
-  .hero__inner {
-    padding: 0 24px 48px;
+  .hero {
+    --hero-photo-h: 380px;
+  }
+  .hero__text {
+    padding: 130px 24px 32px;
   }
   .hero__portrait {
     width: min(220px, 55vw);

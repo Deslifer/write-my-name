@@ -124,13 +124,10 @@ const BOOKS = [
 
 function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" style={{ '--hero-bg-image': `url(${heroBg})` }}>
       <div className="hero__bg" style={{ backgroundImage: `url(${heroBg})` }} />
       <div className="hero__gradient" />
       <div className="hero__inner">
-        <div className="hero__photo-slot">
-          <img src={portrait} alt="Аркадий Егорович Яковлев" className="hero__portrait" />
-        </div>
         <div className="hero__text">
           <span className="hero__years">1976–2024</span>
           <h1 className="hero__title">Напишите имя мое…</h1>
@@ -138,6 +135,9 @@ function Hero() {
             Сайт памяти Аркадия Егоровича Яковлева — историка, географа, педагога, архивиста,
             краеведа и патриота
           </p>
+        </div>
+        <div className="hero__photo-slot">
+          <img src={portrait} alt="Аркадий Егорович Яковлев" className="hero__portrait" />
         </div>
       </div>
     </section>
