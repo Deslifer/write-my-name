@@ -161,7 +161,7 @@
 .person-detail__quote {
   width: 100%;
   box-sizing: border-box;
-  background: var(--color-bg-2);
+  background: var(--color-50);
   border-radius: 16px;
   padding: 40px;
   display: flex;
