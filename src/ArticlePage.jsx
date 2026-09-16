@@ -29,6 +29,21 @@ function ContentBlock({ block }) {
       </div>
     );
   }
+  // Выделенная цитата — блок с собственным фоном, отделяющий важный
+  // итоговый текст (например, обращение автора) от обычного потока
+  // абзацев.
+  if (block.type === 'quote') {
+    return (
+      <div className="person-detail__quote" id={block.id}>
+        {block.paragraphs?.map((p, i) => (
+          <p key={i} className="person-detail__quote-text">
+            {p}
+          </p>
+        ))}
+        {block.byline && <p className="person-detail__quote-byline">{block.byline}</p>}
+      </div>
+    );
+  }
   // Карточка-вложение — ссылка на скачиваемый файл (например, краткая
   // библиография отдельным документом). Реального файла у нас нет, поэтому
   // кнопка скачивания статична — просто повторяет вид макета.

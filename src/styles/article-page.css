@@ -157,6 +157,34 @@
   line-height: 30px;
 }
 
+/* ==================== Выделенная цитата ==================== */
+.person-detail__quote {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-bg-2);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.person-detail__quote-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-700);
+}
+
+.person-detail__quote-byline {
+  margin: 16px 0 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-600);
+}
+
 .person-detail__figure {
   width: 100%;
   display: flex;
