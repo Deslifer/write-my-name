@@ -10,13 +10,13 @@ function ContentBlock({ block }) {
   if (block.type === 'image') {
     return (
       <div className="person-detail__figure">
-        <div className="person-detail__figure-card">
-          {block.src ? (
-            <img src={block.src} alt={block.label || block.caption || ''} />
-          ) : (
+        {block.src ? (
+          <img className="person-detail__figure-img" src={block.src} alt={block.label || block.caption || ''} />
+        ) : (
+          <div className="person-detail__figure-card">
             <PlaceholderPhoto label={block.label} />
-          )}
-        </div>
+          </div>
+        )}
         {block.caption && <p className="person-detail__figure-caption">{block.caption}</p>}
       </div>
     );
@@ -25,13 +25,11 @@ function ContentBlock({ block }) {
   // когда в макете это просто прямая иллюстрация в потоке текста (660x623 у
   // "Краеведов"), а не фото-цитата в карточке (как у Бүлүүйүскэя).
   if (block.type === 'image-full') {
-    return (
-      <div className="person-detail__figure-full">
-        {block.src ? (
-          <img src={block.src} alt={block.label || ''} />
-        ) : (
-          <PlaceholderPhoto label={block.label} />
-        )}
+    return block.src ? (
+      <img className="person-detail__figure-full" src={block.src} alt={block.label || ''} />
+    ) : (
+      <div className="person-detail__figure-full person-detail__figure-full--placeholder">
+        <PlaceholderPhoto label={block.label} />
       </div>
     );
   }
@@ -72,15 +70,20 @@ function ContentBlock({ block }) {
   return (
     <div className="person-detail__section" id={block.id}>
       {block.title && <h2 className="person-detail__section-title">{block.title}</h2>}
-      {block.images?.map((img, i) => (
-        <div key={i} className={`article-image ${img.wide ? 'article-image--wide' : ''}`}>
-          {img.src ? (
-            <img src={img.src} alt={img.label || ''} />
-          ) : (
+      {block.images?.map((img, i) =>
+        img.src ? (
+          <img
+            key={i}
+            className={`article-image ${img.wide ? 'article-image--wide' : ''}`}
+            src={img.src}
+            alt={img.label || ''}
+          />
+        ) : (
+          <div key={i} className={`article-image article-image--placeholder ${img.wide ? 'article-image--wide' : ''}`}>
             <PlaceholderPhoto label={img.label} />
-          )}
-        </div>
-      ))}
+          </div>
+        ),
+      )}
       {block.paragraphs?.map((p, i) => (
         <p key={i} className="bio-text__p person-detail__p">
           {p}

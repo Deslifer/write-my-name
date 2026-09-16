@@ -222,6 +222,17 @@
   gap: 16px;
 }
 
+/* Картинка сама по себе рендерится в родном соотношении сторон, без
+   рамки-карточки — рамка (аспект, паддинг, фон, тень) остаётся только для
+   заглушки, у которой нет собственных пропорций. */
+.person-detail__figure-img {
+  display: block;
+  width: 100%;
+  max-width: 516px;
+  height: auto;
+  border-radius: 4px;
+}
+
 .person-detail__figure-card {
   width: 100%;
   max-width: 516px;
@@ -238,14 +249,6 @@
   font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-400);
-}
-
-.person-detail__figure-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2px;
-  display: block;
 }
 
 .person-detail__figure-caption {
@@ -284,10 +287,15 @@
 }
 
 .person-detail__figure-full {
+  display: block;
   width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.person-detail__figure-full--placeholder {
   aspect-ratio: 660 / 623;
   background: var(--color-100);
-  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -297,14 +305,6 @@
   font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-400);
-}
-
-.person-detail__figure-full img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2px;
-  display: block;
 }
 
 @media (max-width: 1100px) {
