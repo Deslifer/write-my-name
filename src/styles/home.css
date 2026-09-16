@@ -525,8 +525,36 @@
   .atlas__placeholder {
     max-width: 100%;
   }
+  /* Коллаж собран из 4 фото с абсолютным позиционированием внахлёст,
+     подогнанным под фиксированную ширину десктопного контейнера — при
+     сужении вьюпорта фото начинали налезать на текст слева, поэтому
+     раньше коллаж просто прятали целиком. Вместо этого превращаем его
+     в обычную сетку 2×2 в потоке страницы — фото остаются видимыми на
+     любой ширине. */
+  .gallery {
+    flex-direction: column;
+  }
+  .gallery__text {
+    max-width: 100%;
+  }
   .gallery__collage {
-    display: none;
+    position: static;
+    margin: 0;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .collage--tall,
+  .collage--small,
+  .collage--wide,
+  .collage--medium {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
   }
 
   /* Ниже этой ширины шапка переходит на гамбургер (см. base.css), а
