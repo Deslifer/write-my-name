@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
+import backround from './assets/images/institutionArticles/background.jpg';
 
 function ContentBlock({ block }) {
   if (block.type === 'image') {
@@ -25,7 +26,11 @@ function ContentBlock({ block }) {
   if (block.type === 'image-full') {
     return (
       <div className="person-detail__figure-full">
-        {block.src ? <img src={block.src} alt={block.label || ''} /> : <PlaceholderPhoto label={block.label} />}
+        {block.src ? (
+          <img src={block.src} alt={block.label || ''} />
+        ) : (
+          <PlaceholderPhoto label={block.label} />
+        )}
       </div>
     );
   }
@@ -68,7 +73,11 @@ function ContentBlock({ block }) {
       {block.title && <h2 className="person-detail__section-title">{block.title}</h2>}
       {block.images?.map((img, i) => (
         <div key={i} className={`article-image ${img.wide ? 'article-image--wide' : ''}`}>
-          {img.src ? <img src={img.src} alt={img.label || ''} /> : <PlaceholderPhoto label={img.label} />}
+          {img.src ? (
+            <img src={img.src} alt={img.label || ''} />
+          ) : (
+            <PlaceholderPhoto label={img.label} />
+          )}
         </div>
       ))}
       {block.paragraphs?.map((p, i) => (
@@ -83,16 +92,7 @@ function ContentBlock({ block }) {
 }
 
 export default function ArticlePage(props) {
-  const {
-    breadcrumbs,
-    name,
-    role,
-    dates,
-    heroPhoto,
-    heroPhotoSrc,
-    blocks,
-    toc = false,
-  } = props;
+  const { breadcrumbs, name, role, dates, heroPhoto, heroPhotoSrc, blocks, toc = false } = props;
 
   const tocBlocks = blocks
     .filter((b) => b.type !== 'image' && b.type !== 'image-full')
@@ -137,7 +137,10 @@ export default function ArticlePage(props) {
 
       <main className="person-detail">
         <section className="person-detail__hero">
-          <div className="person-detail__hero-bg" />
+          <div className="person-detail__hero-bg">
+            <img src={backround} />
+          </div>
+
           <div className="person-detail__hero-inner">
             <div className="bio-breadcrumbs">
               {breadcrumbs.map((b, i) => (
