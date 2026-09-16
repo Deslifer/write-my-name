@@ -1,9 +1,9 @@
-import heroPhoto from '../../assets/images/institutionArticles/tuberculosisHouse/hero.jpg';
-import staff1950 from '../../assets/images/institutionArticles/tuberculosisHouse/staff-1950.jpg';
-import report1952 from '../../assets/images/institutionArticles/tuberculosisHouse/report-1952.jpg';
-import beds1952 from '../../assets/images/institutionArticles/tuberculosisHouse/beds-1952.jpg';
-import composition1952 from '../../assets/images/institutionArticles/tuberculosisHouse/composition-1952.jpg';
-import efficacy1952 from '../../assets/images/institutionArticles/tuberculosisHouse/efficacy-1952.jpg';
+import patients1952Photo from '../../assets/images/institutionArticles/tuberculosisHouse/1.jpg';
+import staff1950 from '../../assets/images/institutionArticles/tuberculosisHouse/2.jpg';
+import report1952 from '../../assets/images/institutionArticles/tuberculosisHouse/3.jpg';
+import beds1952 from '../../assets/images/institutionArticles/tuberculosisHouse/4.jpg';
+import composition1952 from '../../assets/images/institutionArticles/tuberculosisHouse/5.jpg';
+import efficacy1952 from '../../assets/images/institutionArticles/tuberculosisHouse/6.jpg';
 
 export const tuberculosisHouse = {
   breadcrumbs: [
@@ -14,8 +14,6 @@ export const tuberculosisHouse = {
   ],
   name: 'Илимнирский туберкулезный детский дом',
   role: 'Подбор документов',
-  heroPhoto: 'Илимнирский туберкулезный детский дом, фото',
-  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {
@@ -88,6 +86,7 @@ export const tuberculosisHouse = {
     {
       id: 'patients-1952',
       title: 'III. Контингент больных и прием их',
+      images: [{ src: patients1952Photo, label: 'Контингент больных по возрастным группам', wide: true }],
       paragraphs: [
         'Число больных — 77. а) по направлениям тубдиспансеров, туботделений, поликлиник (амбул.) и других внебольничных учреждений — 10 чел., б) доставленных скорой помощью — нет, в) переведенных из нетуббольниц или отделений — …, г) прочие — 2.',
         'Из числа поступивших было: а) инвалидов Отеч. войны — …, б) детей до 14 л. включит. — 53 ч., в) подростков — 24, г) жителей др. городов данной области — 1, д) жителей сельской местности данной области — 76 чел.',
