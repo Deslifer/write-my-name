@@ -5,6 +5,7 @@ import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import newspaper1 from './assets/images/theatre/newspaper-1.png';
 import { Medal32Icon } from './assets/icons/Medal32Icon.jsx';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 import theatre1 from './assets/images/theatre/theatre1.jpg';
 import theatre2 from './assets/images/theatre/theatre2.jpg';
 import theatre3 from './assets/images/theatre/theatre3.jpg';
@@ -98,7 +99,7 @@ function DetailsModal({ open, onClose }) {
         role="dialog"
         aria-label={AWARD_DETAILS.title}>
         <button className="sources-modal__close" onClick={onClose} aria-label="Закрыть">
-          ✕
+          <Close24Icon />
         </button>
         <h3 className="sources-modal__title">{AWARD_DETAILS.title}</h3>
         <div className="sources-modal__body">
@@ -266,7 +267,7 @@ export default function TheatrePage() {
             className="theatre-lightbox__close"
             aria-label="Закрыть"
             onClick={() => setLightboxPhoto(null)}>
-            ✕
+            <Close24Icon />
           </button>
           <div className="theatre-lightbox__frame" onClick={(e) => e.stopPropagation()}>
             {lightboxPhoto.src ? (

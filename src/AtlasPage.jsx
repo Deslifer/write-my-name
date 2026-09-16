@@ -4,6 +4,7 @@ import Footer from './Footer.jsx';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
 import { Info20Icon } from './assets/icons/Info20Icon.jsx';
 import { Download24Icon } from './assets/icons/Download24Icon.jsx';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 
 // Вспомогательные функции для расчета шкалы на основе переданного массива годов
 function yearIndexToPercent(index, yearsList) {
@@ -62,11 +63,6 @@ const MinusIcon = () => (
     <path d="M4 10h12" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
-const CloseIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-    <path d="M4 4l10 10M14 4L4 14" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
 
 function TerritoryModal({ territory, onClose }) {
   const [open, setOpen] = useState(false);
@@ -100,7 +96,7 @@ function TerritoryModal({ territory, onClose }) {
         role="dialog"
         aria-label={territory.name}>
         <button className="territory-modal__close" onClick={onClose} aria-label="Закрыть">
-          <CloseIcon />
+          <Close24Icon />
         </button>
         {territory.color && (
           <div className="territory-modal__swatch" style={{ background: territory.color }} />
@@ -169,7 +165,7 @@ function SourcesModal({ open, onClose }) {
         role="dialog"
         aria-label="Источники и материалы">
         <button className="sources-modal__close" onClick={onClose} aria-label="Закрыть">
-          <CloseIcon />
+          <Close24Icon />
         </button>
         <h3 className="sources-modal__title">
           Источники и материалы для создания интерактивной карты Сунтарского района

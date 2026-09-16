@@ -13,6 +13,7 @@ import {
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 
 // Замените на реальные файлы — просто положите их в
 // src/assets/images/demographer/ с этими именами, всё остальное
@@ -258,7 +259,7 @@ export default function DemographerPage() {
             className="theatre-lightbox__close"
             aria-label="Закрыть"
             onClick={() => setVideoIndex(null)}>
-            ✕
+            <Close24Icon />
           </button>
           <div className="theatre-lightbox__frame" onClick={(e) => e.stopPropagation()}>
             <video

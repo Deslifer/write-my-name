@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import keyEvents3 from './assets/images/key-events/key-events3.jpg';
 import keyEvents4 from './assets/images/key-events/key-events4.jpg';
@@ -57,14 +58,7 @@ function ReadMoreModal({ open, onClose }) {
         role="dialog"
         aria-modal="true">
         <button className="legacy-modal__close" onClick={onClose} aria-label="Закрыть">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M6 6l12 12M18 6L6 18"
-              stroke="#2C2822"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-          </svg>
+          <Close24Icon />
         </button>
         <div className="legacy-modal__scroll">
           <p className="legacy-modal__p">{INTRO_TEXT}</p>

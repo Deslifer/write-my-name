@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import { ERAS, PRESENTATION, PANELS, CLIPPINGS } from './data/educationHistory.js';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 
 // Замените на реальные файлы — просто положите их в
 // src/assets/images/education-history/ (и .../clippings/) и поправьте
@@ -173,7 +174,7 @@ export default function EducationHistoryPage() {
             className="theatre-lightbox__close"
             aria-label="Закрыть"
             onClick={() => setLightboxIndex(null)}>
-            ✕
+            <Close24Icon />
           </button>
           <div className="theatre-lightbox__frame" onClick={(e) => e.stopPropagation()}>
             <img src={lightboxSrc} alt={CLIPPINGS[lightboxIndex]?.alt || ''} />
