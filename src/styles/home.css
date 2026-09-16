@@ -37,7 +37,7 @@
 .hero__portrait {
   position: absolute;
   left: 671px;
-  top: 177px;
+  bottom: 0;
   width: 703px;
   height: auto;
   max-width: calc(100% - 671px);
@@ -578,7 +578,7 @@
   .hero__portrait {
     position: static;
     left: auto;
-    top: auto;
+    bottom: auto;
     width: min(320px, 60vw);
     max-width: 100%;
   }
