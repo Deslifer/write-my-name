@@ -1,3 +1,24 @@
+import sport3Img from '../../assets/images/institutionArticles/sport/sport-3.jpg';
+import sport6Img from '../../assets/images/institutionArticles/sport/sport-6.jpg';
+import sport7Img from '../../assets/images/institutionArticles/sport/sport-7.jpg';
+import sport8Img1 from '../../assets/images/institutionArticles/sport/sport-8-1.jpg';
+import sport8Img2 from '../../assets/images/institutionArticles/sport/sport-8-2.jpg';
+import sport11Img from '../../assets/images/institutionArticles/sport/sport-11.jpg';
+import sport12Img from '../../assets/images/institutionArticles/sport/sport-12.jpg';
+import sport15Img from '../../assets/images/institutionArticles/sport/sport-15.jpg';
+import sport16Img from '../../assets/images/institutionArticles/sport/sport-16.jpg';
+import sport17Img from '../../assets/images/institutionArticles/sport/sport-17.jpg';
+import sport18Img from '../../assets/images/institutionArticles/sport/sport-18.jpg';
+import sport19Img from '../../assets/images/institutionArticles/sport/sport-19.jpg';
+import sport20Img from '../../assets/images/institutionArticles/sport/sport-20.jpg';
+import sport21Img from '../../assets/images/institutionArticles/sport/sport-21.jpg';
+import sport24Img from '../../assets/images/institutionArticles/sport/sport-24.jpg';
+import sport25Img from '../../assets/images/institutionArticles/sport/sport-25.jpg';
+import sport26Img from '../../assets/images/institutionArticles/sport/sport-26.jpg';
+import sport28Img from '../../assets/images/institutionArticles/sport/sport-28.jpg';
+import sport29Img from '../../assets/images/institutionArticles/sport/sport-29.jpg';
+import sport30Img from '../../assets/images/institutionArticles/sport/sport-30.jpg';
+
 export const sport = {
   breadcrumbs: [
     { label: 'Наследие', to: '/legacy' },
@@ -35,7 +56,7 @@ export const sport = {
     {
       id: 'sport-3',
       title: 'Хайыһарынан күрэхтэһии',
-      images: [{ label: 'Хайыһарынан күрэхтэһиигэ', wide: true }],
+      images: [{ src: sport3Img, label: 'Хайыһарынан күрэхтэһиигэ', wide: true }],
       byline: 'И. Пахомов.',
       source: 'Сталин суола. – 1949. – Кулун тутар 18 к. - № 11.',
     },
@@ -61,18 +82,21 @@ export const sport = {
     {
       id: 'sport-6',
       title: 'Хайыһарынан оройуоннай күрэхтэһии түмүктэрэ',
-      images: [{ label: 'Хайыһарынан оройуоннай күрэхтэһии түмүктэрэ', wide: true }],
+      images: [{ src: sport6Img, label: 'Хайыһарынан оройуоннай күрэхтэһии түмүктэрэ', wide: true }],
     },
     {
       id: 'sport-7',
       title: 'Саахымат уонна дуомат турнирыгар',
-      images: [{ label: 'Саахымат уонна дуобат чемпионнаттарын түмүгэ' }],
+      images: [{ src: sport7Img, label: 'Саахымат уонна дуобат чемпионнаттарын түмүгэ' }],
       source: 'Сталин суола. – 1952. – Муус устар 1 к. - № 14.',
     },
     {
       id: 'sport-8',
       title: 'Ытыы куоталаһыытын түмүгэ',
-      images: [{ label: 'Ытыы куоталаһыытын түмүгэ, 1' }, { label: 'Ытыы куоталаһыытын түмүгэ, 2' }],
+      images: [
+        { src: sport8Img1, label: 'Ытыы куоталаһыытын түмүгэ, 1' },
+        { src: sport8Img2, label: 'Ытыы куоталаһыытын түмүгэ, 2' },
+      ],
       byline: 'Г. Семенов, ДОСААФ оройуоннааҕы комитетын председателэ.',
       source: 'Сталин суола. – 1952. – Муус устар 29 к. - № 22.',
     },
@@ -96,14 +120,14 @@ export const sport = {
     {
       id: 'sport-11',
       title: 'Состязания лыжников района',
-      images: [{ label: 'Состязания лыжников района' }],
+      images: [{ src: sport11Img, label: 'Состязания лыжников района' }],
       byline: 'С. Зедгенизев, председатель районного комитета физкультуры и спорта.',
       source: 'Ленинское знамя. – 1957. – 6 апреля. - № 28.',
     },
     {
       id: 'sport-12',
       title: 'Закончились соревнования',
-      images: [{ label: 'Закончились соревнования' }],
+      images: [{ src: sport12Img, label: 'Закончились соревнования' }],
       byline: 'С. Трофимов, главный судья соревнований.',
       source: 'Ленинское знамя. – 1957. – 24 апреля. - № 33.',
     },
@@ -133,49 +157,49 @@ export const sport = {
     {
       id: 'sport-15',
       title: 'Эдэр бөтөстөр ситиһиилэрэ',
-      images: [{ label: 'Эдэр бөтөстөр ситиһиилэрэ' }],
+      images: [{ src: sport15Img, label: 'Эдэр бөтөстөр ситиһиилэрэ' }],
       byline: 'В. Меркурьев.',
       source: 'Ленинскэй знамя. – 1960. – Тохсунньу 9 к. - № 3.',
     },
     {
       id: 'sport-16',
       title: 'Көбүөргэ күөн көрсүһүүлэр',
-      images: [{ label: 'Көбүөргэ күөн көрсүһүүлэр' }],
+      images: [{ src: sport16Img, label: 'Көбүөргэ күөн көрсүһүүлэр' }],
       byline: 'Биһиги корр.',
       source: 'Ленинскэй знамя. – 1960. – Тохсунньу 13 к. - № 4.',
     },
     {
       id: 'sport-17',
       title: 'Турнирдар түмүктэннилэр',
-      images: [{ label: 'Турнирдар түмүктэннилэр' }],
+      images: [{ src: sport17Img, label: 'Турнирдар түмүктэннилэр' }],
       byline: 'Биһиги корр.',
       source: 'Ленинскэй знамя. – 1960. – Тохсунньу 20 к. - № 6.',
     },
     {
       id: 'sport-18',
       title: 'Бөҕөстөр Тойбохой кулуубугар',
-      images: [{ label: 'Бөҕөстөр Тойбохой кулуубугар' }],
+      images: [{ src: sport18Img, label: 'Бөҕөстөр Тойбохой кулуубугар' }],
       byline: 'Биһиги корр.',
       source: 'Ленинскэй знамя. – 1960. – Тохсунньу 27 к. - № 8.',
     },
     {
       id: 'sport-19',
       title: 'Кыһыҥҥы троеборие түмүгэ',
-      images: [{ label: 'Кыһыҥҥы троеборие түмүгэ' }],
+      images: [{ src: sport19Img, label: 'Кыһыҥҥы троеборие түмүгэ' }],
       byline: 'Л. Гурьев, оройуоннааҕы спортивнай обществолар союзтарын председателэ.',
       source: 'Ленинскэй знамя. – 1960. – Муус устар 2 к. - № 27.',
     },
     {
       id: 'sport-20',
       title: 'Биһиги спортсменнарбыт Үөһээ-Бүлүүгэ',
-      images: [{ label: 'Биһиги спортсменнарбыт Үөһээ-Бүлүүгэ' }],
+      images: [{ src: sport20Img, label: 'Биһиги спортсменнарбыт Үөһээ-Бүлүүгэ' }],
       byline: 'Л. Гурьев, оройуоннааҕы спортивнай общество председателэ.',
       source: 'Ленинскэй знамя. – 1960. – Муус устар 16 к. - № 31.',
     },
     {
       id: 'sport-21',
       title: 'Бастакы көрсүһүү - инники улахан күрэхтэһии саҕаланыаҕа',
-      images: [{ label: 'Бастакы көрсүһүү' }],
+      images: [{ src: sport21Img, label: 'Бастакы көрсүһүү' }],
       byline: 'В. Федоров.',
       source: 'Ленинскэй знамя. – 1961. - Тохсунньу 4 к. - № 1.',
     },
@@ -198,21 +222,21 @@ export const sport = {
     {
       id: 'sport-24',
       title: 'Куоталаһыы тэрээһини эрэйэр',
-      images: [{ label: 'Куоталаһыы тэрээһини эрэйэр' }],
+      images: [{ src: sport24Img, label: 'Куоталаһыы тэрээһини эрэйэр' }],
       byline: 'И. Игнатьев.',
       source: 'Ленинскэй знамя. – 1961. – Муус устар 4 к. - № 27.',
     },
     {
       id: 'sport-25',
       title: 'Хайыһарга уонна ытыыга күрэхтэстилэр',
-      images: [{ label: 'Хайыһарга уонна ытыыга күрэхтэстилэр' }],
+      images: [{ src: sport25Img, label: 'Хайыһарга уонна ытыыга күрэхтэстилэр' }],
       byline: 'В. Федоров.',
       source: 'Ленинскэй знамя. – 1961. – Муус устар 7 к. - № 28.',
     },
     {
       id: 'sport-26',
       title: 'Оройуон командата - үһүс мистэҕэ',
-      images: [{ label: 'Оройуон командата - үһүс мистэҕэ' }],
+      images: [{ src: sport26Img, label: 'Оройуон командата - үһүс мистэҕэ' }],
       byline: 'В. Федоров.',
       source: 'Ленинскэй знамя. – 1961. – Муус устар 18 к. - № 31.',
     },
@@ -229,21 +253,21 @@ export const sport = {
     {
       id: 'sport-28',
       title: 'Рингаҕа киирсиһиилэр',
-      images: [{ label: 'Рингаҕа киирсиһиилэр' }],
+      images: [{ src: sport28Img, label: 'Рингаҕа киирсиһиилэр' }],
       byline: 'П. Бекренев, Сунтаар оскуолатын физкультураҕа учуутала.',
       source: 'Ленинскэй знамя. – 1962. – Олунньу 10 к. - № 13.',
     },
     {
       id: 'sport-29',
       title: 'Оройуоҥҥа саахыматы уонна дуобаты эмиэ сайыннарыахха',
-      images: [{ label: 'Оройуоҥҥа саахыматы уонна дуобаты эмиэ сайыннарыахха', wide: true }],
+      images: [{ src: sport29Img, label: 'Оройуоҥҥа саахыматы уонна дуобаты эмиэ сайыннарыахха', wide: true }],
       byline: 'Н. Павлов, I разрядтаах саахымаччыт.',
       source: 'Ленинскэй знамя. – 1962. – Олунньу 13 к. - № 15.',
     },
     {
       id: 'sport-30',
       title: 'Сунтаар бөҕөстөрө Ньурба көбүөрүгэр',
-      images: [{ label: 'Сунтаар бөҕөстөрө Ньурба көбүөрүгэр' }],
+      images: [{ src: sport30Img, label: 'Сунтаар бөҕөстөрө Ньурба көбүөрүгэр' }],
       byline: 'Борис Антонов.',
       source: 'Ленинскэй знамя. – 1962. – Олунньу 27 к. - № 21.',
     },
