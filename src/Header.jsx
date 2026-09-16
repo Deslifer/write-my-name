@@ -44,12 +44,33 @@ const Chevron = ({ open }) => (
   </svg>
 );
 
+const BurgerIcon = ({ open }) => (
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    {open ? (
+      <path
+        d="M5 5L17 17M17 5L5 17"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    ) : (
+      <path
+        d="M3 6H19M3 11H19M3 16H19"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    )}
+  </svg>
+);
+
 // theme="onImage"  -> white text, sits absolutely over a photo (home hero)
 // theme="onLight"  -> dark text, sits in normal flow on the cream background (atlas page etc.)
 // Header never sticks to the viewport on scroll — it's a normal (or, on the
 // hero, absolutely-positioned-but-not-fixed) part of the page flow.
 export default function Header({ theme = 'onImage' }) {
   const [openMenu, setOpenMenu] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef(null);
   const openedAt = useRef(0);
 
@@ -105,6 +126,44 @@ export default function Header({ theme = 'onImage' }) {
           </div>
         ))}
       </nav>
+
+      <button
+        type="button"
+        className="header__burger"
+        aria-label={mobileOpen ? 'Закрыть меню' : 'Открыть меню'}
+        aria-expanded={mobileOpen}
+        onClick={() => setMobileOpen((o) => !o)}>
+        <BurgerIcon open={mobileOpen} />
+      </button>
+
+      {mobileOpen && (
+        <div className="header__mobile-panel">
+          {NAV_ITEMS.map((item) =>
+            item.submenu ? (
+              <div className="header__mobile-group" key={item.label}>
+                <span className="header__mobile-heading">{item.label}</span>
+                {item.submenu.map((sub) => (
+                  <Link
+                    key={sub.label}
+                    to={sub.to}
+                    className="header__mobile-link"
+                    onClick={() => setMobileOpen(false)}>
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="header__mobile-link header__mobile-link--top"
+                onClick={() => setMobileOpen(false)}>
+                {item.label}
+              </Link>
+            ),
+          )}
+        </div>
+      )}
 
       {activeItem && (
         <div

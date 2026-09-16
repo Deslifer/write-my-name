@@ -528,39 +528,52 @@
   .gallery__collage {
     display: none;
   }
+
+  /* Ниже этой ширины шапка переходит на гамбургер (см. base.css), а
+     герой — из абсолютно спозиционированной композиции "текст слева,
+     портрет справа внахлёст" в обычный вертикальный поток: портрет
+     сверху, текст под ним по центру. Портрет раньше просто прятался
+     на узких экранах — теперь остаётся видимым в любом размере. */
+  .hero {
+    height: auto;
+    min-height: 0;
+  }
+  .hero__inner {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    padding: 140px 24px 60px;
+  }
+  .hero__portrait {
+    position: static;
+    left: auto;
+    top: auto;
+    width: min(320px, 60vw);
+    max-width: 100%;
+  }
+  .hero__text {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+    max-width: 560px;
+    align-items: center;
+    text-align: center;
+  }
 }
 
 @media (max-width: 720px) {
   :root {
     --side-pad: 24px;
   }
-  .header {
-    padding: 20px 24px;
-  }
-  .header__nav {
-    gap: 16px 20px;
-  }
-  .hero {
-    height: auto;
-    min-height: 640px;
-    padding-bottom: 60px;
-  }
   .hero__inner {
-    height: auto;
-    min-height: 640px;
+    padding: 130px 24px 48px;
   }
   .hero__portrait {
-    display: none;
-  }
-  .hero__text {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-    max-width: 100%;
-    padding-top: 140px;
-    padding-left: 24px;
-    padding-right: 24px;
+    width: min(220px, 55vw);
   }
   .hero__title {
     font-size: 48px;
