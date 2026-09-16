@@ -1,3 +1,10 @@
+import heroPhoto from '../../assets/images/institutionArticles/tuberculosisHouse/hero.jpg';
+import staff1950 from '../../assets/images/institutionArticles/tuberculosisHouse/staff-1950.jpg';
+import report1952 from '../../assets/images/institutionArticles/tuberculosisHouse/report-1952.jpg';
+import beds1952 from '../../assets/images/institutionArticles/tuberculosisHouse/beds-1952.jpg';
+import composition1952 from '../../assets/images/institutionArticles/tuberculosisHouse/composition-1952.jpg';
+import efficacy1952 from '../../assets/images/institutionArticles/tuberculosisHouse/efficacy-1952.jpg';
+
 export const tuberculosisHouse = {
   breadcrumbs: [
     { label: 'Наследие', to: '/legacy' },
@@ -7,6 +14,8 @@ export const tuberculosisHouse = {
   ],
   name: 'Илимнирский туберкулезный детский дом',
   role: 'Подбор документов',
+  heroPhoto: 'Илимнирский туберкулезный детский дом, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {
@@ -46,7 +55,7 @@ export const tuberculosisHouse = {
     {
       id: 'staff-1950',
       title: 'Список работников, 1950 г. [в извлечении]',
-      images: [{ label: 'Список работников, 1950 г.', wide: true }],
+      images: [{ src: staff1950, label: 'Список работников, 1950 г.', wide: true }],
     },
     {
       id: 'sanitary-1951',
@@ -66,12 +75,12 @@ export const tuberculosisHouse = {
         'Название учреждения: Илимнирская дет. туббольница, АССР Якутская, район Сунтарский. Адрес: Илимнирский наслег (селение). Тип учреждения: детская туберкулезная больница. Других отделений нет.',
         'I. Штаты туберкулезной больницы.',
       ],
-      images: [{ label: 'Штаты туберкулезной больницы' }],
+      images: [{ src: report1952, label: 'Штаты туберкулезной больницы' }],
     },
     {
       id: 'beds-1952',
       title: 'II. Коечный фонд и его использование',
-      images: [{ label: 'Коечный фонд и его использование' }],
+      images: [{ src: beds1952, label: 'Коечный фонд и его использование' }],
       paragraphs: [
         'Из числа выписавших из больницы пользовались больничным лечением повторно 15 человек больных. Из них: а) во второй раз — 15 человек, б) в третий раз — нет, в) в четвертый раз и более — нет.',
       ],
@@ -87,7 +96,7 @@ export const tuberculosisHouse = {
     {
       id: 'composition-1952',
       title: 'IV. Состав больных, сроки, исходы лечения',
-      images: [{ label: 'Состав больных, сроки, исходы лечения', wide: true }],
+      images: [{ src: composition1952, label: 'Состав больных, сроки, исходы лечения', wide: true }],
     },
     {
       id: 'outcomes-1952',
@@ -120,7 +129,7 @@ export const tuberculosisHouse = {
       id: 'efficacy-1952',
       title: 'XII. Эффективность лечения больных костно-суставным ТБК',
       paragraphs: ['Хирургические вмешательства при костном туберкулезе не проводятся.'],
-      images: [{ label: 'Эффективность лечения' }],
+      images: [{ src: efficacy1952, label: 'Эффективность лечения' }],
     },
     {
       id: 'communication-1952',
