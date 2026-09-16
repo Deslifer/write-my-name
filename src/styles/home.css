@@ -34,6 +34,15 @@
   margin: 0 auto;
 }
 
+/* На десктопе — невидимая обёртка (никак не участвует в раскладке), чтобы
+   .hero__portrait оставался прямым визуальным потомком .hero__inner для
+   позиционирования left/bottom ниже. На мобильном (см. медиа-запрос) у
+   неё появляется собственная высота — фиксированная "фото-зона", внутри
+   которой портрет прибит к низу. */
+.hero__photo-slot {
+  display: contents;
+}
+
 .hero__portrait {
   position: absolute;
   left: 671px;
@@ -559,33 +568,49 @@
 
   /* Ниже этой ширины шапка переходит на гамбургер (см. base.css), а
      герой — из абсолютно спозиционированной композиции "текст слева,
-     портрет справа внахлёст" в обычный вертикальный поток: портрет
-     сверху, текст под ним по центру. Портрет раньше просто прятался
-     на узких экранах — теперь остаётся видимым в любом размере. */
+     портрет справа внахлёст" в вертикальный поток: портрет сверху,
+     текст под ним по центру. Фото и градиент теперь занимают только
+     верхнюю "фото-зону" фиксированной высоты (--hero-photo-h), а не
+     всю (растущую от текста) высоту героя — иначе портрет визуально
+     тонул в разросшемся тёмном фоне. Портрет прибит к низу именно
+     этой зоны (тем же трюком, что и на десктопе), а текст просто идёт
+     ниже в потоке — там, где фото уже закончилось, у .hero есть свой
+     тёмный сплошной фон (var(--color-700)), так что светлый текст
+     остаётся читаемым без смены цветов. */
   .hero {
+    --hero-photo-h: min(64vh, 560px);
     height: auto;
     min-height: 0;
   }
+  .hero__bg,
+  .hero__gradient {
+    top: 0;
+    bottom: auto;
+    height: var(--hero-photo-h);
+  }
   .hero__inner {
     height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-    padding: 140px 24px 60px;
+    padding: 0 24px 60px;
+  }
+  .hero__photo-slot {
+    display: block;
+    position: relative;
+    height: var(--hero-photo-h);
   }
   .hero__portrait {
-    position: static;
-    left: auto;
-    bottom: auto;
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
     width: min(320px, 60vw);
-    max-width: 100%;
+    max-width: 90vw;
   }
   .hero__text {
     position: static;
     left: auto;
     top: auto;
+    margin: 0 auto;
     width: 100%;
     max-width: 560px;
     align-items: center;
@@ -598,7 +623,7 @@
     --side-pad: 24px;
   }
   .hero__inner {
-    padding: 130px 24px 48px;
+    padding: 0 24px 48px;
   }
   .hero__portrait {
     width: min(220px, 55vw);
