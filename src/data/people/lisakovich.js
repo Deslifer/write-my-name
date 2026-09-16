@@ -1,6 +1,7 @@
 import classPhotoImg from '../../assets/images/people/lisakovich/class-photo.jpg';
 import familyPortraitImg from '../../assets/images/people/lisakovich/family-portrait.jpg';
 import sept1Img from '../../assets/images/people/lisakovich/sept-1.jpg';
+import heroPhoto from '../../assets/images/time-thread/20.jpg';
 
 export const lisakovich = {
   breadcrumbs: [
@@ -12,7 +13,7 @@ export const lisakovich = {
   dates: '1916–2006',
   role: 'Военный педагог, полковник в отставке, кандидат педагогических наук и преподаватель математики',
   heroPhoto: 'Лисакович, фото',
-  heroPhotoSrc: familyPortraitImg,
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',

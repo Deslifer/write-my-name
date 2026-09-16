@@ -1,5 +1,6 @@
 import table1872Img from '../../assets/images/people/sivtsev/table-1872.jpg';
 import table1875Img from '../../assets/images/people/sivtsev/table-1875.jpg';
+import heroPhoto from '../../assets/images/time-thread/11.jpg';
 
 export const sivtsev = {
   breadcrumbs: [
@@ -11,6 +12,7 @@ export const sivtsev = {
   dates: '1854–1902',
   role: 'Учитель Сунтарского училища, губернский секретарь',
   heroPhoto: 'Дмитрий Сивцев, фото',
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',

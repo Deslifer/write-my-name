@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/12.jpg';
+
 export const petrovEK = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const petrovEK = {
   dates: '1907–1944',
   role: 'Снайпер',
   heroPhoto: 'Петров Е.К., фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/institutions/institutions7.jpg';
+
 export const post = {
   breadcrumbs: [
     { label: 'Наследие', to: '/legacy' },
@@ -6,6 +8,8 @@ export const post = {
     { label: 'Почта' },
   ],
   name: 'Почта',
+  heroPhoto: 'Почта, иллюстрация',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/22.jpg';
+
 export const sylgytov = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const sylgytov = {
   dates: '1916–1944',
   role: 'Первый начальник паспортного стола Сунтарского района, герой войны',
   heroPhoto: 'Сылгытов С.Н., фото',
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',

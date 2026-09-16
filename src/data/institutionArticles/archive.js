@@ -1,4 +1,4 @@
-import heroPhoto from '../../assets/images/institutionArticles/archive/hero.jpg';
+import heroPhoto from '../../assets/images/institutions/institutions1.jpg';
 import image1 from '../../assets/images/institutionArticles/archive/image-1.jpg';
 import image2 from '../../assets/images/institutionArticles/archive/image-2.jpg';
 import image3 from '../../assets/images/institutionArticles/archive/image-3.jpg';

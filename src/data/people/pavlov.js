@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/3.jpg';
+
 export const pavlov = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const pavlov = {
   dates: '1900–1932',
   role: 'Государственный деятель Якутии',
   heroPhoto: 'Павлов Андрей Петрович, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

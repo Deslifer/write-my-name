@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/18.jpg';
+
 export const sergeevNE = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const sergeevNE = {
   dates: '1920–1978',
   role: 'Поэт, журналист, краевед, активный участник художественной самодеятельности',
   heroPhoto: 'Сергеев Николай Егорович, фото',
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',

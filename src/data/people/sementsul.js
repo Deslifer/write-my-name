@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/6.jpg';
+
 export const sementsul = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const sementsul = {
   dates: '1948–2009',
   role: 'Преподаватель музыки',
   heroPhoto: 'Семенцул Валерий Ульянович, фото',
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',

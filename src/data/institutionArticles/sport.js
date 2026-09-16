@@ -18,6 +18,7 @@ import sport26Img from '../../assets/images/institutionArticles/sport/sport-26.j
 import sport28Img from '../../assets/images/institutionArticles/sport/sport-28.jpg';
 import sport29Img from '../../assets/images/institutionArticles/sport/sport-29.jpg';
 import sport30Img from '../../assets/images/institutionArticles/sport/sport-30.jpg';
+import heroPhoto from '../../assets/images/institutions/institutions9.jpg';
 
 export const sport = {
   breadcrumbs: [
@@ -28,6 +29,8 @@ export const sport = {
   ],
   name: 'Спортивные соревнования',
   role: 'Тематическая подборка',
+  heroPhoto: 'Спортивные соревнования, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

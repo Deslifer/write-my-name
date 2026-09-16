@@ -1,4 +1,5 @@
 import catechismImg from '../../assets/images/people/popovGeorgy/catechism.jpg';
+import heroPhoto from '../../assets/images/time-thread/9.jpg';
 
 export const popovGeorgy = {
   breadcrumbs: [
@@ -10,7 +11,7 @@ export const popovGeorgy = {
   dates: '1786 – ?',
   role: 'Священнослужитель Олёкминской церкви, составитель «Сокращённого катихизиса»',
   heroPhoto: 'Катехизис 1821, Попов Г.Я., фото',
-  heroPhotoSrc: catechismImg,
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

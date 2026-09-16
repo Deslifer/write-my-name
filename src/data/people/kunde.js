@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/1.jpg';
+
 export const kunde = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -7,6 +9,8 @@ export const kunde = {
   name: 'Алексей Андреевич Иванов – Күндэ',
   dates: '1896–1934',
   role: 'Классик якутской литературы',
+  heroPhoto: 'Алексей Иванов – Күндэ, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

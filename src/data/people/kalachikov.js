@@ -1,4 +1,5 @@
 import chronologyImg from '../../assets/images/people/kalachikov/chronology.jpg';
+import heroPhoto from '../../assets/images/time-thread/4.jpg';
 
 export const kalachikov = {
   breadcrumbs: [
@@ -10,6 +11,7 @@ export const kalachikov = {
   dates: '1905–1993',
   role: 'Советский труженик, ветеран тыла и труда',
   heroPhoto: 'Калачиков А.Н., фото',
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',

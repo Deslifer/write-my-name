@@ -1,4 +1,5 @@
 import slideImg from '../../assets/images/people/albertBuluuyuskey/slide.jpg';
+import heroPhoto from '../../assets/images/time-thread/2.jpg';
 
 export const albertBuluuyuskey = {
   breadcrumbs: [
@@ -10,7 +11,7 @@ export const albertBuluuyuskey = {
   dates: '1943–1979',
   role: 'Известный якутский поэт и переводчик',
   heroPhoto: 'Альберт Бүлүүйүскэй, фото',
-  heroPhotoSrc: slideImg,
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',
