@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 import { BOOKS, AUTHORSHIP_TYPES } from './data/books.js';
 
 const META_LABELS = {
@@ -172,7 +173,7 @@ export default function PublicationDetailPage({ id, breadcrumb }) {
             className="theatre-lightbox__close"
             aria-label="Закрыть"
             onClick={() => setLightboxOpen(false)}>
-            ✕
+            <Close24Icon />
           </button>
           <div className="theatre-lightbox__frame" onClick={(e) => e.stopPropagation()}>
             <img src={mainImage} alt={book.title} />

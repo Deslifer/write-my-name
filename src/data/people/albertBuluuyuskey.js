@@ -1,3 +1,6 @@
+import slideImg from '../../assets/images/people/albertBuluuyuskey/slide.jpg';
+import heroPhoto from '../../assets/images/time-thread/2.jpg';
+
 export const albertBuluuyuskey = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,7 +11,7 @@ export const albertBuluuyuskey = {
   dates: '1943–1979',
   role: 'Известный якутский поэт и переводчик',
   heroPhoto: 'Альберт Бүлүүйүскэй, фото',
-  heroPhotoSrc: null,
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',
@@ -29,6 +32,7 @@ export const albertBuluuyuskey = {
     },
     {
       type: 'image',
+      src: slideImg,
       label: 'Альберт Бүлүүйүскэй, слайд со стихами',
       caption: 'Альберт Бүлүүйүскэй хоһооно',
     },

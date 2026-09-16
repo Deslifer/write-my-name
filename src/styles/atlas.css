@@ -26,9 +26,6 @@
 
 .atlas-page__title h1 {
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 24px;
@@ -37,29 +34,38 @@
   max-width: 420px;
 }
 
+.atlas-page__period-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-page__period-row p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--color-400);
+}
+
 .atlas-page__title-info {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
+  gap: 6px;
   padding: 0;
   border: none;
   background: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--color-300);
   cursor: pointer;
 }
 
 .atlas-page__title-info:hover {
   color: var(--color-500);
-}
-
-.atlas-page__title p {
-  margin: 12px 0 0;
-  font-size: 20px;
-  line-height: 28px;
-  color: var(--color-400);
 }
 
 .atlas-page__toggle {
@@ -109,6 +115,7 @@
   color: var(--color-700);
   text-decoration: underline;
   text-underline-offset: 3px;
+  background: var(--color-bg);
 }
 
 .atlas-page__sources-btn:hover {
@@ -195,6 +202,20 @@
   color: var(--color-400);
 }
 
+.sources-modal__body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-400);
+}
+
+.sources-modal__body p {
+  margin: 0;
+}
+
 @media (max-width: 640px) {
   .atlas-page__sources {
     max-width: none;
@@ -254,6 +275,14 @@
     0px 1px 4px rgba(12, 12, 13, 0.05);
   padding: 20px;
   box-sizing: border-box;
+}
+
+/* Года/режимы с одним районом легенду не показывают (перечислять один
+   пункт незачем), но место под неё остаётся зарезервированным — иначе
+   карта скакала бы влево-вправо при переключении года. */
+.atlas-legend--hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .atlas-legend__title {
@@ -579,10 +608,10 @@
 
 .territory-modal {
   position: fixed;
-  top: 16px;
+  top: 40px;
   right: 16px;
-  bottom: 16px;
-  width: 360px;
+  bottom: 40px;
+  width: 400px;
   max-width: calc(100vw - 32px);
   background: var(--color-bg);
   border-radius: 16px;

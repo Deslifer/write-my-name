@@ -1,3 +1,6 @@
+import list1Img from '../../assets/images/people/kraevedy/list-1.jpg';
+import list2Img from '../../assets/images/people/kraevedy/list-2.jpg';
+
 export const kraevedy = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -16,8 +19,11 @@ export const kraevedy = {
       ],
     },
     {
-      type: 'image-full',
-      label: 'Краеведы Сунтарского улуса, коллаж фото',
+      id: 'kraevedy-spisok',
+      images: [
+        { src: list1Img, label: 'Список краеведов, часть 1', wide: true },
+        { src: list2Img, label: 'Список краеведов, часть 2', wide: true },
+      ],
     },
     {
       type: 'section',

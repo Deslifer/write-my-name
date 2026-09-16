@@ -34,10 +34,19 @@
   margin: 0 auto;
 }
 
+/* На десктопе — невидимая обёртка (никак не участвует в раскладке), чтобы
+   .hero__portrait оставался прямым визуальным потомком .hero__inner для
+   позиционирования left/bottom ниже. На мобильном (см. медиа-запрос) у
+   неё появляется собственная высота — фиксированная "фото-зона", внутри
+   которой портрет прибит к низу. */
+.hero__photo-slot {
+  display: contents;
+}
+
 .hero__portrait {
   position: absolute;
   left: 671px;
-  top: 177px;
+  bottom: 0;
   width: 703px;
   height: auto;
   max-width: calc(100% - 671px);
@@ -525,8 +534,90 @@
   .atlas__placeholder {
     max-width: 100%;
   }
+  /* Коллаж собран из 4 фото с абсолютным позиционированием внахлёст,
+     подогнанным под фиксированную ширину десктопного контейнера — при
+     сужении вьюпорта фото начинали налезать на текст слева, поэтому
+     раньше коллаж просто прятали целиком. Вместо этого превращаем его
+     в обычную сетку 2×2 в потоке страницы — фото остаются видимыми на
+     любой ширине. */
+  .gallery {
+    flex-direction: column;
+  }
+  .gallery__text {
+    max-width: 100%;
+  }
   .gallery__collage {
+    position: static;
+    margin: 0;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .collage--tall,
+  .collage--small,
+  .collage--wide,
+  .collage--medium {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  /* Ниже этой ширины шапка переходит на гамбургер (см. base.css), а
+     герой — из абсолютно спозиционированной композиции "текст слева,
+     портрет справа внахлёст" в два вертикальных блока: сначала текст
+     (на сплошном тёмном фоне самого .hero, сразу под шапкой — так
+     шапка физически не может наложиться на портрет), затем отдельным
+     блоком фото с портретом, прибитым к его низу (тем же трюком, что
+     и на десктопе, только в рамках своего собственного маленького
+     блока с фиксированной высотой, а не всего героя). Оригинальные
+     .hero__bg/.hero__gradient (на всю ширину .hero) тут не нужны —
+     у блока с фото своя картинка через ту же --hero-bg-image. */
+  .hero {
+    --hero-photo-h: 480px;
+    height: auto;
+    min-height: 0;
+  }
+  .hero__bg,
+  .hero__gradient {
     display: none;
+  }
+  .hero__inner {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .hero__text {
+    position: static;
+    left: auto;
+    top: auto;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 560px;
+    padding: 140px 24px 40px;
+    align-items: center;
+    text-align: center;
+  }
+  .hero__photo-slot {
+    display: block;
+    position: relative;
+    height: var(--hero-photo-h);
+    background-image: var(--hero-bg-image);
+    background-size: cover;
+    background-position: center;
+  }
+  .hero__portrait {
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(320px, 60vw);
+    max-width: 90vw;
   }
 }
 
@@ -534,33 +625,14 @@
   :root {
     --side-pad: 24px;
   }
-  .header {
-    padding: 20px 24px;
-  }
-  .header__nav {
-    gap: 16px 20px;
-  }
   .hero {
-    height: auto;
-    min-height: 640px;
-    padding-bottom: 60px;
-  }
-  .hero__inner {
-    height: auto;
-    min-height: 640px;
-  }
-  .hero__portrait {
-    display: none;
+    --hero-photo-h: 380px;
   }
   .hero__text {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-    max-width: 100%;
-    padding-top: 140px;
-    padding-left: 24px;
-    padding-right: 24px;
+    padding: 130px 24px 32px;
+  }
+  .hero__portrait {
+    width: min(220px, 55vw);
   }
   .hero__title {
     font-size: 48px;

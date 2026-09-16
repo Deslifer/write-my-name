@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import { ERAS, PRESENTATION, PANELS, CLIPPINGS } from './data/educationHistory.js';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 
 // Замените на реальные файлы — просто положите их в
 // src/assets/images/education-history/ (и .../clippings/) и поправьте
@@ -54,13 +55,20 @@ function DocPanel({ title, items }) {
   );
 }
 
-function TopicCard({ kicker, title, desc }) {
-  return (
-    <div className="edu-card">
+function TopicCard({ kicker, title, desc, href }) {
+  const inner = (
+    <>
       <span className="edu-card__kicker">{kicker}</span>
       <p className="edu-card__title">{title}</p>
       {desc && <span className="edu-card__desc">{desc}</span>}
-    </div>
+    </>
+  );
+  return href ? (
+    <a href={href} className="edu-card edu-card--linked" target="_blank" rel="noreferrer">
+      {inner}
+    </a>
+  ) : (
+    <div className="edu-card">{inner}</div>
   );
 }
 
@@ -114,7 +122,11 @@ export default function EducationHistoryPage() {
                     <span className="edu-presentation__kicker">{PRESENTATION.kicker}</span>
                     <h3 className="edu-presentation__title">{PRESENTATION.title}</h3>
                     {PRESENTATION.fileHref ? (
-                      <a href={PRESENTATION.fileHref} download className="edu-presentation__btn">
+                      <a
+                        href={PRESENTATION.fileHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="edu-presentation__btn">
                         {PRESENTATION.buttonLabel}
                       </a>
                     ) : (
@@ -162,7 +174,7 @@ export default function EducationHistoryPage() {
             className="theatre-lightbox__close"
             aria-label="Закрыть"
             onClick={() => setLightboxIndex(null)}>
-            ✕
+            <Close24Icon />
           </button>
           <div className="theatre-lightbox__frame" onClick={(e) => e.stopPropagation()}>
             <img src={lightboxSrc} alt={CLIPPINGS[lightboxIndex]?.alt || ''} />

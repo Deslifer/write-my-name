@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/17.jpg';
+
 export const samsonovy = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -7,6 +9,7 @@ export const samsonovy = {
   name: 'Никита и Никандр Самсоновы',
   role: 'Исторические деятели, стоявшие у истоков знаменитой сунтарской педагогической династии',
   heroPhoto: 'Самсонов Никита Афанасьевич, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

@@ -1,3 +1,7 @@
+import naRodineImg from '../../assets/images/people/repressirovannye/na-rodine.jpg';
+import zaPredelamiImg from '../../assets/images/people/repressirovannye/za-predelami.jpg';
+import prochieImg from '../../assets/images/people/repressirovannye/prochie.jpg';
+
 export const repressirovannye = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -15,6 +19,7 @@ export const repressirovannye = {
     },
     {
       type: 'image-full',
+      src: naRodineImg,
       label: 'Таблица: уроженцы Сунтарского улуса, репрессированные на родине',
     },
     {
@@ -25,6 +30,7 @@ export const repressirovannye = {
     },
     {
       type: 'image-full',
+      src: zaPredelamiImg,
       label: 'Таблица: уроженцы Сунтарского улуса, репрессированные за пределами улуса',
     },
     {
@@ -35,6 +41,7 @@ export const repressirovannye = {
     },
     {
       type: 'image-full',
+      src: prochieImg,
       label: 'Таблица: уроженцы других мест, репрессированные на территории Сунтарского улуса',
     },
   ],

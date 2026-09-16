@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/19.jpg';
+
 export const maksimova = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const maksimova = {
   dates: 'Родилась в 1954 г.',
   role: 'Краевед, общественный деятель, исследователь истории родного края и народный мастер',
   heroPhoto: 'Октябрина Максимова, фото',
+  heroPhotoSrc: heroPhoto,
   blocks: [
     {
       type: 'section',

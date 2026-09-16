@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/institutions/institutions8.jpg';
+
 export const agriculture = {
   breadcrumbs: [
     { label: 'Наследие', to: '/legacy' },
@@ -6,6 +8,8 @@ export const agriculture = {
     { label: 'Сельское хозяйство и ветеринария 1908-1925 гг' },
   ],
   name: 'Сельское хозяйство и ветеринария 1908-1925 гг',
+  heroPhoto: 'Сельское хозяйство, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

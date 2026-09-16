@@ -4,6 +4,8 @@ import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import { BOOKS, AUTHORSHIP_TYPES, SERIES } from './data/books.js';
+import { Document18Icon } from './assets/icons/Document18Icon.jsx';
+import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 
 // Схлопывает книги одной серии в одну карточку: название серии, диапазон
 // годов всех выпусков и их количество — вместо отдельной карточки на
@@ -134,17 +136,21 @@ export default function PublicationsPage() {
           </div>
           <h1 className="awards-page__title">Публикаторская деятельность</h1>
 
-          <div className="person-detail__attachment">
+          <a
+            href={`/documents/publications/${encodeURIComponent('Библиография от Яковлева А.Е.')}.pdf`}
+            className="person-detail__attachment"
+            target="_blank"
+            rel="noreferrer">
             <div className="person-detail__attachment-left">
-              <span className="person-detail__attachment-icon" aria-hidden="true">
-                📄
+              <span className="pub__attachment-icon" aria-hidden="true">
+                <Document18Icon />
               </span>
               <span className="person-detail__attachment-label">Библиография от Яковлева А.Е.</span>
             </div>
             <span className="person-detail__attachment-download" aria-hidden="true">
-              ⬇
+              <ArrowRight24Icon />
             </span>
-          </div>
+          </a>
 
           <div className="pub-filters">
             <FilterDropdown

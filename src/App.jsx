@@ -82,20 +82,20 @@ const HERITAGE_CARDS = [
     icon: <Flag32Icon />,
     title: 'Географ-историк',
     text: 'Карты, атласы, административное устройство, трансформация границ и истории наслегов Сунтарского улуса',
-    to: '/legacy',
+    to: '/legacy/geographer-historian',
   },
   {
     icon: <Box32Icon />,
     title: 'Исследователь-демограф',
     text: 'Статистические таблицы, статьи о демографии, архивные справки о национальных группах',
-    to: '/legacy',
+    to: '/legacy/demographer',
   },
 
   {
     icon: <People32Icon />,
     title: 'Выстраивая команды',
     text: 'Руководство секциями «Шаг в будущее», развитие архивного дела, совместные краеведческие проекты',
-    to: '/legacy',
+    to: '/legacy/building-teams',
   },
 ];
 
@@ -124,11 +124,10 @@ const BOOKS = [
 
 function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" style={{ '--hero-bg-image': `url(${heroBg})` }}>
       <div className="hero__bg" style={{ backgroundImage: `url(${heroBg})` }} />
       <div className="hero__gradient" />
       <div className="hero__inner">
-        <img src={portrait} alt="Аркадий Егорович Яковлев" className="hero__portrait" />
         <div className="hero__text">
           <span className="hero__years">1976–2024</span>
           <h1 className="hero__title">Напишите имя мое…</h1>
@@ -136,6 +135,9 @@ function Hero() {
             Сайт памяти Аркадия Егоровича Яковлева — историка, географа, педагога, архивиста,
             краеведа и патриота
           </p>
+        </div>
+        <div className="hero__photo-slot">
+          <img src={portrait} alt="Аркадий Егорович Яковлев" className="hero__portrait" />
         </div>
       </div>
     </section>

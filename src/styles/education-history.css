@@ -113,6 +113,16 @@
   color: var(--color-400);
 }
 
+a.edu-card--linked {
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+a.edu-card--linked:hover {
+  background: var(--color-100);
+}
+
 /* --- Панель "Презентация" с фото-коллажем --- */
 .edu-presentation {
   background: var(--color-bg-2);

@@ -18,9 +18,9 @@ export default function Footer() {
           <div className="footer__col">
             <p className="footer__col-title">Наследие</p>
             <Link to="/legacy">Наследие краеведа</Link>
-            <a href="#">Географ-историк</a>
-            <a href="#">Архивист-демограф</a>
-            <a href="#">Выстраивая команды</a>
+            <Link to="/legacy/geographer-historian">Географ-историк</Link>
+            <Link to="/legacy/demographer">Исследователь-демограф</Link>
+            <Link to="/legacy/building-teams">Выстраивая команды</Link>
           </div>
           <div className="footer__col">
             <Link className="footer__col-title" to="/atlas">

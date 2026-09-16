@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/14.jpg';
+
 export const popovLeonid = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const popovLeonid = {
   dates: '1919–1990',
   role: 'Народный поэт Якутии, прозаик, драматург, очеркист, переводчик. Член СП СССР',
   heroPhoto: 'Леонид Попов, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

@@ -86,7 +86,8 @@ h6 {
 /* Когда открыт дропдаун, у самой шапки скрываем нижнюю границу — у
    дропдауна уже есть своя (border-bottom), и две подряд смотрелись
    неаккуратно (двойная линия на стыке). */
-.header:has(.header__dropdown) {
+.header:has(.header__dropdown),
+.header:has(.header__mobile-panel) {
   border-bottom-color: transparent;
 }
 
@@ -181,6 +182,27 @@ h6 {
   background: var(--color-50);
 }
 
+/* Бургер-меню — скрыт на десктопе, показывается только на узких экранах
+   (см. медиа-запрос ниже), где обычный горизонтальный набор пунктов
+   перестаёт помещаться в одну строку и начинает переноситься/наезжать
+   на герой под шапкой. */
+.header__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  flex: none;
+}
+
+.header__mobile-panel {
+  display: none;
+}
+
 .header__dropdown {
   position: absolute;
   top: 100%;
@@ -243,6 +265,66 @@ h6 {
 .header--onImage .header__dropdown {
   background: rgba(19, 17, 14, 0);
   box-shadow: none;
+}
+
+/* Ниже этой ширины горизонтальный набор пунктов навигации перестаёт
+   помещаться в одну строку: начинает переноситься на 2-3 строки и,
+   так как шапка позиционирована поверх героя абсолютно, наезжает на
+   заголовок под ней. Вместо переноса — прячем строку навигации и
+   показываем гамбургер с выпадающей панелью на всю ширину. */
+@media (max-width: 1100px) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+  }
+  .header__nav {
+    display: none;
+  }
+  .header__burger {
+    display: flex;
+  }
+  .header__mobile-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 15;
+    box-sizing: border-box;
+    background: var(--color-bg);
+    border-bottom: 0.5px solid var(--color-150);
+    padding: 24px 24px 32px;
+    color: var(--color-700);
+    animation: header-dropdown-in 0.18s ease;
+  }
+  .header__mobile-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .header__mobile-heading {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-400);
+  }
+  .header__mobile-link {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--color-700);
+  }
+  .header__mobile-link--top {
+    font-weight: 600;
+  }
 }
 
 .header--onImage .header__dropdown-link {
@@ -605,12 +687,26 @@ main {
   color: var(--color-400);
 }
 
+/* Картинка рендерится в родном соотношении сторон, без рамки-контейнера —
+   это почти всегда сканы таблиц/архивных документов, и любая обрезка или
+   фиксированная рамка прятала бы часть содержимого. */
 .article-image {
+  display: block;
   width: 100%;
   max-width: 480px;
+  height: auto;
+  border-radius: 4px;
+}
+
+.article-image--wide {
+  max-width: 100%;
+}
+
+/* Заглушка (нет src) — единственный случай, когда нужна фиксированная
+   рамка-карточка, т.к. у неё нет собственных пропорций. */
+.article-image--placeholder {
   aspect-ratio: 4 / 3;
   background: var(--color-100);
-  border-radius: 4px;
   box-shadow:
     0px 1px 4px rgba(12, 12, 13, 0.1),
     0px 1px 4px rgba(12, 12, 13, 0.05);
@@ -625,16 +721,7 @@ main {
   color: var(--color-400);
 }
 
-.article-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2px;
-  display: block;
-}
-
-.article-image--wide {
-  max-width: 100%;
+.article-image--placeholder.article-image--wide {
   aspect-ratio: 660 / 465;
 }
 

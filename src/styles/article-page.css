@@ -17,6 +17,19 @@
   background: linear-gradient(90deg, var(--color-bg-2) 55%, rgba(234, 228, 216, 0) 100%);
 }
 
+/* Картинка сама по себе всегда в родном соотношении сторон (без
+   растяжения), высотой во весь герой и прибита к правому краю — на
+   экранах шире 1512px слева просто останется виден сплошной фон
+   .person-detail__hero-bg, а не растянутая мыльная картинка. */
+.person-detail__hero-bg img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
 .person-detail__hero-inner {
   position: relative;
   height: 100%;
@@ -113,13 +126,29 @@
     height: auto;
     padding: 48px 0;
   }
+  /* Вся картинка+градиент опирались на фиксированную высоту героя;
+     здесь высота auto (по контенту), и оставлять этот слой смысла нет
+     — цвет градиента и так совпадает со сплошным фоном самого героя.
+     Раньше он просто прятал img, но сам div с градиентом оставался
+     abs-позиционированным поверх всего блока и, по правилам стекинга,
+     перекрывал hero-photo, которая на этой раскладке идёт обычным
+     потоковым (не abs) элементом — прячем весь слой целиком. */
+  .person-detail__hero-bg {
+    display: none;
+  }
   .person-detail__hero-photo {
-    position: static;
+    position: relative;
     transform: none;
     margin: 32px auto 0;
   }
-  .person-detail__hero-inner {
-    padding-top: 40px;
+  /* Хлебные крошки были abs-позиционированы с отступом, рассчитанным на
+     фиксированную высоту героя, и переносятся на 2-3 строки на узких
+     экранах — из-за этого наезжали на заголовок. Возвращаем их в
+     обычный поток первым элементом .person-detail__hero-inner — тогда
+     она сама разводит крошки и текст независимо от того, на сколько
+     строк перенеслись крошки. */
+  .person-detail__hero-inner .bio-breadcrumbs {
+    position: static;
   }
 }
 
@@ -157,12 +186,51 @@
   line-height: 30px;
 }
 
+/* ==================== Выделенная цитата ==================== */
+.person-detail__quote {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-50);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.person-detail__quote-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-700);
+}
+
+.person-detail__quote-byline {
+  margin: 16px 0 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--color-600);
+}
+
 .person-detail__figure {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
+}
+
+/* Картинка сама по себе рендерится в родном соотношении сторон, без
+   рамки-карточки — рамка (аспект, паддинг, фон, тень) остаётся только для
+   заглушки, у которой нет собственных пропорций. */
+.person-detail__figure-img {
+  display: block;
+  width: 100%;
+  max-width: 516px;
+  height: auto;
+  border-radius: 4px;
 }
 
 .person-detail__figure-card {
@@ -181,14 +249,6 @@
   font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-400);
-}
-
-.person-detail__figure-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2px;
-  display: block;
 }
 
 .person-detail__figure-caption {
@@ -227,10 +287,15 @@
 }
 
 .person-detail__figure-full {
+  display: block;
   width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.person-detail__figure-full--placeholder {
   aspect-ratio: 660 / 623;
   background: var(--color-100);
-  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -240,14 +305,6 @@
   font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-400);
-}
-
-.person-detail__figure-full img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2px;
-  display: block;
 }
 
 @media (max-width: 1100px) {
@@ -311,4 +368,14 @@
   flex: none;
   font-size: 18px;
   color: var(--color-300, var(--color-400));
+}
+
+a.person-detail__attachment {
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+a.person-detail__attachment:hover {
+  background: var(--color-150);
 }

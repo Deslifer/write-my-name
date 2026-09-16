@@ -3,7 +3,8 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
 import { Info20Icon } from './assets/icons/Info20Icon.jsx';
-import { Download24Icon } from './assets/icons/Download24Icon.jsx';
+import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 
 // Вспомогательные функции для расчета шкалы на основе переданного массива годов
 function yearIndexToPercent(index, yearsList) {
@@ -62,11 +63,6 @@ const MinusIcon = () => (
     <path d="M4 10h12" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
-const CloseIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-    <path d="M4 4l10 10M14 4L4 14" stroke="#2C2822" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
 
 function TerritoryModal({ territory, onClose }) {
   const [open, setOpen] = useState(false);
@@ -100,7 +96,7 @@ function TerritoryModal({ territory, onClose }) {
         role="dialog"
         aria-label={territory.name}>
         <button className="territory-modal__close" onClick={onClose} aria-label="Закрыть">
-          <CloseIcon />
+          <Close24Icon />
         </button>
         {territory.color && (
           <div className="territory-modal__swatch" style={{ background: territory.color }} />
@@ -127,7 +123,7 @@ function TerritoryModal({ territory, onClose }) {
             rel="noreferrer">
             <span className="territory-modal__doc-title">{territory.info.doc.title}</span>
             <span className="territory-modal__doc-download">
-              <Download24Icon />
+              <ArrowRight24Icon />
             </span>
           </a>
         )}
@@ -169,7 +165,7 @@ function SourcesModal({ open, onClose }) {
         role="dialog"
         aria-label="Источники и материалы">
         <button className="sources-modal__close" onClick={onClose} aria-label="Закрыть">
-          <CloseIcon />
+          <Close24Icon />
         </button>
         <h3 className="sources-modal__title">
           Источники и материалы для создания интерактивной карты Сунтарского района
@@ -572,13 +568,13 @@ export default function AtlasPage() {
       <section className="atlas-page">
         <div className="atlas-page__top">
           <div className="atlas-page__title">
-            <h1>
-              {view.title}
+            <h1>{view.title}</h1>
+            <div className="atlas-page__period-row">
+              <p>{view.period}</p>
               {view.summary && (
                 <button
                   type="button"
                   className="atlas-page__title-info"
-                  aria-label="Подробнее"
                   onClick={() =>
                     setSelected({
                       name: view.title,
@@ -586,10 +582,10 @@ export default function AtlasPage() {
                     })
                   }>
                   <Info20Icon />
+                  <span>Подробнее</span>
                 </button>
               )}
-            </h1>
-            <p>{view.period}</p>
+            </div>
           </div>
           <div className="atlas-page__toggle">
             <button
@@ -628,7 +624,10 @@ export default function AtlasPage() {
         )}
 
         <div className="atlas-map">
-          <aside className="atlas-legend" aria-label="Легенда карты">
+          <aside
+            className={`atlas-legend ${view.territories?.length > 1 ? '' : 'atlas-legend--hidden'}`}
+            aria-label="Легенда карты"
+            aria-hidden={view.territories?.length > 1 ? undefined : true}>
             <h2 className="atlas-legend__title">Районы</h2>
             <ul className="atlas-legend__list">
               {view.territories?.map((t) => (
@@ -777,8 +776,14 @@ export default function AtlasPage() {
               className="timeline__handle"
               style={{ left: `${yearToPercent(year, currentYears)}%` }}>
               {/* Текущий год виден всегда, даже если у его засечки нет
-                  постоянной подписи — иначе непонятно, куда именно попали. */}
-              {!labeledYears.has(year) && <span className="timeline__handle-year">{year}</span>}
+                  постоянной подписи — иначе непонятно, куда именно попали.
+                  Если это диапазон лет ("1902-1903 гг."), показываем его
+                  целиком, а не просто выбранный внутри него год. */}
+              {!labeledYears.has(year) && (
+                <span className="timeline__handle-year">
+                  {view.period?.replace(/\s*г{1,2}\.?\s*$/, '') || year}
+                </span>
+              )}
             </div>
           </div>
         </div>

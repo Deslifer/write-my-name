@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import newspaper1 from './assets/images/theatre/newspaper-1.png';
 import { Medal32Icon } from './assets/icons/Medal32Icon.jsx';
+import { Close24Icon } from './assets/icons/Close24Icon.jsx';
 import theatre1 from './assets/images/theatre/theatre1.jpg';
 import theatre2 from './assets/images/theatre/theatre2.jpg';
 import theatre3 from './assets/images/theatre/theatre3.jpg';
@@ -20,6 +21,7 @@ import theatre12 from './assets/images/theatre/theatre12.jpg';
 import theatre13 from './assets/images/theatre/theatre13.jpg';
 import theatre14 from './assets/images/theatre/theatre14.jpg';
 import theatre15 from './assets/images/theatre/theatre15.jpg';
+import pervyeShagiPdf from './assets/images/theatre/Первые шаги Народного театра в Сунтаре (1961-1976 гг.).pdf';
 
 const STAGES = [
   { id: 'researcher', title: 'Время исследователя', photo: theatre4 },
@@ -56,9 +58,64 @@ const GALLERY_TABS = [
   },
 ];
 
+const AWARD_DETAILS = {
+  title: 'Материал-победитель Республиканского конкурса архивных документов',
+  paragraphs: [
+    'Заведующий муниципального архива Сунтарского района Яковлев А.Е. неоднократно принимал участие в республиканском конкурсе архивных документов, проводимом Комитетом государственной архивной службы и Департаментом архивной службы Республики Саха (Якутия). Согласно Положения данного Конкурса, победителями становятся муниципальные архивы, представившие лучшие документальные экспозиции, исторические исследования и подборки материалов.',
+    'В 2009 году Яковлев А.Е. принял участие в конкурсе с работой «Первые шаги Сунтарского народного театра (1961-1976 гг). Сборник документов». Скрупулезно собрал из архивных источников документы, отражающие историю создания и становления Сунтарского народного театра, где каждый документ – это свидетельство исторических событий, отражение человеческих судеб и наше культурное наследство. Эта работа стала победителем в данном конкурсе в 2012 году.',
+  ],
+};
+
+function DetailsModal({ open, onClose }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      const id = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+    setVisible(false);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <>
+      <div
+        className={`sources-modal__backdrop ${visible ? 'sources-modal__backdrop--open' : ''}`}
+        onClick={onClose}
+      />
+      <div
+        className={`sources-modal ${visible ? 'sources-modal--open' : ''}`}
+        role="dialog"
+        aria-label={AWARD_DETAILS.title}>
+        <button className="sources-modal__close" onClick={onClose} aria-label="Закрыть">
+          <Close24Icon />
+        </button>
+        <h3 className="sources-modal__title">{AWARD_DETAILS.title}</h3>
+        <div className="sources-modal__body">
+          {AWARD_DETAILS.paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function TheatrePage() {
   const [activeTab, setActiveTab] = useState(GALLERY_TABS[0].id);
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const activePhotos = GALLERY_TABS.find((t) => t.id === activeTab).photos;
 
   return (
@@ -86,7 +143,12 @@ export default function TheatrePage() {
                 </span>
                 <div className="theatre-badge__text">
                   <p>Материал-победитель «Республиканский конкурс архивных документов»</p>
-                  <span className="theatre-badge__more">Подробнее</span>
+                  <button
+                    type="button"
+                    className="theatre-badge__more"
+                    onClick={() => setDetailsOpen(true)}>
+                    Подробнее
+                  </button>
                 </div>
               </div>
             </div>
@@ -183,9 +245,13 @@ export default function TheatrePage() {
                 Сборник документов о первых годах Сунтарского народного театра (1961–1976 гг.),
                 составленный А.Е. Яковлевым, А.В. Антоновой и Л.П. Степановой
               </p>
-              <button type="button" className="theatre-collection__cta">
-                Скачать
-              </button>
+              <a
+                href={pervyeShagiPdf}
+                className="theatre-collection__cta"
+                target="_blank"
+                rel="noreferrer">
+                Открыть
+              </a>
             </div>
           </div>
         </section>
@@ -201,7 +267,7 @@ export default function TheatrePage() {
             className="theatre-lightbox__close"
             aria-label="Закрыть"
             onClick={() => setLightboxPhoto(null)}>
-            ✕
+            <Close24Icon />
           </button>
           <div className="theatre-lightbox__frame" onClick={(e) => e.stopPropagation()}>
             {lightboxPhoto.src ? (
@@ -212,6 +278,9 @@ export default function TheatrePage() {
           </div>
         </div>
       )}
+
+      {/* ============ МОДАЛКА: подробнее о награде ============ */}
+      <DetailsModal open={detailsOpen} onClose={() => setDetailsOpen(false)} />
     </div>
   );
 }

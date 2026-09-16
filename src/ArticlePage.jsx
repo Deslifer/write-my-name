@@ -3,18 +3,20 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
+import institutionsBg from './assets/images/institutionArticles/background.jpg';
+import timeThreadBg from './assets/images/time-thread/background.jpg';
 
 function ContentBlock({ block }) {
   if (block.type === 'image') {
     return (
       <div className="person-detail__figure">
-        <div className="person-detail__figure-card">
-          {block.src ? (
-            <img src={block.src} alt={block.label || block.caption || ''} />
-          ) : (
+        {block.src ? (
+          <img className="person-detail__figure-img" src={block.src} alt={block.label || block.caption || ''} />
+        ) : (
+          <div className="person-detail__figure-card">
             <PlaceholderPhoto label={block.label} />
-          )}
-        </div>
+          </div>
+        )}
         {block.caption && <p className="person-detail__figure-caption">{block.caption}</p>}
       </div>
     );
@@ -23,9 +25,26 @@ function ContentBlock({ block }) {
   // когда в макете это просто прямая иллюстрация в потоке текста (660x623 у
   // "Краеведов"), а не фото-цитата в карточке (как у Бүлүүйүскэя).
   if (block.type === 'image-full') {
+    return block.src ? (
+      <img className="person-detail__figure-full" src={block.src} alt={block.label || ''} />
+    ) : (
+      <div className="person-detail__figure-full person-detail__figure-full--placeholder">
+        <PlaceholderPhoto label={block.label} />
+      </div>
+    );
+  }
+  // Выделенная цитата — блок с собственным фоном, отделяющий важный
+  // итоговый текст (например, обращение автора) от обычного потока
+  // абзацев.
+  if (block.type === 'quote') {
     return (
-      <div className="person-detail__figure-full">
-        {block.src ? <img src={block.src} alt={block.label || ''} /> : <PlaceholderPhoto label={block.label} />}
+      <div className="person-detail__quote" id={block.id}>
+        {block.paragraphs?.map((p, i) => (
+          <p key={i} className="person-detail__quote-text">
+            {p}
+          </p>
+        ))}
+        {block.byline && <p className="person-detail__quote-byline">{block.byline}</p>}
       </div>
     );
   }
@@ -51,11 +70,20 @@ function ContentBlock({ block }) {
   return (
     <div className="person-detail__section" id={block.id}>
       {block.title && <h2 className="person-detail__section-title">{block.title}</h2>}
-      {block.images?.map((img, i) => (
-        <div key={i} className={`article-image ${img.wide ? 'article-image--wide' : ''}`}>
-          {img.src ? <img src={img.src} alt={img.label || ''} /> : <PlaceholderPhoto label={img.label} />}
-        </div>
-      ))}
+      {block.images?.map((img, i) =>
+        img.src ? (
+          <img
+            key={i}
+            className={`article-image ${img.wide ? 'article-image--wide' : ''}`}
+            src={img.src}
+            alt={img.label || ''}
+          />
+        ) : (
+          <div key={i} className={`article-image article-image--placeholder ${img.wide ? 'article-image--wide' : ''}`}>
+            <PlaceholderPhoto label={img.label} />
+          </div>
+        ),
+      )}
       {block.paragraphs?.map((p, i) => (
         <p key={i} className="bio-text__p person-detail__p">
           {p}
@@ -68,16 +96,15 @@ function ContentBlock({ block }) {
 }
 
 export default function ArticlePage(props) {
-  const {
-    breadcrumbs,
-    name,
-    role,
-    dates,
-    heroPhoto,
-    heroPhotoSrc,
-    blocks,
-    toc = false,
-  } = props;
+  const { breadcrumbs, name, role, dates, heroPhoto, heroPhotoSrc, blocks, toc = false } = props;
+
+  // Разные разделы, использующие ArticlePage, получают разный декоративный
+  // фон в геро — какой именно, определяем по breadcrumbs (у каждой статьи
+  // они уже однозначно указывают на "Учреждения и организации района" или
+  // "Времен связующая нить"), а не по отдельному пропу, который пришлось
+  // бы проставлять в каждом файле данных.
+  const isTimeThread = breadcrumbs.some((b) => b.to?.startsWith('/legacy/time-thread'));
+  const heroBg = isTimeThread ? timeThreadBg : institutionsBg;
 
   const tocBlocks = blocks
     .filter((b) => b.type !== 'image' && b.type !== 'image-full')
@@ -122,7 +149,10 @@ export default function ArticlePage(props) {
 
       <main className="person-detail">
         <section className="person-detail__hero">
-          <div className="person-detail__hero-bg" />
+          <div className="person-detail__hero-bg">
+            <img src={heroBg} alt="" />
+          </div>
+
           <div className="person-detail__hero-inner">
             <div className="bio-breadcrumbs">
               {breadcrumbs.map((b, i) => (

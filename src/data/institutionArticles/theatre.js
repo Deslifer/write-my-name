@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/institutions/institutions11.jpg';
+
 export const theatre = {
   breadcrumbs: [
     { label: 'Наследие', to: '/legacy' },
@@ -7,6 +9,8 @@ export const theatre = {
   ],
   name: 'Народный театр в Сунтаре',
   role: 'Раскрываем пласты истории народного театра Сунтарского улуса глазами его очевидца и хранителя – А.Е. Яковлева',
+  heroPhoto: 'Народный театр, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

@@ -1,3 +1,5 @@
+import heroPhoto from '../../assets/images/time-thread/16.jpg';
+
 export const timofeevTereshkin = {
   breadcrumbs: [
     { label: 'Наследие краеведа', to: '/legacy' },
@@ -8,6 +10,7 @@ export const timofeevTereshkin = {
   dates: '1883–1957',
   role: 'Советский писатель, общественный деятель и один из основоположников якутской советской литературы',
   heroPhoto: 'Михаил Тимофеев-Терешкин, фото',
+  heroPhotoSrc: heroPhoto,
   toc: true,
   blocks: [
     {

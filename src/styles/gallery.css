@@ -55,6 +55,10 @@
   line-height: 28px;
   color: var(--color-700);
   max-width: 70%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .album-card__stack {
