@@ -1,7 +1,11 @@
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
-import { FLAG_DOCUMENT, DEN_SUNTARA_DOCUMENT, REGISTRY_DOCUMENTS } from './data/municipalSymbols.js';
+import {
+  FLAG_DOCUMENT,
+  DEN_SUNTARA_DOCUMENT,
+  REGISTRY_DOCUMENTS,
+} from './data/municipalSymbols.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import heroBg from './assets/images/institutions/placeholder.jpg';
@@ -48,9 +52,9 @@ export default function MunicipalSymbolsPage() {
             <h1 className="symbols-hero__title">Символы муниципалитета</h1>
             <p className="symbols-hero__desc">
               Символы территории — это уникальный набор официальных и неофициальных знаков,
-              официальных праздников, отражающих историю, культуру и географию региона. Они
-              включают утвержденные герб, флаг и гимн, а также архитектурные, природные и
-              культурные достопримечательности, составляющие бренд местности
+              официальных праздников, отражающих историю, культуру и географию региона. Они включают
+              утвержденные герб, флаг и гимн, а также архитектурные, природные и культурные
+              достопримечательности, составляющие бренд местности
             </p>
             <p className="symbols-hero__credit">{PHOTO_CREDIT}</p>
           </div>
