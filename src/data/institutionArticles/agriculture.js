@@ -2,7 +2,7 @@ import heroPhoto from '../../assets/images/institutions/institutions8.jpg';
 
 export const agriculture = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Сельское хозяйство и ветеринария 1908-1925 гг' },

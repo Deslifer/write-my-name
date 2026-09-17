@@ -7,7 +7,7 @@ import efficacy1952 from '../../assets/images/institutionArticles/tuberculosisHo
 
 export const tuberculosisHouse = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Илимнирский туберкулезный детский дом' },

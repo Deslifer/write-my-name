@@ -1,6 +1,6 @@
 export const library = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Библиотеки' },

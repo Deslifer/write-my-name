@@ -13,7 +13,7 @@ import protocol18Img from '../../assets/images/institutionArticles/ispolkom1959/
 
 export const ispolkom1959 = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Исполком Сунтарского райсовета 1959 г' },

@@ -2,7 +2,7 @@ import heroPhoto from '../../assets/images/institutions/institutions7.jpg';
 
 export const post = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Почта' },

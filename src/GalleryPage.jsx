@@ -26,7 +26,7 @@ export default function GalleryPage() {
       <main className="gallery-page">
         <div className="gallery-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/">О Яковлеве</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
             <span>История жизни через фотографии</span>
           </div>

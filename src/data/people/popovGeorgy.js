@@ -3,8 +3,9 @@ import heroPhoto from '../../assets/images/time-thread/9.jpg';
 
 export const popovGeorgy = {
   breadcrumbs: [
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
-    { label: 'Времен связующая нить Да возродится имя сие...', to: '/legacy/time-thread' },
+    { label: 'Времен связующая нить', to: '/legacy/time-thread' },
     { label: 'Георгий Яковлевич Попов' },
   ],
   name: 'Георгий Яковлевич Попов',

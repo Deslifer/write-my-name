@@ -127,7 +127,9 @@ export default function KeyEventsPage() {
       <main className="keyevents-page">
         <div className="keyevents-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/legacy">Наследие</Link>
+            <Link to="/">Главная</Link>
+            <span>/</span>
+            <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>
             <span>Ключевые события в истории района</span>
           </div>

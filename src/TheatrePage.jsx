@@ -127,11 +127,13 @@ export default function TheatrePage() {
         <section className="theatre-hero">
           <div className="theatre-hero__bg" />
           <div className="bio-breadcrumbs theatre-hero__crumbs">
+            <Link to="/">Главная</Link>
+            <span>/</span>
             <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>
             <Link to="/institutions">Учреждения и организации района</Link>
             <span>/</span>
-            <span>Народный театр</span>
+            <span>Народный театр в Сунтаре</span>
           </div>
           <div className="theatre-hero__inner">
             <div className="theatre-hero__text">

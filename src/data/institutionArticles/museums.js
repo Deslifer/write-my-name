@@ -5,7 +5,7 @@ import image2 from '../../assets/images/institutionArticles/museums/image-2.jpg'
 
 export const museums = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Музеи' },

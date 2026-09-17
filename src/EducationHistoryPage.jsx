@@ -83,9 +83,11 @@ export default function EducationHistoryPage() {
       <main className="edu-history">
         <section className="edu-hero" style={{ backgroundImage: `url(${heroBg})` }}>
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
+            <Link to="/">Главная</Link>
+            <span>/</span>
             <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>
-            <span>История образования</span>
+            <span>История образования, школ</span>
           </div>
           <h1 className="edu-hero__title">История образования, школ</h1>
         </section>

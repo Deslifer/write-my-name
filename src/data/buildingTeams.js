@@ -22,6 +22,7 @@ import tsamoReportJpg from './building-teams/Отчет о командиров�
 import spbArchiveReportPdf from './building-teams/Отчет о работе в СПб филиал Архив РАН.pdf';
 import suntarSpbPdf from './building-teams/Санкт Петербург архыыбыгар Сунтаар.pdf';
 import bibliographyIndexPdf from './building-teams/Биобиблиографический указатель.pdf';
+import localHistoryYakovlevPdf from './building-teams/Краевед_ЯАЕ_исследователь_от_КНК.pdf';
 // Временная заглушка вместо презентации "Музей наслега" (~50 МБ, ещё не
 // прислана автором) — как придёт оригинал, просто заменить этот файл.
 import museumPresentationPdf from './building-teams/Музей наслега.pdf';
@@ -182,7 +183,7 @@ export const MUSEUM = {
   intro:
     'Кроме кружка Яковлев курировал музейную работу всего улуса как методист школьных музеев — консультации, паспортизация, помощь с каталогами',
   factsTitle: 'Цифры и факты о музеях',
-  downloadLabel: 'Скачать файл',
+  downloadLabel: 'Открыть файл',
   downloadHref: museumFactsPdf,
   stats: [
     { value: '19', label: 'школьных музеев' },
@@ -232,5 +233,16 @@ export const LIBRARY = {
   people: [
     { name: 'Иванова М.Х.', photo: 'ivanova' },
     { name: 'Чирикова Л.В.', photo: 'chirikova' },
+  ],
+};
+
+export const LOCAL_HISTORY = {
+  title: 'Краеведение',
+  subtitle: 'Яковлев А. Е. — краевед, патриот, исследователь',
+  desc: 'Очерк об Аркадии Егоровиче Яковлеве — краеведе, архивисте и исследователе истории Сунтарского улуса. Материал рассказывает о его вкладе в составление сборников архивных документов, метрических книг, летописей наслега, а также о работе над темой Великой Отечественной войны и инициативе учреждения Дня Сунтарского улуса. Автор: Кузьмина Н. К., Иванова Т. Н.',
+  attachmentLabel: 'Яковлев А. Е.  - краевед, патриот, исследователь',
+  attachmentHref: localHistoryYakovlevPdf,
+  picture: [
+    { name: 'Аркадий Егорович, Надежда Константиновна, Ангелина Николаевна', photo: 'groupPhoto' },
   ],
 };

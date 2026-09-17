@@ -3,8 +3,9 @@ import list2Img from '../../assets/images/people/kraevedy/list-2.jpg';
 
 export const kraevedy = {
   breadcrumbs: [
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
-    { label: 'Времен связующая нить Да возродится имя сие...', to: '/legacy/time-thread' },
+    { label: 'Времен связующая нить', to: '/legacy/time-thread' },
     { label: 'Краеведы Сунтарского улуса' },
   ],
   name: 'Краеведы Сунтарского улуса',

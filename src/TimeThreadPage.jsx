@@ -130,7 +130,7 @@ export default function TimeThreadPage() {
       <main className="timethread-page">
         <div className="timethread-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/legacy">Наследие</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
             <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>

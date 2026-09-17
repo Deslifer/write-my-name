@@ -25,11 +25,13 @@ export default function WarHistoryPage() {
       <main className="warhist-page">
         <div className="warhist-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/legacy">Наследие</Link>
+            <Link to="/">Главная</Link>
+            <span>/</span>
+            <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>
             <Link to="/key-events">Ключевые события в истории района</Link>
             <span>/</span>
-            <span>История войны</span>
+            <span>У каждого из нас своя история войны</span>
           </div>
 
           <div className="warhist-page__head">

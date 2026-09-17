@@ -158,11 +158,11 @@ export default function DemographerPage() {
       <main className="demo-page">
         <section className="demo-hero">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/legacy">Наследие</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
             <span>Исследователь-демограф</span>
           </div>
-          <h1 className="demo-hero__title">Исследователь - демограф</h1>
+          <h1 className="demo-hero__title">Исследователь-демограф</h1>
           <p className="demo-hero__subtitle">
             Электронная база исторических материалов, переписей и статистических сводок, собранных и
             систематизированных А.Е. Яковлевым

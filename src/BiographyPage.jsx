@@ -38,7 +38,7 @@ export default function BiographyPage() {
         <div className="bio-page__inner">
           <div className="bio-page__head">
             <div className="bio-breadcrumbs">
-              <Link to="/">О Яковлеве</Link>
+              <Link to="/">Главная</Link>
               <span>/</span>
               <span>Биография</span>
             </div>

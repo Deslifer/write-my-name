@@ -12,6 +12,7 @@ import {
   MUSEUM,
   ARCHIVE,
   LIBRARY,
+  LOCAL_HISTORY,
 } from './data/buildingTeams.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
@@ -27,9 +28,11 @@ import archivePhoto from './assets/images/building-teams/building-teams4.jpg';
 import keeperPhoto from './assets/images/building-teams/building-teams5.jpg';
 import chirikovaPhoto from './assets/images/building-teams/chirikova.jpg';
 import ivanovaPhoto from './assets/images/building-teams/ivanova.jpg';
+import groupPhoto from './assets/images/building-teams/group_photo.jpg';
 
 const memoryPhoto = null;
 const LIBRARY_PHOTOS = { chirikova: chirikovaPhoto, ivanova: ivanovaPhoto };
+const LOCAL_HISTORY_PHOTOS = { groupPhoto: groupPhoto };
 
 const ICONS = { document: Document32Icon, image: Picture24Icon, presentation: Presentation32Icon };
 
@@ -122,7 +125,6 @@ function IntroModal({ open, onClose }) {
           <Close24Icon />
         </button>
         <div className="legacy-modal__scroll">
-          <h2 className="legacy-modal__title">Выстраивая команды</h2>
           <p className="legacy-modal__p">{INTRO_TEXT}</p>
         </div>
         <div className="legacy-modal__fade" />
@@ -142,7 +144,7 @@ export default function BuildingTeamsPage() {
       <main className="team-page">
         <section className="team-hero">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/legacy">Наследие</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
             <span>Выстраивая команды</span>
           </div>
@@ -362,6 +364,31 @@ export default function BuildingTeamsPage() {
                   <div className="team-library-person" key={i}>
                     <div className="team-library-person__photo">
                       <img src={LIBRARY_PHOTOS[p.photo]} alt={p.name} />
+                    </div>
+                    <span className="team-library-person__name">{p.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="team-section team-section--library">
+            <h2 className="team-section__title">{LOCAL_HISTORY.title}</h2>
+            <div className="team-library-card">
+              <div className="team-library-text">
+                <h3 className="team-library-subtitle">{LOCAL_HISTORY.subtitle}</h3>
+                <p className="team-archive-card__desc">{LOCAL_HISTORY.desc}</p>
+                <Attachment
+                  label={LOCAL_HISTORY.attachmentLabel}
+                  href={LOCAL_HISTORY.attachmentHref}
+                  className="team-sup-attachment--lg"
+                />
+              </div>
+              <div className="team-library-people">
+                {LOCAL_HISTORY.picture.map((p, i) => (
+                  <div className="team-library-person" key={i}>
+                    <div className="team-local-history-photo__photo">
+                      <img src={LOCAL_HISTORY_PHOTOS[p.photo]} alt={p.name} />
                     </div>
                     <span className="team-library-person__name">{p.name}</span>
                   </div>

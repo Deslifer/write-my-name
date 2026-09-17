@@ -58,6 +58,11 @@ export default function GeographerHistorianPage() {
 
       <main className="geo-history">
         <section className="geo-hero">
+          <div className="bio-breadcrumbs bio-breadcrumbs--center">
+            <Link to="/">Главная</Link>
+            <span>/</span>
+            <span>Географ-историк</span>
+          </div>
           <h1 className="geo-hero__title">Географ-историк</h1>
           <p className="geo-hero__subtitle">
             Раздел посвящён картографии, топонимике и административному делению Сунтарского улуса

@@ -17,6 +17,7 @@ import EducationHistoryPage from './EducationHistoryPage.jsx';
 import GeographerHistorianPage from './GeographerHistorianPage.jsx';
 import DemographerPage from './DemographerPage.jsx';
 import BuildingTeamsPage from './BuildingTeamsPage.jsx';
+import MunicipalSymbolsPage from './MunicipalSymbolsPage.jsx';
 import TimeThreadPage from './TimeThreadPage.jsx';
 import { albertBuluuyuskey } from './data/people/albertBuluuyuskey.js';
 import { kraevedy } from './data/people/kraevedy.js';
@@ -84,12 +85,13 @@ import './styles/education-history.css';
 import './styles/geographer-historian.css';
 import './styles/demographer.css';
 import './styles/building-teams.css';
+import './styles/municipal-symbols.css';
 
 // Хлебные крошки для страниц альбома/публикации, когда на них переходят
 // с плиток раздела "Географ-историк" (см. src/data/geographerHistorian.js).
 const GEOGRAPHER_HISTORIAN_BREADCRUMB = [
-  { label: 'Наследие', to: '/legacy' },
-  { label: 'Географ-историк', to: '/legacy/geographer-historian' },
+  { label: 'Главная', to: '/' },
+  { label: 'Географ-историк', to: '/geographer-historian' },
 ];
 
 function Root() {
@@ -107,36 +109,48 @@ function Root() {
       <AlbumPage
         slug={encodeURIComponent('Газетные вырезки')}
         breadcrumb={[
-          { label: 'Наследие', to: '/legacy' },
-          { label: 'История образования', to: '/legacy/education-history' },
+          { label: 'Главная', to: '/' },
+          { label: 'Наследие краеведа', to: '/legacy' },
+          { label: 'История образования, школ', to: '/legacy/education-history' },
         ]}
       />
     );
   if (path === '/legacy') return <LegacyPage />;
   if (path === '/legacy/church-history') return <ChurchHistoryPage />;
   if (path === '/legacy/education-history') return <EducationHistoryPage />;
-  if (path === '/legacy/geographer-historian') return <GeographerHistorianPage />;
+  if (path === '/geographer-historian') return <GeographerHistorianPage />;
   // Плитки на странице "Географ-историк" ведут сюда: либо на альбом с
   // фотографиями (та же карусель, что и в общей фотогалерее), либо на
   // детальную страницу публикации (тот же вид, что и в разделе
   // "Публикаторская деятельность") — но с хлебными крошками
-  // "Наследие / Географ-историк / ...". См. src/data/geographerHistorian.js.
-  if (path.startsWith('/legacy/geographer-historian/album/'))
+  // "Географ-историк / ...". См. src/data/geographerHistorian.js.
+  if (path.startsWith('/geographer-historian/album/'))
     return (
       <AlbumPage
-        slug={path.slice('/legacy/geographer-historian/album/'.length)}
+        slug={path.slice('/geographer-historian/album/'.length)}
         breadcrumb={GEOGRAPHER_HISTORIAN_BREADCRUMB}
       />
     );
-  if (path.startsWith('/legacy/geographer-historian/publication/'))
+  if (path.startsWith('/geographer-historian/publication/'))
     return (
       <PublicationDetailPage
-        id={path.slice('/legacy/geographer-historian/publication/'.length)}
+        id={path.slice('/geographer-historian/publication/'.length)}
         breadcrumb={GEOGRAPHER_HISTORIAN_BREADCRUMB}
       />
     );
-  if (path === '/legacy/demographer') return <DemographerPage />;
-  if (path === '/legacy/building-teams') return <BuildingTeamsPage />;
+  if (path === '/demographer') return <DemographerPage />;
+  if (path === '/building-teams') return <BuildingTeamsPage />;
+  if (path === '/municipal-symbols') return <MunicipalSymbolsPage />;
+  if (path === '/municipal-symbols/album')
+    return (
+      <AlbumPage
+        slug={encodeURIComponent('День Сунтара')}
+        breadcrumb={[
+          { label: 'Главная', to: '/' },
+          { label: 'Символы муниципалитета', to: '/municipal-symbols' },
+        ]}
+      />
+    );
   if (path === '/legacy/time-thread') return <TimeThreadPage />;
   if (path === '/legacy/time-thread/buluuyuskey') return <ArticlePage {...albertBuluuyuskey} />;
   if (path === '/legacy/time-thread/kraevedy') return <ArticlePage {...kraevedy} />;

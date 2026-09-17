@@ -2,9 +2,9 @@
 // с фотографиями (та же карусель, что и в разделе "История жизни через
 // фотографии"), либо на детальную страницу публикации (тот же вид, что и
 // в разделе "Публикаторская деятельность"). Хлебные крошки в обоих
-// случаях подставляются автоматически как "Наследие / Географ-историк /
-// {название}" — см. main.jsx, маршруты /legacy/geographer-historian/album/...
-// и /legacy/geographer-historian/publication/....
+// случаях подставляются автоматически как "Главная / Географ-историк /
+// {название}" — см. main.jsx, маршруты /geographer-historian/album/...
+// и /geographer-historian/publication/....
 //
 // Чтобы подключить альбом: создайте папку в public/albums/ с именем,
 // СОВПАДАЮЩИМ со вторым аргументом albumTile() ниже (можно добавить
@@ -17,12 +17,12 @@
 
 const albumTile = (title, albumFolder) => ({
   title,
-  to: `/legacy/geographer-historian/album/${encodeURIComponent(albumFolder)}`,
+  to: `/geographer-historian/album/${encodeURIComponent(albumFolder)}`,
 });
 
 const bookTile = (title, bookId) => ({
   title,
-  to: `/legacy/geographer-historian/publication/${bookId}`,
+  to: `/geographer-historian/publication/${bookId}`,
 });
 
 // PDF-документы для нижних раскрывающихся списков (PANELS). Файлы лежат в

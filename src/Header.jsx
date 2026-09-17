@@ -16,9 +16,10 @@ const NAV_ITEMS = [
     to: '/',
     submenu: [
       { label: 'Наследие краеведа', to: '/legacy' },
-      { label: 'Географ-историк', to: '/legacy/geographer-historian' },
-      { label: 'Исследователь-демограф', to: '/legacy/demographer' },
-      { label: 'Выстраивая команды', to: '/legacy/building-teams' },
+      { label: 'Географ-историк', to: '/geographer-historian' },
+      { label: 'Исследователь-демограф', to: '/demographer' },
+      { label: 'Выстраивая команды', to: '/building-teams' },
+      { label: 'Символы муниципалитета', to: '/municipal-symbols' },
     ],
   },
   { label: 'Интерактивный атлас', to: '/atlas' },

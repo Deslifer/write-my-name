@@ -82,20 +82,26 @@ const HERITAGE_CARDS = [
     icon: <Flag32Icon />,
     title: 'Географ-историк',
     text: 'Карты, атласы, административное устройство, трансформация границ и истории наслегов Сунтарского улуса',
-    to: '/legacy/geographer-historian',
+    to: '/geographer-historian',
   },
   {
     icon: <Box32Icon />,
     title: 'Исследователь-демограф',
     text: 'Статистические таблицы, статьи о демографии, архивные справки о национальных группах',
-    to: '/legacy/demographer',
+    to: '/demographer',
   },
 
   {
     icon: <People32Icon />,
     title: 'Выстраивая команды',
     text: 'Руководство секциями «Шаг в будущее», развитие архивного дела, совместные краеведческие проекты',
-    to: '/legacy/building-teams',
+    to: '/building-teams',
+  },
+  {
+    icon: <Rhombuses32Icon />,
+    title: 'Символы муниципалитета',
+    text: 'Герб и флаг, учреждение памятных дней, история официальной символики и правители Сунтарского улуса',
+    to: '/municipal-symbols',
   },
 ];
 
