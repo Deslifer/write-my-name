@@ -432,6 +432,9 @@
     padding-top: 100px;
     min-height: auto;
   }
+  .theatre-hero__crumbs {
+    right: var(--edge-pad);
+  }
   .theatre-stages,
   .theatre-archive,
   .theatre-collection-wrap {

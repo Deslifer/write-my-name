@@ -175,7 +175,7 @@ export default function LegacyPage() {
       <main className="legacy-page">
         <div className="legacy-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/">Наследие</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
             <span>Наследие краеведа</span>
           </div>

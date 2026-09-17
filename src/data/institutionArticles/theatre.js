@@ -2,7 +2,7 @@ import heroPhoto from '../../assets/images/institutions/institutions11.jpg';
 
 export const theatre = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Народный театр в Сунтаре' },

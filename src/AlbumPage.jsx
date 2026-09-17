@@ -151,7 +151,7 @@ export default function AlbumPage({ slug, breadcrumb }) {
         <div className="bio-breadcrumbs bio-breadcrumbs--center bio-breadcrumbs--onDark">
           {(
             breadcrumb || [
-              { label: 'О Яковлеве', to: '/' },
+              { label: 'Главная', to: '/' },
               { label: 'История жизни через фотографии', to: '/gallery' },
             ]
           ).flatMap((item) => [

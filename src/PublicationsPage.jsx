@@ -130,7 +130,7 @@ export default function PublicationsPage() {
       <main className="pub-page">
         <div className="pub-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/">О Яковлеве</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
             <span>Публикаторская деятельность</span>
           </div>

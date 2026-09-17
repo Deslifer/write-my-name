@@ -5,6 +5,10 @@
   padding-bottom: 80px;
 }
 
+.atlas-page__crumbs {
+  padding: 24px var(--edge-pad) 0;
+}
+
 .atlas-page__top {
   display: flex;
   flex-direction: row;
@@ -12,7 +16,7 @@
   align-items: flex-start;
   gap: 24px;
   flex-wrap: wrap;
-  padding: 32px var(--edge-pad) 0;
+  padding: 16px var(--edge-pad) 0;
 }
 
 .atlas-page__title {

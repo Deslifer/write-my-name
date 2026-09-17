@@ -16,7 +16,10 @@ const META_LABELS = {
   bbk: 'ББК',
 };
 
-const DEFAULT_BREADCRUMB = [{ label: 'Публикаторская деятельность', to: '/publications' }];
+const DEFAULT_BREADCRUMB = [
+  { label: 'Главная', to: '/' },
+  { label: 'Публикаторская деятельность', to: '/publications' },
+];
 
 export default function PublicationDetailPage({ id, breadcrumb }) {
   const book = BOOKS.find((b) => b.id === id);

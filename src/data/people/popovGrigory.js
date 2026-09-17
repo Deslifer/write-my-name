@@ -1,7 +1,8 @@
 export const popovGrigory = {
   breadcrumbs: [
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
-    { label: 'Времен связующая нить Да возродится имя сие...', to: '/legacy/time-thread' },
+    { label: 'Времен связующая нить', to: '/legacy/time-thread' },
     { label: 'Григорий Мисаилович Попов' },
   ],
   name: 'Григорий Мисаилович Попов',

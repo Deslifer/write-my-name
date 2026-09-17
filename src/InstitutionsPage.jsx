@@ -67,7 +67,7 @@ export default function InstitutionsPage() {
       <main className="institutions-page">
         <div className="institutions-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/legacy">Наследие</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
             <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>

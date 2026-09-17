@@ -142,7 +142,9 @@ export default function BuildingTeamsPage() {
       <main className="team-page">
         <section className="team-hero">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/legacy">Наследие</Link>
+            <Link to="/">Главная</Link>
+            <span>/</span>
+            <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>
             <span>Выстраивая команды</span>
           </div>

@@ -82,6 +82,8 @@ export default function ChurchHistoryPage() {
       <main className="church-history">
         <section className="church-hero" style={{ backgroundImage: `url(${heroBg})` }}>
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
+            <Link to="/">Главная</Link>
+            <span>/</span>
             <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>
             <span>История православной церкви</span>

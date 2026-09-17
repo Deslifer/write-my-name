@@ -42,9 +42,9 @@ export default function ScientistDetailPage({ slug }) {
 
       <main className="scientist-detail">
         <div className="bio-breadcrumbs bio-breadcrumbs--center">
-          <Link to="/">О Яковлеве</Link>
+          <Link to="/">Главная</Link>
           <span>/</span>
-          <Link to="/scientists">Воспоминания ученых</Link>
+          <Link to="/scientists">Ученые о Яковлеве А.Е.</Link>
           <span>/</span>
           <span>{s.cardTitle}</span>
         </div>

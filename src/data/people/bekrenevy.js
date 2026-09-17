@@ -1,7 +1,8 @@
 export const bekrenevy = {
   breadcrumbs: [
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
-    { label: 'Времен связующая нить Да возродится имя сие...', to: '/legacy/time-thread' },
+    { label: 'Времен связующая нить', to: '/legacy/time-thread' },
     { label: 'Бекреневы в метрических книгах' },
   ],
   name: 'Бекреневы в метрических книгах',

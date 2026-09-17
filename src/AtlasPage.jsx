@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, useCallback, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import { Link } from './router.jsx';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
 import { Info20Icon } from './assets/icons/Info20Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
@@ -566,6 +567,11 @@ export default function AtlasPage() {
       <Header theme="onLight" />
 
       <section className="atlas-page">
+        <div className="atlas-page__crumbs bio-breadcrumbs">
+          <Link to="/">Главная</Link>
+          <span>/</span>
+          <span>Интерактивный атлас</span>
+        </div>
         <div className="atlas-page__top">
           <div className="atlas-page__title">
             <h1>{view.title}</h1>

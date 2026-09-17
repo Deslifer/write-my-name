@@ -847,6 +847,8 @@ main {
 .bio-breadcrumbs {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: 4px;
   gap: 8px;
   font-family: var(--font-body);
   font-size: 14px;

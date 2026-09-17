@@ -34,9 +34,9 @@ export default function ScientistsPage() {
       <main className="scientists-page">
         <div className="scientists-page__inner">
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
-            <Link to="/">О Яковлеве</Link>
+            <Link to="/">Главная</Link>
             <span>/</span>
-            <span>Воспоминания ученых</span>
+            <span>Ученые о Яковлеве А.Е.</span>
           </div>
 
           <div className="scientists-page__head">

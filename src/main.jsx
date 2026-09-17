@@ -88,7 +88,8 @@ import './styles/building-teams.css';
 // Хлебные крошки для страниц альбома/публикации, когда на них переходят
 // с плиток раздела "Географ-историк" (см. src/data/geographerHistorian.js).
 const GEOGRAPHER_HISTORIAN_BREADCRUMB = [
-  { label: 'Наследие', to: '/legacy' },
+  { label: 'Главная', to: '/' },
+  { label: 'Наследие краеведа', to: '/legacy' },
   { label: 'Географ-историк', to: '/legacy/geographer-historian' },
 ];
 
@@ -107,8 +108,9 @@ function Root() {
       <AlbumPage
         slug={encodeURIComponent('Газетные вырезки')}
         breadcrumb={[
-          { label: 'Наследие', to: '/legacy' },
-          { label: 'История образования', to: '/legacy/education-history' },
+          { label: 'Главная', to: '/' },
+          { label: 'Наследие краеведа', to: '/legacy' },
+          { label: 'История образования, школ', to: '/legacy/education-history' },
         ]}
       />
     );

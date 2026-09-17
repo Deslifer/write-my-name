@@ -5,7 +5,7 @@ import image3 from '../../assets/images/institutionArticles/archive/image-3.jpg'
 
 export const archive = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Архивное дело в Сунтарском улусе' },

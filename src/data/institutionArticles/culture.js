@@ -1,6 +1,6 @@
 export const culture = {
   breadcrumbs: [
-    { label: 'Наследие', to: '/legacy' },
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
     { label: 'Учреждения и организации района', to: '/institutions' },
     { label: 'Учреждения культуры в Хочинском улусе 1925-1961 гг' },

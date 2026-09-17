@@ -37,7 +37,7 @@ export default function AwardsPage() {
         <div className="awards-page__inner">
           <div className="awards-page__head">
             <div className="bio-breadcrumbs bio-breadcrumbs--center">
-              <Link to="/">О Яковлеве</Link>
+              <Link to="/">Главная</Link>
               <span>/</span>
               <span>Награды Яковлева А.Е.</span>
             </div>

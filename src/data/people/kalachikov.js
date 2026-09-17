@@ -3,8 +3,9 @@ import heroPhoto from '../../assets/images/time-thread/4.jpg';
 
 export const kalachikov = {
   breadcrumbs: [
+    { label: 'Главная', to: '/' },
     { label: 'Наследие краеведа', to: '/legacy' },
-    { label: 'Времен связующая нить Да возродится имя сие...', to: '/legacy/time-thread' },
+    { label: 'Времен связующая нить', to: '/legacy/time-thread' },
     { label: 'Афанасий Николаевич Калачиков' },
   ],
   name: 'Афанасий Николаевич Калачиков',
