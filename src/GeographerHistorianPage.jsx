@@ -61,8 +61,6 @@ export default function GeographerHistorianPage() {
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
             <Link to="/">Главная</Link>
             <span>/</span>
-            <Link to="/legacy">Наследие краеведа</Link>
-            <span>/</span>
             <span>Географ-историк</span>
           </div>
           <h1 className="geo-hero__title">Географ-историк</h1>

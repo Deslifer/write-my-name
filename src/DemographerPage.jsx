@@ -160,8 +160,6 @@ export default function DemographerPage() {
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
             <Link to="/">Главная</Link>
             <span>/</span>
-            <Link to="/legacy">Наследие краеведа</Link>
-            <span>/</span>
             <span>Исследователь-демограф</span>
           </div>
           <h1 className="demo-hero__title">Исследователь-демограф</h1>

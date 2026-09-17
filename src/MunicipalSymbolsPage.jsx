@@ -43,8 +43,6 @@ export default function MunicipalSymbolsPage() {
             <div className="bio-breadcrumbs">
               <Link to="/">Главная</Link>
               <span>/</span>
-              <Link to="/legacy">Наследие краеведа</Link>
-              <span>/</span>
               <span>Символы муниципалитета</span>
             </div>
             <h1 className="symbols-hero__title">Символы муниципалитета</h1>
@@ -90,7 +88,7 @@ export default function MunicipalSymbolsPage() {
           <section className="symbols-section">
             <div className="symbols-day__head">
               <h2 className="symbols-section__title">День Сунтара</h2>
-              <Link to="/legacy/municipal-symbols/album" className="btn">
+              <Link to="/municipal-symbols/album" className="btn">
                 Открыть галерею
               </Link>
             </div>
