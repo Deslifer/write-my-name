@@ -19,6 +19,7 @@ const NAV_ITEMS = [
       { label: 'Географ-историк', to: '/legacy/geographer-historian' },
       { label: 'Исследователь-демограф', to: '/legacy/demographer' },
       { label: 'Выстраивая команды', to: '/legacy/building-teams' },
+      { label: 'Символы муниципалитета', to: '/legacy/municipal-symbols' },
     ],
   },
   { label: 'Интерактивный атлас', to: '/atlas' },

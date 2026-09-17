@@ -17,6 +17,7 @@ import EducationHistoryPage from './EducationHistoryPage.jsx';
 import GeographerHistorianPage from './GeographerHistorianPage.jsx';
 import DemographerPage from './DemographerPage.jsx';
 import BuildingTeamsPage from './BuildingTeamsPage.jsx';
+import MunicipalSymbolsPage from './MunicipalSymbolsPage.jsx';
 import TimeThreadPage from './TimeThreadPage.jsx';
 import { albertBuluuyuskey } from './data/people/albertBuluuyuskey.js';
 import { kraevedy } from './data/people/kraevedy.js';
@@ -84,6 +85,7 @@ import './styles/education-history.css';
 import './styles/geographer-historian.css';
 import './styles/demographer.css';
 import './styles/building-teams.css';
+import './styles/municipal-symbols.css';
 
 // Хлебные крошки для страниц альбома/публикации, когда на них переходят
 // с плиток раздела "Географ-историк" (см. src/data/geographerHistorian.js).
@@ -139,6 +141,18 @@ function Root() {
     );
   if (path === '/legacy/demographer') return <DemographerPage />;
   if (path === '/legacy/building-teams') return <BuildingTeamsPage />;
+  if (path === '/legacy/municipal-symbols') return <MunicipalSymbolsPage />;
+  if (path === '/legacy/municipal-symbols/album')
+    return (
+      <AlbumPage
+        slug={encodeURIComponent('День Сунтара')}
+        breadcrumb={[
+          { label: 'Главная', to: '/' },
+          { label: 'Наследие краеведа', to: '/legacy' },
+          { label: 'Символы муниципалитета', to: '/legacy/municipal-symbols' },
+        ]}
+      />
+    );
   if (path === '/legacy/time-thread') return <TimeThreadPage />;
   if (path === '/legacy/time-thread/buluuyuskey') return <ArticlePage {...albertBuluuyuskey} />;
   if (path === '/legacy/time-thread/kraevedy') return <ArticlePage {...kraevedy} />;

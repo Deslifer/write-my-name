@@ -21,6 +21,7 @@ export default function Footer() {
             <Link to="/legacy/geographer-historian">Географ-историк</Link>
             <Link to="/legacy/demographer">Исследователь-демограф</Link>
             <Link to="/legacy/building-teams">Выстраивая команды</Link>
+            <Link to="/legacy/municipal-symbols">Символы муниципалитета</Link>
           </div>
           <div className="footer__col">
             <Link className="footer__col-title" to="/atlas">

@@ -1,0 +1,327 @@
+/* ==================== Символы муниципалитета ==================== */
+.symbols-page {
+  background: var(--color-bg);
+}
+
+/* --- Hero --- */
+.symbols-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-2);
+  padding: 140px var(--edge-pad) 64px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.symbols-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, black 100%);
+}
+
+.symbols-hero__text {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 420px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.symbols-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--color-600);
+}
+
+.symbols-hero__desc {
+  margin: 0;
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-500);
+}
+
+.symbols-hero__credit {
+  margin: 0;
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-400);
+}
+
+.symbols-hero__collage {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 380px;
+  min-width: 300px;
+  height: 340px;
+}
+
+.symbols-photo-card {
+  position: absolute;
+  background: var(--color-50);
+  box-shadow:
+    0px 1px 4px rgba(12, 12, 13, 0.1),
+    0px 1px 4px rgba(12, 12, 13, 0.05);
+  border-radius: 8px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.symbols-photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.symbols-photo-card--1 {
+  width: 300px;
+  height: 260px;
+  left: 20px;
+  top: 60px;
+  z-index: 1;
+}
+
+.symbols-photo-card--2 {
+  width: 220px;
+  height: 200px;
+  right: 0;
+  top: 0;
+  z-index: 2;
+}
+
+/* --- Общий контейнер секций --- */
+.symbols-page__inner {
+  margin: 0 auto;
+  padding: 80px var(--edge-pad) 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.symbols-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.symbols-section__title {
+  margin: 0;
+  max-width: 800px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+/* --- Работа в геральдических комиссиях --- */
+.symbols-flag-card {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 32px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.symbols-flag-card__photo {
+  flex: none;
+  width: 280px;
+  height: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.symbols-flag-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.symbols-flag-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.symbols-flag-card__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-500);
+}
+
+.symbols-flag-card__doc .symbols-row {
+  border-bottom: none;
+  padding: 0;
+}
+
+/* --- День Сунтара --- */
+.symbols-day__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.symbols-day__photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.symbols-day__photo {
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.symbols-day__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Панель "заголовок + список документов" (Собранная информация) --- */
+.symbols-panel {
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.symbols-panel__title {
+  margin: 0;
+  flex: 1 1 280px;
+  max-width: 358px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--color-700);
+}
+
+.symbols-panel__list {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Строка-ссылка на документ: иконка + название + стрелка --- */
+.symbols-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-150);
+  color: inherit;
+}
+
+.symbols-row:last-child {
+  border-bottom: none;
+}
+
+.symbols-row__icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-700);
+}
+
+.symbols-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-700);
+}
+
+.symbols-row__arrow {
+  flex: none;
+  color: var(--color-300);
+}
+
+a.symbols-row:hover .symbols-row__arrow {
+  color: var(--color-400);
+}
+
+@media (max-width: 900px) {
+  .symbols-hero {
+    padding-top: 120px;
+  }
+  .symbols-hero__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .symbols-hero__collage {
+    height: 260px;
+  }
+  .symbols-photo-card--1 {
+    width: 220px;
+    height: 190px;
+  }
+  .symbols-photo-card--2 {
+    width: 160px;
+    height: 140px;
+  }
+  .symbols-page__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+    gap: 40px;
+  }
+  .symbols-flag-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px;
+  }
+  .symbols-flag-card__photo {
+    width: 100%;
+    height: 200px;
+  }
+  .symbols-day__photos {
+    grid-template-columns: 1fr;
+  }
+  .symbols-panel {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+  }
+  .symbols-panel__title {
+    flex-basis: auto;
+  }
+}
