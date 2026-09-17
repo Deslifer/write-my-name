@@ -439,6 +439,17 @@
   overflow: hidden;
   display: flex;
   justify-content: center;
+  touch-action: none;
+}
+
+/* Как только карта увеличена, её можно таскать — курсор подсказывает это
+   до того, как пользователь случайно наткнётся на перетаскивание. */
+.atlas-map__canvas--zoomed {
+  cursor: grab;
+}
+
+.atlas-map__canvas--zoomed:active {
+  cursor: grabbing;
 }
 
 .atlas-map__svg {

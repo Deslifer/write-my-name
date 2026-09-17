@@ -244,6 +244,8 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 function ExternalSvgMap({
   url,
   zoom,
+  pan,
+  noTransition,
   territories,
   hoveredId,
   hoverSource,
@@ -448,8 +450,9 @@ function ExternalSvgMap({
       ref={containerRef}
       className="atlas-map__svg atlas-map__svg--external"
       style={{
-        transform: `scale(${zoom})`,
+        transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
         transformOrigin: 'center center',
+        transition: noTransition ? 'none' : undefined,
         width: '100%',
         height: '100%',
         cursor: hoveredId ? 'pointer' : 'default',
@@ -472,6 +475,16 @@ export default function AtlasPage() {
 
   const [year, setYear] = useState(() => currentYears[0] || 1760);
   const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  // Пока реально тащим карту, отключаем CSS-transition на transform — иначе
+  // сдвиг следует за курсором с задержкой (та же transition, что плавно
+  // анимирует зум по клику на +/-, здесь только мешает).
+  const [isDragging, setIsDragging] = useState(false);
+  const canvasRef = useRef(null);
+  const isPanningRef = useRef(false);
+  const didPanRef = useRef(false);
+  const panPointerStartRef = useRef({ x: 0, y: 0 });
+  const panStartRef = useRef({ x: 0, y: 0 });
   const [hoveredId, setHoveredId] = useState(null);
   // Откуда пришло наведение: 'map' — курсор реально на карте (тогда рядом с
   // курсором показываем облачко с названием); 'legend' — курсор на строке
@@ -513,9 +526,80 @@ export default function AtlasPage() {
     setSelected(null);
     setHoveredId(null);
     setHoverSource(null);
+    setPan({ x: 0, y: 0 });
   }, [year, activeMode]);
 
   const handleCanvasMouseMove = (e) => setHoverPos({ x: e.clientX, y: e.clientY });
+
+  // Сколько можно сдвинуть карту в каждую сторону при текущем зуме — растёт
+  // вместе с зумом (при zoom=1 сдвигать некуда, всё и так помещается) и
+  // считается от реального размера видимой области, чтобы карту нельзя было
+  // утащить целиком за пределы холста.
+  const clampPan = useCallback((p, z) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return p;
+    const rect = canvas.getBoundingClientRect();
+    const maxX = Math.max(0, ((z - 1) * rect.width) / 2);
+    const maxY = Math.max(0, ((z - 1) * rect.height) / 2);
+    return {
+      x: Math.min(maxX, Math.max(-maxX, p.x)),
+      y: Math.min(maxY, Math.max(-maxY, p.y)),
+    };
+  }, []);
+
+  const handleZoomIn = () =>
+    setZoom((z) => {
+      const next = Math.min(2, +(z + 0.15).toFixed(2));
+      setPan((p) => clampPan(p, next));
+      return next;
+    });
+
+  const handleZoomOut = () =>
+    setZoom((z) => {
+      const next = Math.max(0.6, +(z - 0.15).toFixed(2));
+      setPan((p) => clampPan(p, next));
+      return next;
+    });
+
+  // Перетаскивание карты мышью/тачем, когда она увеличена — те же события
+  // указателя, что и у шкалы таймлайна ниже (единый паттерн drag на сайте).
+  // Клик по территории (выбор/подсветка) при этом не должен срабатывать,
+  // если пользователь на самом деле тащил карту, а не кликал — поэтому
+  // события клика на время реального перетаскивания гасятся в capture-фазе.
+  const handleMapPointerDown = (e) => {
+    isPanningRef.current = true;
+    didPanRef.current = false;
+    panPointerStartRef.current = { x: e.clientX, y: e.clientY };
+    panStartRef.current = pan;
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handleMapPointerMove = (e) => {
+    if (!isPanningRef.current) return;
+    const dx = e.clientX - panPointerStartRef.current.x;
+    const dy = e.clientY - panPointerStartRef.current.y;
+    if (!didPanRef.current && Math.hypot(dx, dy) > 4) didPanRef.current = true;
+    if (!didPanRef.current) return;
+    setPan(
+      clampPan({ x: panStartRef.current.x + dx, y: panStartRef.current.y + dy }, zoom),
+    );
+  };
+
+  const stopMapPanning = (e) => {
+    isPanningRef.current = false;
+    setIsDragging(false);
+    e?.currentTarget?.releasePointerCapture?.(e.pointerId);
+  };
+
+  // Если по факту тащили карту — гасим последующий клик по территории,
+  // чтобы перетаскивание не путалось с выбором района.
+  const handleMapClickCapture = (e) => {
+    if (didPanRef.current) {
+      e.stopPropagation();
+      didPanRef.current = false;
+    }
+  };
 
   // Наведение непосредственно на район карты (в обоих режимах отрисовки).
   const handleMapHover = useCallback((id) => {
@@ -664,23 +748,29 @@ export default function AtlasPage() {
 
           <div className="atlas-map__stage">
             <div className="atlas-map__zoom">
-              <button
-                aria-label="Приблизить"
-                onClick={() => setZoom((z) => Math.min(2, +(z + 0.15).toFixed(2)))}>
+              <button aria-label="Приблизить" onClick={handleZoomIn}>
                 <PlusIcon />
               </button>
-              <button
-                aria-label="Отдалить"
-                onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))}>
+              <button aria-label="Отдалить" onClick={handleZoomOut}>
                 <MinusIcon />
               </button>
             </div>
 
-            <div className="atlas-map__canvas" onMouseMove={handleCanvasMouseMove}>
+            <div
+              className={`atlas-map__canvas ${zoom > 1 ? 'atlas-map__canvas--zoomed' : ''}`}
+              ref={canvasRef}
+              onMouseMove={handleCanvasMouseMove}
+              onPointerDown={handleMapPointerDown}
+              onPointerMove={handleMapPointerMove}
+              onPointerUp={stopMapPanning}
+              onPointerLeave={stopMapPanning}
+              onClickCapture={handleMapClickCapture}>
               {view.svgUrl ? (
                 <ExternalSvgMap
                   url={view.svgUrl}
                   zoom={zoom}
+                  pan={pan}
+                  noTransition={isDragging}
                   territories={view.territories}
                   hoveredId={hoveredId}
                   hoverSource={hoverSource}
@@ -691,7 +781,10 @@ export default function AtlasPage() {
                 <svg
                   viewBox="0 0 1512 600"
                   className="atlas-map__svg"
-                  style={{ transform: `scale(${zoom})` }}>
+                  style={{
+                    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                    transition: isDragging ? 'none' : undefined,
+                  }}>
                   {(view.territories || [])
                     // Наведённую территорию рисуем последней (независимо от
                     // источника наведения), чтобы её тень — а при наведении
