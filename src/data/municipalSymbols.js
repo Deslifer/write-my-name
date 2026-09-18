@@ -17,6 +17,11 @@ export const DEN_SUNTARA_DOCUMENT = {
   href: denSuntaraResolution,
 };
 
+export const SUNTAAR_TERILIITE_DOCUMENT = {
+  title: 'Сунтаар улууhун тэриллиитэ',
+  href: suntaarUlusunTeriliite,
+};
+
 export const REGISTRY_DOCUMENTS = [
   { title: 'Главы сунтарского улуса 1801-1917 гг', href: glavySuntarskogo },
   { title: 'Главы Хочинского улуса 1899-1915 гг', href: glavyHochinskogo },
@@ -24,7 +29,6 @@ export const REGISTRY_DOCUMENTS = [
   { title: 'Кулуба быыбарыгар бэриллибит андаҕар', href: kulubaByybarygar },
   { title: 'Первый Голова Сунтарского улуса', href: pervyyGolova },
   { title: '1922 сыллаахха улууhу ким салайбытай', href: ulusuKimSalaybytay },
-  { title: 'Сунтаар улууhун тэриллиитэ', href: suntaarUlusunTeriliite },
   { title: '1824 родовых управлений родоначальники', href: rodovyeUpravleniya },
   { title: '1897г. Список инородческих должностных лиц', href: spisokDolzhnostnyhLic },
 ];

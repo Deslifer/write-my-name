@@ -19,7 +19,7 @@ const NAV_ITEMS = [
       { label: 'Географ-историк', to: '/geographer-historian' },
       { label: 'Исследователь-демограф', to: '/demographer' },
       { label: 'Выстраивая команды', to: '/building-teams' },
-      { label: 'Символы муниципалитета', to: '/municipal-symbols' },
+      { label: 'Символы Сунтара', to: '/municipal-symbols' },
     ],
   },
   { label: 'Интерактивный атлас', to: '/atlas' },

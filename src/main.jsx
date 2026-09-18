@@ -147,7 +147,7 @@ function Root() {
         slug={encodeURIComponent('День Сунтара')}
         breadcrumb={[
           { label: 'Главная', to: '/' },
-          { label: 'Символы муниципалитета', to: '/municipal-symbols' },
+          { label: 'Символы Сунтара', to: '/municipal-symbols' },
         ]}
       />
     );

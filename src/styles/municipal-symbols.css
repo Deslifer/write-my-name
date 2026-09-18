@@ -1,4 +1,4 @@
-/* ==================== Символы муниципалитета ==================== */
+/* ==================== Символы Сунтара ==================== */
 .symbols-page {
   background: var(--color-bg);
 }
@@ -21,8 +21,6 @@
   background-size: cover;
   background-position: center;
   opacity: 0.6;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, black 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, black 100%);
 }
 
 .symbols-hero__text {
@@ -172,9 +170,29 @@
   color: var(--color-500);
 }
 
+.symbols-flag-card__text a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .symbols-flag-card__doc .symbols-row {
   border-bottom: none;
   padding: 0;
+}
+
+.symbols-news-card__photo {
+  flex: none;
+  width: 353px;
+  height: 506px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.symbols-news-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* --- День Сунтара --- */
