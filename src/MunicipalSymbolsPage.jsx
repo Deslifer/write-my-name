@@ -4,6 +4,7 @@ import { Link } from './router.jsx';
 import {
   FLAG_DOCUMENT,
   DEN_SUNTARA_DOCUMENT,
+  SUNTAAR_TERILIITE_DOCUMENT,
   REGISTRY_DOCUMENTS,
 } from './data/municipalSymbols.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
@@ -17,6 +18,7 @@ import flagPhoto from './assets/images/municipal-symbols/3.jpg';
 import denSuntara1 from './assets/images/municipal-symbols/4.jpg';
 import denSuntara2 from './assets/images/municipal-symbols/5.jpg';
 import denSuntara3 from './assets/images/municipal-symbols/6.jpg';
+import newspaperPhoto from './assets/images/municipal-symbols/newspaper-1917.jpg';
 
 const PHOTO_CREDIT =
   'Фотографии со дня Сунтарского района (2017-2022 гг). Предоставлены авторами фотографий Григорьевой Л.И., Ивановой А.Г., Лидочен С.Н. для мемориальной выставки памяти Яковлева А.Е. (2024 г.)';
@@ -47,14 +49,20 @@ export default function MunicipalSymbolsPage() {
             <div className="bio-breadcrumbs">
               <Link to="/">Главная</Link>
               <span>/</span>
-              <span>Символы муниципалитета</span>
+              <span>Символы Сунтара</span>
             </div>
-            <h1 className="symbols-hero__title">Символы муниципалитета</h1>
+            <h1 className="symbols-hero__title">Символы Сунтара</h1>
             <p className="symbols-hero__desc">
-              Символы территории — это уникальный набор официальных и неофициальных знаков,
-              официальных праздников, отражающих историю, культуру и географию региона. Они включают
-              утвержденные герб, флаг и гимн, а также архитектурные, природные и культурные
-              достопримечательности, составляющие бренд местности
+              Есть краеведы и историки, которые возвращают своей малой родине её историю, и вместе с
+              ней формируют историческую память народа и рождают новые поводы для гражданской
+              общности своих сограждан. Аркадию Егоровичу удалось обнаружить первое письменное
+              упоминание об улусе, датированное 21 сентября 1801 годом. Эта находка стала фундаментом
+              для важного решения по предложению краеведа Яковлева А.Е. Этот день был официально
+              объявлен Днём Сунтарского района. С 2017 года эта дата является новой официальной датой
+              района новейшего времени. Это – результат многолетних изысканий, скрупулёзной работы в
+              архивных фондах и свидетельство исследовательского таланта и гражданской доблести
+              Аркадия Егоровича. День Сунтарского района — событие, ставшее возможным лишь благодаря
+              настойчивости и преданности исследователя своему делу
             </p>
             <p className="symbols-hero__credit">{PHOTO_CREDIT}</p>
           </div>
@@ -84,6 +92,31 @@ export default function MunicipalSymbolsPage() {
                 </p>
                 <div className="symbols-flag-card__doc">
                   <DocRow title={FLAG_DOCUMENT.title} href={FLAG_DOCUMENT.href} />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="symbols-section">
+            <h2 className="symbols-section__title">Сунтаар улууhун тэриллиитэ</h2>
+            <div className="symbols-flag-card">
+              <div className="symbols-flag-card__photo">
+                <img src={newspaperPhoto} alt="Сунтаар улууhун тэриллиитэ" />
+              </div>
+              <div className="symbols-flag-card__body">
+                <p className="symbols-flag-card__text">
+                  Материал, подготовленный ко Дню Сунтарского улуса А.Е. Яковлевым в 2017 году.
+                  Материал взят из личного архива Яковлева А.Е. для сайта «Напиши имя мое…».
+                  Опубликован на сайте{' '}
+                  <a href="https://sunlibrary.ru" target="_blank" rel="noreferrer">
+                    https://sunlibrary.ru
+                  </a>
+                </p>
+                <div className="symbols-flag-card__doc">
+                  <DocRow
+                    title={SUNTAAR_TERILIITE_DOCUMENT.title}
+                    href={SUNTAAR_TERILIITE_DOCUMENT.href}
+                  />
                 </div>
               </div>
             </div>
