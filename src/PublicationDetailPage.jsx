@@ -128,7 +128,7 @@ export default function PublicationDetailPage({ id, breadcrumb }) {
                   target="_blank"
                   rel="noreferrer"
                   className="btn pub-detail__open">
-                  Открыть книгу ↗
+                  Открыть книгу
                 </a>
               )}
 
