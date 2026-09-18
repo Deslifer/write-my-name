@@ -182,6 +182,21 @@
   padding: 0;
 }
 
+.symbols-news-card__photo {
+  flex: none;
+  width: 353px;
+  height: 506px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.symbols-news-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* --- День Сунтара --- */
 .symbols-day__head {
   display: flex;
