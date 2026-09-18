@@ -145,7 +145,8 @@ export default function MunicipalSymbolsPage() {
 
           <section className="symbols-panel">
             <h2 className="symbols-panel__title">
-              Собранная и систематизированная информация о старостах и князьях улуса
+              Cобранная и систематизированная информация о руководителях - головах, старостах и
+              князьях улуса
             </h2>
             <div className="symbols-panel__list">
               {REGISTRY_DOCUMENTS.map((d, i) => (
