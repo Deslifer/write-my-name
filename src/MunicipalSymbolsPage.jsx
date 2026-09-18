@@ -9,7 +9,7 @@ import {
 } from './data/municipalSymbols.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
-import heroBg from './assets/images/institutions/placeholder.jpg';
+import heroBg from './assets/images/municipal-symbols/heroBG.jpg';
 // Замените на реальные файлы — просто положите их в
 // src/assets/images/municipal-symbols/ с этими же именами (1.jpg..6.jpg).
 import photo1 from './assets/images/municipal-symbols/1.jpg';
