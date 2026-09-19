@@ -18,7 +18,7 @@ const META_LABELS = {
 
 const DEFAULT_BREADCRUMB = [
   { label: 'Главная', to: '/' },
-  { label: 'Публикаторская деятельность', to: '/publications' },
+  { label: 'Публикаторская (издательская) деятельность', to: '/publications' },
 ];
 
 export default function PublicationDetailPage({ id, breadcrumb }) {

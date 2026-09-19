@@ -28,7 +28,7 @@ export default function Footer() {
               Атлас
             </Link>
             <Link className="footer__col-title" to="/publications">
-              Публикаторская деятельность
+              Публикаторская (издательская) деятельность
             </Link>
             <Link className="footer__col-title" to="/gallery">
               История жизни через фотографии

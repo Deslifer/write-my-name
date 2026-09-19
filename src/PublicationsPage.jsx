@@ -132,9 +132,9 @@ export default function PublicationsPage() {
           <div className="bio-breadcrumbs bio-breadcrumbs--center">
             <Link to="/">Главная</Link>
             <span>/</span>
-            <span>Публикаторская деятельность</span>
+            <span>Публикаторская (издательская) деятельность</span>
           </div>
-          <h1 className="awards-page__title">Публикаторская деятельность</h1>
+          <h1 className="awards-page__title">Публикаторская (издательская) деятельность</h1>
 
           <a
             href={`/documents/publications/${encodeURIComponent('Библиография от Яковлева А.Е.')}.pdf`}
