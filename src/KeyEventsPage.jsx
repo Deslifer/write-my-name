@@ -102,9 +102,7 @@ function LifeCard({ title, text, href }) {
       <span className="keyevents-life__tag">Статья</span>
       <div className="keyevents-life__body">
         <h4 className="keyevents-life__title">{title}</h4>
-        {(text || !href) && (
-          <p className="keyevents-life__text">{text || 'Материал готовится'}</p>
-        )}
+        {(text || !href) && <p className="keyevents-life__text">{text || 'Материал готовится'}</p>}
       </div>
     </>
   );
@@ -162,7 +160,7 @@ export default function KeyEventsPage() {
                 <h3 className="keyevents-feature__title">У каждого из нас своя история войны</h3>
                 <p className="keyevents-feature__text">
                   Автор делится своим личным отношением к Великой Отечественной войне — через память
-                  семьи и воспоминания первой учительницы
+                  семьи и воспоминания о первой учительнице
                 </p>
                 <Link to="/key-events/war-history" className="btn keyevents-feature__btn">
                   Читать историю
@@ -207,7 +205,12 @@ export default function KeyEventsPage() {
 
               <div className="keyevents-doclist">
                 {DOCUMENTS.map((d) => (
-                  <a href={d.href} className="keyevents-docrow" key={d.title} target="_blank" rel="noreferrer">
+                  <a
+                    href={d.href}
+                    className="keyevents-docrow"
+                    key={d.title}
+                    target="_blank"
+                    rel="noreferrer">
                     <span className="keyevents-docrow__icon">
                       <Document32Icon />
                     </span>

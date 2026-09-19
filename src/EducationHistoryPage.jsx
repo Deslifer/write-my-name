@@ -87,9 +87,9 @@ export default function EducationHistoryPage() {
             <span>/</span>
             <Link to="/legacy">Наследие краеведа</Link>
             <span>/</span>
-            <span>История образования, школ</span>
+            <span>История народного образования, школ района</span>
           </div>
-          <h1 className="edu-hero__title">История образования, школ</h1>
+          <h1 className="edu-hero__title">История народного образования, школ района</h1>
         </section>
 
         <div className="edu-history__inner">

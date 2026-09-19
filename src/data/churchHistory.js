@@ -31,9 +31,9 @@ export const ARCHIVE_MATERIALS = [
 ];
 
 export const CHRONICLE_CARDS = [
-  { kicker: 'Статья', title: 'Билючанский приход ЯАЕ', href: biluchanParishPdf },
+  { kicker: 'Статья', title: 'Билючанский приход', href: biluchanParishPdf },
   {
-    kicker: 'Конкурсная работа Яковлева',
+    kicker: 'Конкурсная работа Яковлева А.Е.',
     title: 'Документы Билючанской церкви',
     href: biluchanChurchDocsPdf,
   },
@@ -48,7 +48,7 @@ export const CHRONICLE_CARDS = [
 export const GEOGRAPHY_TABLES = [
   { title: 'Сводка 1902 года 7 церквей Сунтарского улуса', href: churches1902SummaryPdf },
   { title: 'Церкви 12 благочиния за 1916', href: churches1916Pdf },
-  { title: 'Церкви и часовни от ЯАЕ таблица', href: churchesTablePdf },
+  { title: 'Церкви и часовни', href: churchesTablePdf },
 ];
 
 // Общая фотография храма на обе группы приходов справа от неё.

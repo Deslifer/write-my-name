@@ -31,6 +31,7 @@ const STAGES = [
     title: 'Время людей',
     photo: theatre6,
     cta: 'Открыть презентацию',
+    ctaHref: `/documents/theatre/${encodeURIComponent('Народный театр')}.pdf`,
     tinted: true,
   },
 ];
@@ -144,7 +145,11 @@ export default function TheatrePage() {
                   <Medal32Icon />
                 </span>
                 <div className="theatre-badge__text">
-                  <p>Материал-победитель «Республиканский конкурс архивных документов»</p>
+                  <p>
+                    «Республиканский конкурс архивных документов»
+                    <br />
+                    Материал-победитель{' '}
+                  </p>
                   <button
                     type="button"
                     className="theatre-badge__more"
@@ -175,8 +180,8 @@ export default function TheatrePage() {
             Сквозь время и архивы
           </h2>
           <p className="theatre-stages__lead">
-            Раскрываем пласты истории народного театра Сунтарского улуса глазами его очевидца и
-            хранителя – А.Е. Яковлева
+            Раскрываем пласты истории народного театра Сунтарского улуса глазами его исследователя –
+            А.Е. Яковлева
           </p>
 
           <div className="theatre-stages__row">
@@ -184,7 +189,15 @@ export default function TheatrePage() {
               <div key={s.id} className="theatre-stage-card">
                 <div className="theatre-stage-card__text">
                   <h3 className="theatre-stage-card__title">{s.title}</h3>
-                  {s.cta && <span className="theatre-stage-card__cta">{s.cta}</span>}
+                  {s.cta && (
+                    <a
+                      href={s.ctaHref}
+                      className="theatre-stage-card__cta"
+                      target="_blank"
+                      rel="noreferrer">
+                      {s.cta}
+                    </a>
+                  )}
                 </div>
 
                 <img src={s.photo} />
@@ -245,7 +258,7 @@ export default function TheatrePage() {
               <span className="theatre-collection__year">2011 г.</span>
               <p className="theatre-collection__desc">
                 Сборник документов о первых годах Сунтарского народного театра (1961–1976 гг.),
-                составленный А.Е. Яковлевым, А.В. Антоновой и Л.П. Степановой
+                составленный А.Е. Яковлевым, А.В. Антоновой, И.Н. Сивцевой и Л.П. Степановой
               </p>
               <a
                 href={pervyeShagiPdf}

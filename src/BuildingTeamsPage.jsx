@@ -172,8 +172,8 @@ export default function BuildingTeamsPage() {
 
           <section className="team-section">
             <h2 className="team-section__title">
-              Научно-исследовательская деятельность в секциях «История» движения «Шаг в будущее».
-              СЦДТ
+              Научно-исследовательская деятельность в секциях «История», «Общественные науки»,
+              «Филологические науки» движения «Шаг в будущее»
             </h2>
             <h3 className="team-timeline__heading">Достижения учащихся</h3>
             <div className="team-timeline">
@@ -234,11 +234,8 @@ export default function BuildingTeamsPage() {
           </section>
 
           <section className="team-section">
-            <h2 className="team-section__title">Воспоминания учащегося</h2>
+            <h2 className="team-section__title">Воспоминания ученика</h2>
             <div className="team-memory-card">
-              <div className="team-memory-card__photo">
-                <img src={memoryPhoto} alt={MEMORY.name} />
-              </div>
               <div className="team-memory-card__body">
                 <h3 className="team-memory-card__name">{MEMORY.name}</h3>
                 <p className="team-memory-card__desc">{MEMORY.desc}</p>

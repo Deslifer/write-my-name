@@ -111,7 +111,7 @@ function Root() {
         breadcrumb={[
           { label: 'Главная', to: '/' },
           { label: 'Наследие краеведа', to: '/legacy' },
-          { label: 'История образования, школ', to: '/legacy/education-history' },
+          { label: 'История народного образования, школ района', to: '/legacy/education-history' },
         ]}
       />
     );
@@ -154,7 +154,8 @@ function Root() {
   if (path === '/legacy/time-thread') return <TimeThreadPage />;
   if (path === '/legacy/time-thread/buluuyuskey') return <ArticlePage {...albertBuluuyuskey} />;
   if (path === '/legacy/time-thread/kraevedy') return <ArticlePage {...kraevedy} />;
-  if (path === '/legacy/time-thread/timofeev-tereshkin') return <ArticlePage {...timofeevTereshkin} />;
+  if (path === '/legacy/time-thread/timofeev-tereshkin')
+    return <ArticlePage {...timofeevTereshkin} />;
   if (path === '/legacy/time-thread/maksimova') return <ArticlePage {...maksimova} />;
   if (path === '/legacy/time-thread/morskoy') return <ArticlePage {...morskoy} />;
   if (path === '/legacy/time-thread/kalachikov') return <ArticlePage {...kalachikov} />;
@@ -177,7 +178,8 @@ function Root() {
   if (path === '/legacy/time-thread/lisakovich') return <ArticlePage {...lisakovich} />;
   if (path === '/legacy/time-thread/samsonovy') return <ArticlePage {...samsonovy} />;
   if (path === '/legacy/time-thread/tereshkin') return <ArticlePage {...tereshkinGP} />;
-  if (path === '/legacy/time-thread/zapadno-kangalassky') return <ArticlePage {...zapadnoKangalassky} />;
+  if (path === '/legacy/time-thread/zapadno-kangalassky')
+    return <ArticlePage {...zapadnoKangalassky} />;
   if (path === '/legacy/time-thread/repressirovannye') return <ArticlePage {...repressirovannye} />;
   if (path === '/key-events/war-history') return <WarHistoryPage />;
   if (path === '/key-events') return <KeyEventsPage />;

@@ -56,7 +56,7 @@ export default function ScientistDetailPage({ slug }) {
               <p className="scientist-detail__name">{s.name}</p>
               <p className="scientist-detail__role">{s.role}</p>
             </div>
-            <span className="scientist-detail__year">{s.year} г.</span>
+            <span className="scientist-detail__year">{s.year}</span>
           </div>
 
           <div className="scientist-detail__photo">
