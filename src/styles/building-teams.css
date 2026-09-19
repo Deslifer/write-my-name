@@ -67,6 +67,35 @@
   color: var(--color-700);
 }
 
+/* --- Эпилог (стихотворение) --- */
+.team-epilogue {
+  gap: 32px;
+}
+
+/* Стих читается сверху вниз по колонкам: две колонки убирают пустоту справа
+   у длинного текста. Строфа может переходить из первой колонки во вторую,
+   но не оставляет в конце/начале колонки одинокую строку. */
+.team-epilogue__columns {
+  column-count: 2;
+  column-gap: 80px;
+  column-rule: 1px solid var(--color-100);
+}
+
+.team-epilogue__stanza {
+  margin-bottom: 24px;
+  orphans: 3;
+  widows: 3;
+}
+
+.team-epilogue__stanza:last-child {
+  margin-bottom: 0;
+}
+
+.team-epilogue__byline {
+  align-self: flex-end;
+  text-align: right;
+}
+
 /* --- Общая панель "заголовок + список документов" --- */
 .team-panel {
   background: var(--color-bg-2);
@@ -772,6 +801,9 @@ a.team-row:hover .team-row__arrow {
 }
 
 @media (max-width: 720px) {
+  .team-epilogue__columns {
+    column-count: 1;
+  }
   .team-hero {
     padding-top: 120px;
   }

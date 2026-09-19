@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { Fragment, useState, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
@@ -13,6 +13,7 @@ import {
   ARCHIVE,
   LIBRARY,
   LOCAL_HISTORY,
+  EPILOGUE,
 } from './data/buildingTeams.js';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
@@ -391,6 +392,29 @@ export default function BuildingTeamsPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+
+          <section className="team-section">
+            <h2 className="team-section__title">{EPILOGUE.title}</h2>
+            <div className="person-detail__quote team-epilogue">
+              <div className="team-epilogue__columns">
+                {EPILOGUE.stanzas.map((lines, i) => (
+                  <p key={i} className="person-detail__quote-text team-epilogue__stanza">
+                    {lines.map((line, li) => (
+                      <Fragment key={li}>
+                        {li > 0 && <br />}
+                        {line}
+                      </Fragment>
+                    ))}
+                  </p>
+                ))}
+              </div>
+              <p className="person-detail__quote-byline team-epilogue__byline">
+                {EPILOGUE.byline}
+                <br />
+                {EPILOGUE.date}
+              </p>
             </div>
           </section>
         </div>

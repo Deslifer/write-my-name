@@ -32,7 +32,13 @@
 //      открываться по прямой ссылке (например, если на него уже есть кнопка
 //      в другом разделе сайта — карты, вырезки и т.п.), добавьте в
 //      album.json { "hidden": true }.
-//   6. Запустите `npm run dev` / `npm run build` — альбом появится сам.
+//   6. (Необязательно) чтобы задать порядок альбомов, добавьте в album.json
+//      число "order", например { "order": 3 } — чем меньше, тем раньше
+//      альбом стоит на странице. "order" из album.json важнее префикса
+//      "NN " в имени папки (префикс по-прежнему работает, но меняет
+//      ссылку на альбом, а "order" — нет). Альбомы без порядка идут после
+//      всех пронумерованных, по алфавиту.
+//   7. Запустите `npm run dev` / `npm run build` — альбом появится сам.
 
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
@@ -102,6 +108,8 @@ function buildAlbums() {
       }
     }
 
+    const albumOrder = Number.isFinite(meta.order) ? meta.order : order
+
     const allFiles = readdirSync(folderPath)
 
     const files = allFiles
@@ -126,7 +134,7 @@ function buildAlbums() {
       id: folderName,
       slug: encodeURIComponent(folderName),
       title,
-      order: order !== null ? order : 1000 + i,
+      order: albumOrder !== null ? albumOrder : 1000 + i,
       hidden: Boolean(meta.hidden),
       photoCount: photos.length,
       cover: photos[0]?.src || null,
