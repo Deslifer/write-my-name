@@ -26,7 +26,6 @@ import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
 import { Paper32Icon } from './assets/icons/Paper32Icon.jsx';
 import { Flag32Icon } from './assets/icons/Flag32Icon.jsx';
 import { Box32Icon } from './assets/icons/Box32Icon.jsx';
-import { Rhombuses32Icon } from './assets/icons/Rhombuses32Icon.jsx';
 import { People32Icon } from './assets/icons/People32Icon.jsx';
 
 const SHARE_MEMORIES_EMAIL = 'alemingstar@gmail.com';
@@ -96,12 +95,6 @@ const HERITAGE_CARDS = [
     title: 'Выстраивая команды',
     text: 'Совместные краеведческие проекты Яковлева Аркадия Егоровича с разными творческими группами',
     to: '/building-teams',
-  },
-  {
-    icon: <Rhombuses32Icon />,
-    title: 'Символы Сунтара',
-    text: 'Флаг, учреждение дня Сунтарского улуса и руководители района',
-    to: '/municipal-symbols',
   },
 ];
 

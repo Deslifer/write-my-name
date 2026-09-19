@@ -87,19 +87,27 @@
   border-radius: 4px;
 }
 
+.symbols-photo-card--0 {
+  width: 372px;
+  height: 259px;
+  right: 0;
+  top: 231px;
+  z-index: 3;
+}
+
 .symbols-photo-card--1 {
   width: 372px;
   height: 259px;
   left: 20px;
-  top: 60px;
+  top: 50px;
   z-index: 2;
 }
 
 .symbols-photo-card--2 {
   width: 372px;
   height: 259px;
-  right: 0;
-  top: 0;
+  right: 50px;
+  top: -100px;
   z-index: 1;
 }
 
@@ -308,6 +316,10 @@ a.symbols-row:hover .symbols-row__arrow {
   }
   .symbols-hero__collage {
     height: 260px;
+  }
+  .symbols-photo-card--0 {
+    width: 220px;
+    height: 190px;
   }
   .symbols-photo-card--1 {
     width: 220px;

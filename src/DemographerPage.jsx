@@ -29,10 +29,11 @@ import video2Src from './assets/images/demographer/videos/video-2.mp4';
 const VIDEO_POSTERS = [video1Poster, video2Poster];
 const VIDEO_SRCS = [video1Src, video2Src];*/
 import video1Src from './assets/videos/demographer/demographer1.mp4';
+import video2Src from './assets/videos/demographer/demographer2.mp4';
 import { Play32Icon } from './assets/icons/Play32Icon.jsx';
 const ETHNOS_PHOTOS = [koreansPhoto, bashkirsPhoto];
 const VIDEO_POSTERS = [null, null];
-const VIDEO_SRCS = [video1Src, null];
+const VIDEO_SRCS = [video1Src, video2Src];
 
 function DocRow({ title, href }) {
   const inner = (

@@ -23,12 +23,12 @@ export const SUNTAAR_TERILIITE_DOCUMENT = {
 };
 
 export const REGISTRY_DOCUMENTS = [
-  { title: 'Главы сунтарского улуса 1801-1917 гг', href: glavySuntarskogo },
-  { title: 'Главы Хочинского улуса 1899-1915 гг', href: glavyHochinskogo },
-  { title: 'Старосты наслегов 1892-1917 гг', href: starostyNaslegov },
+  { title: 'Главы Сунтарского улуса в 1801-1917 гг', href: glavySuntarskogo },
+  { title: 'Главы Хочинского улуса в 1899-1915 гг', href: glavyHochinskogo },
+  { title: 'Старосты наслегов в 1892-1917 гг', href: starostyNaslegov },
   { title: 'Кулуба быыбарыгар бэриллибит андаҕар', href: kulubaByybarygar },
   { title: 'Первый Голова Сунтарского улуса', href: pervyyGolova },
   { title: '1922 сыллаахха улууhу ким салайбытай', href: ulusuKimSalaybytay },
-  { title: '1824 родовых управлений родоначальники', href: rodovyeUpravleniya },
+  { title: '1824г. Родовых управлений родоначальники', href: rodovyeUpravleniya },
   { title: '1897г. Список инородческих должностных лиц', href: spisokDolzhnostnyhLic },
 ];

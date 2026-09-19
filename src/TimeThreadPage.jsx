@@ -7,6 +7,7 @@ import photo2 from './assets/images/time-thread/2.jpg';
 import photo3 from './assets/images/time-thread/3.jpg';
 import photo4 from './assets/images/time-thread/4.jpg';
 import photo6 from './assets/images/time-thread/6.jpg';
+import photo8 from './assets/images/time-thread/8.jpg';
 import photo9 from './assets/images/time-thread/9.jpg';
 import photo11 from './assets/images/time-thread/11.jpg';
 import photo12 from './assets/images/time-thread/12.jpg';
@@ -79,6 +80,7 @@ const PEOPLE = [
     role: 'Кавалер орденов Св. Станислава II степени, Св. Анны III степени и нескольких медалей. Потомственный почетный гражданин',
     initials: 'ГТ',
     to: '/legacy/time-thread/tereshkin',
+    photo: photo8,
   },
   {
     id: 'popov-gy',

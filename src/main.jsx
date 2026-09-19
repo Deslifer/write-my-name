@@ -144,7 +144,7 @@ function Root() {
   if (path === '/municipal-symbols/album')
     return (
       <AlbumPage
-        slug={encodeURIComponent('День Сунтара')}
+        slug={encodeURIComponent('День Сунтарского улуса')}
         breadcrumb={[
           { label: 'Главная', to: '/' },
           { label: 'Символы Сунтара', to: '/municipal-symbols' },

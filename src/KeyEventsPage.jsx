@@ -72,7 +72,6 @@ function ReadMoreModal({ open, onClose }) {
 function PeriodCard({ title, text, href }) {
   return (
     <article className="keyevents-period">
-      <div className="keyevents-period__img" />
       <div className="keyevents-period__body">
         <div>
           <h3 className="keyevents-period__title">{title}</h3>
