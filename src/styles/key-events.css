@@ -33,16 +33,15 @@
   background: var(--color-100);
 }
 
-/* ---------- Гражданская война / Коллективизация ---------- */
+/* ---------- Гражданская война / Коллективизация / Летопись ---------- */
 .keyevents-periods {
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
 .keyevents-period {
-  flex: 1 1 480px;
   display: flex;
   align-items: center;
   gap: 32px;
@@ -389,7 +388,8 @@
 }
 
 @media (max-width: 1100px) {
-  .keyevents-life-grid {
+  .keyevents-life-grid,
+  .keyevents-periods {
     grid-template-columns: repeat(2, 1fr);
   }
   .keyevents-feature {
@@ -410,7 +410,8 @@
   .keyevents-page {
     padding-top: 120px;
   }
-  .keyevents-life-grid {
+  .keyevents-life-grid,
+  .keyevents-periods {
     grid-template-columns: 1fr;
   }
   .keyevents-period {

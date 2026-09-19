@@ -2,6 +2,7 @@
 // указываются в соответствующем поле href нужного блока.
 import civilWarPdf from './key-events/Гражданская война на территории района.pdf';
 import collectivizationPdf from './key-events/Коллективизация от ЯАЕ таблица.pdf';
+import suntarChroniclePdf from './key-events/Летопись села Сунтар.pdf';
 
 import naslegaPdf from './key-events/Наслега района к 1941 г.pdf';
 import kolkhozyPdf from './key-events/Колхозы Сунтарского района к 1940 г.pdf';
@@ -40,6 +41,11 @@ export const PERIOD_CARDS = [
     title: 'Коллективизация с 1930 по 1942 гг.',
     text: 'За этот период количество объединённых крестьянских дворов выросло почти в 10 раз — с 503 хозяйств до более чем 5 тысяч на пике коллективизации',
     href: collectivizationPdf,
+  },
+  {
+    title: 'Летопись села Сунтар',
+    text: 'Систематизированная хроника жизни села Сунтар и района с 1762 по 2024 год — от повседневных событий и демографии до биографий выдающихся земляков, составленная краеведом Яковлевым А.Е.',
+    href: suntarChroniclePdf,
   },
 ];
 
