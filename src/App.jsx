@@ -285,7 +285,7 @@ function Publications() {
     <section className="publications">
       <div className="publications__head">
         <div>
-          <h2 className="section-title">Публикаторская (издательская) деятельность</h2>
+          <h2 className="section-title">Публикации</h2>
           <p className="section-subtitle">
             Полный список книг, в которых автор выступал создателем, редактором, составителем или
             консультантом

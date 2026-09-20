@@ -29,7 +29,7 @@ const NAV_ITEMS = [
     ],
   },
   { label: 'Интерактивный атлас', to: '/atlas' },
-  { label: 'Публикаторская (издательская) деятельность', to: '/publications' },
+  { label: 'Публикации', to: '/publications' },
   { label: 'История жизни через фотографии', to: '/gallery' },
 ];
 
