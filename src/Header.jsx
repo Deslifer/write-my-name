@@ -12,16 +12,16 @@ const NAV_ITEMS = [
     ],
   },
   {
-    label: 'Наследие',
+    label: 'Грани наследия',
     to: '/',
     submenu: [
       { label: 'Наследие краеведа', to: '/legacy' },
       { label: 'Географ-историк', to: '/geographer-historian' },
       { label: 'Исследователь-демограф', to: '/demographer' },
       { label: 'Выстраивая команды', to: '/building-teams' },
+      { label: 'Символы Сунтара', to: '/municipal-symbols' },
     ],
   },
-  { label: 'Символы Сунтара', to: '/municipal-symbols' },
   { label: 'Интерактивный атлас', to: '/atlas' },
   { label: 'Публикаторская (издательская) деятельность', to: '/publications' },
   { label: 'История жизни через фотографии', to: '/gallery' },
