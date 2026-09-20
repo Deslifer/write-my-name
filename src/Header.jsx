@@ -12,12 +12,18 @@ const NAV_ITEMS = [
     ],
   },
   {
-    label: 'Грани наследия',
+    label: 'Труды и исследования',
     to: '/',
     submenu: [
       { label: 'Наследие краеведа', to: '/legacy' },
       { label: 'Географ-историк', to: '/geographer-historian' },
       { label: 'Исследователь-демограф', to: '/demographer' },
+    ],
+  },
+  {
+    label: 'Общественный вклад',
+    to: '/',
+    submenu: [
       { label: 'Выстраивая команды', to: '/building-teams' },
       { label: 'Символы Сунтара', to: '/municipal-symbols' },
     ],
