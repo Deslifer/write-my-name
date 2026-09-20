@@ -27,6 +27,7 @@ import { Paper32Icon } from './assets/icons/Paper32Icon.jsx';
 import { Flag32Icon } from './assets/icons/Flag32Icon.jsx';
 import { Box32Icon } from './assets/icons/Box32Icon.jsx';
 import { People32Icon } from './assets/icons/People32Icon.jsx';
+import { Rhombuses32Icon } from './assets/icons/Rhombuses32Icon.jsx';
 
 const SHARE_MEMORIES_EMAIL = 'alemingstar@gmail.com';
 
@@ -70,7 +71,7 @@ const QUOTES = [
   },
 ];
 
-const HERITAGE_CARDS = [
+const RESEARCH_CARDS = [
   {
     icon: <Paper32Icon />,
     title: 'Наследие краеведа',
@@ -89,12 +90,20 @@ const HERITAGE_CARDS = [
     text: 'Статистические таблицы, статьи о демографии, архивные справки о населении и национальных группах',
     to: '/demographer',
   },
+];
 
+const CIVIC_CARDS = [
   {
     icon: <People32Icon />,
     title: 'Выстраивая команды',
     text: 'Совместные краеведческие проекты Яковлева Аркадия Егоровича с разными творческими группами',
     to: '/building-teams',
+  },
+  {
+    icon: <Rhombuses32Icon />,
+    title: 'Символы Сунтара',
+    text: 'Флаг, учреждение дня Сунтарского улуса и руководители района',
+    to: '/municipal-symbols',
   },
 ];
 
@@ -229,17 +238,15 @@ function Testimonials() {
   );
 }
 
-function Heritage() {
+function HeritageGroup({ title, subtitle, cards }) {
   return (
-    <section className="heritage">
+    <div className="heritage__group">
       <div className="heritage__head">
-        <h2 className="section-title">Наследие Яковлева А.Е.</h2>
-        <p className="section-subtitle">
-          Ключевые направления научной, архивной и исследовательской деятельности автора
-        </p>
+        <h2 className="section-title">{title}</h2>
+        <p className="section-subtitle">{subtitle}</p>
       </div>
       <div className="heritage__grid">
-        {HERITAGE_CARDS.map((card) => (
+        {cards.map((card) => (
           <Link to={card.to} className="heritage-card" key={card.title}>
             <div className="heritage-card__icon">{card.icon}</div>
             <div className="heritage-card__body">
@@ -249,6 +256,23 @@ function Heritage() {
           </Link>
         ))}
       </div>
+    </div>
+  );
+}
+
+function Heritage() {
+  return (
+    <section className="heritage">
+      <HeritageGroup
+        title="Труды и исследования"
+        subtitle="Ключевые направления научной, архивной и исследовательской деятельности автора"
+        cards={RESEARCH_CARDS}
+      />
+      <HeritageGroup
+        title="Общественный вклад"
+        subtitle="Организационная работа с командами и вклад в создание официальной символики Сунтарского улуса"
+        cards={CIVIC_CARDS}
+      />
     </section>
   );
 }

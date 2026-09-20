@@ -258,8 +258,14 @@
 .heritage {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 80px;
   padding: 100px var(--edge-pad);
+}
+
+.heritage__group {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
 }
 
 .heritage__head {
