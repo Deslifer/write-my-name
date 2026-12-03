@@ -138,7 +138,7 @@ function Hero() {
       <div className="hero__inner">
         <div className="hero__text">
           <span className="hero__years">1976–2024</span>
-          <h1 className="hero__title">Напишите имя мое…</h1>
+          <h1 className="hero__title">Напишите имя мое… </h1>
           <p className="hero__desc">
             Сайт памяти Аркадия Егоровича Яковлева — историка, географа, педагога, архивиста,
             краеведа и патриота
