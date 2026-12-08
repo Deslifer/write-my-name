@@ -111,10 +111,6 @@ export default function MunicipalSymbolsPage() {
                 <p className="symbols-flag-card__text">
                   Материал, подготовленный ко Дню Сунтарского улуса А.Е. Яковлевым в 2017 году.
                   Материал взят из личного архива Яковлева А.Е. для сайта «Напиши имя мое…».
-                  Опубликован на сайте{' '}
-                  <a href="https://sunlibrary.ru" target="_blank" rel="noreferrer">
-                    https://sunlibrary.ru
-                  </a>
                 </p>
                 <div className="symbols-flag-card__doc">
                   <DocRow
