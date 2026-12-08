@@ -28,7 +28,9 @@ const bookTile = (title, bookId) => ({
 // PDF-документы для нижних раскрывающихся списков (PANELS). Файлы лежат в
 // public/documents/geographer-historian/ — чтобы добавить новый документ,
 // киньте туда PDF и сошлитесь на него через doc('имя-файла.pdf').
-const doc = (filename) => `/documents/geographer-historian/${encodeURIComponent(filename)}`;
+import { publicAssetUrl } from '../publicAssetUrl.js';
+
+const doc = (filename) => publicAssetUrl(`/documents/geographer-historian/${encodeURIComponent(filename)}`);
 
 export const MAP_TILES = [
   albumTile('Ремезов С.У. Чертежная карта Сибири', 'Ремезов С.У. Чертежная карта Сибири'),

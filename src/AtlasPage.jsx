@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, useCallback, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import { publicAssetUrl } from './publicAssetUrl.js';
 import { EXTERNAL_YEARS, INTERNAL_YEARS, getAtlasView } from './atlasData.js';
 import { Info20Icon } from './assets/icons/Info20Icon.jsx';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
@@ -118,7 +119,7 @@ function TerritoryModal({ territory, onClose }) {
         )}
         {territory.info?.doc && (
           <a
-            href={import.meta.env.BASE_URL + territory.info.doc.href.slice(1)}
+            href={publicAssetUrl(territory.info.doc.href)}
             className="territory-modal__doc"
             target="_blank"
             rel="noreferrer">
@@ -765,7 +766,7 @@ export default function AtlasPage() {
               onClickCapture={handleMapClickCapture}>
               {view.svgUrl ? (
                 <ExternalSvgMap
-                  url={import.meta.env.BASE_URL + view.svgUrl.slice(1)}
+                  url={publicAssetUrl(view.svgUrl)}
                   zoom={zoom}
                   pan={pan}
                   noTransition={isDragging}

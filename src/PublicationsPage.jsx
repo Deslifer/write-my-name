@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import { publicAssetUrl } from './publicAssetUrl.js';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import { BOOKS, AUTHORSHIP_TYPES, SERIES } from './data/books.js';
 import { Document18Icon } from './assets/icons/Document18Icon.jsx';
@@ -137,7 +138,7 @@ export default function PublicationsPage() {
           <h1 className="awards-page__title">Публикации</h1>
 
           <a
-            href={`/documents/publications/${encodeURIComponent('Библиография от Яковлева А.Е.')}.pdf`}
+            href={publicAssetUrl(`/documents/publications/${encodeURIComponent('Библиография от Яковлева А.Е.')}.pdf`)}
             className="person-detail__attachment"
             target="_blank"
             rel="noreferrer">

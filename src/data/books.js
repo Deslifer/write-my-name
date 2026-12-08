@@ -1,3 +1,4 @@
+import { publicAssetUrl } from '../publicAssetUrl.js';
 // Обложки лежат в src/assets/images/books/ — отдельной папкой для порядка.
 // Автоподхвата нет: добавили файл — импортируйте его тут явно и укажите
 // в поле cover нужной книги. Без cover карточка/детальная страница
@@ -391,7 +392,7 @@ export const BOOKS = [
     bbk: '26.89(2Рос.Яку-5)я6 С89',
     description:
       'Справочные материалы по краеведению предназначены для учащихся, учителей и для широкого круга читателей.',
-    externalUrl: '/documents/books/Suntarski_ulus_LQ.pdf',
+    externalUrl: publicAssetUrl('/documents/books/Suntarski_ulus_LQ.pdf'),
     cover: coverSuntarskyUlusKraevedenie,
     images: [coverSuntarskyUlusKraevedenie, coverSuntarskyUlusKraevedenieData],
   },

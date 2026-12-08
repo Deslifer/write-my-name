@@ -2,6 +2,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import ALBUMS from './data/albums.generated.json';
+import { publicAssetUrl } from './publicAssetUrl.js';
 
 function AlbumCard({ album }) {
   return (
@@ -9,7 +10,7 @@ function AlbumCard({ album }) {
       <h2 className="album-card__title">{album.title}</h2>
       <div className="album-card__stack">
         {album.stack.map((src, i) => (
-          <img key={src} src={src} alt="" className={`album-card__photo album-card__photo--${i}`} />
+          <img key={src} src={publicAssetUrl(src)} alt="" className={`album-card__photo album-card__photo--${i}`} />
         ))}
       </div>
     </Link>

@@ -3,7 +3,9 @@
 // документа оставляют href: null — тогда строка/карточка рендерится не
 // кликабельной (просто текст со стрелкой для консистентности вида), а не
 // мёртвой ссылкой на "#".
-const doc = (filename) => `/documents/demographer/${encodeURIComponent(filename)}`;
+import { publicAssetUrl } from '../publicAssetUrl.js';
+
+const doc = (filename) => publicAssetUrl(`/documents/demographer/${encodeURIComponent(filename)}`);
 
 export const ETHNOS_CARDS = [
   {

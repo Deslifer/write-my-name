@@ -1,6 +1,6 @@
-const DOCS_DIR = '/documents/education-history/';
+import { publicAssetUrl } from '../publicAssetUrl.js';
 
-const doc = (filename) => `${DOCS_DIR}${encodeURIComponent(filename)}.pdf`;
+const doc = (filename) => publicAssetUrl(`/documents/education-history/${encodeURIComponent(filename)}.pdf`);
 
 export const ERAS = [
   {

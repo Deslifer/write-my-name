@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
+import { publicAssetUrl } from './publicAssetUrl.js';
 import PlaceholderPhoto from './PlaceholderPhoto.jsx';
 import newspaper1 from './assets/images/theatre/newspaper-1.png';
 import { Medal32Icon } from './assets/icons/Medal32Icon.jsx';
@@ -31,7 +32,7 @@ const STAGES = [
     title: 'Время людей',
     photo: theatre6,
     cta: 'Открыть презентацию',
-    ctaHref: `/documents/theatre/${encodeURIComponent('Народный театр')}.pdf`,
+    ctaHref: publicAssetUrl(`/documents/theatre/${encodeURIComponent('Народный театр')}.pdf`),
     tinted: true,
   },
 ];

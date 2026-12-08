@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { Link } from './router.jsx';
 import ALBUMS from './data/albums.generated.json';
+import { publicAssetUrl } from './publicAssetUrl.js';
 import { ArrowRight24Icon } from './assets/icons/ArrowRight24Icon.jsx';
 import { ArrowLeft24Icon } from './assets/icons/ArrowLeft24Icon.jsx';
 import { Document32Icon } from './assets/icons/Document32Icon.jsx';
@@ -42,7 +43,7 @@ function Slide({ photo, role, onClick }) {
       className={`album-slide album-slide--${role} ${entered ? '' : 'album-slide--entering'}`}
       onClick={role !== 'current' ? onClick : undefined}>
       <div className="album-slide__frame">
-        <img src={photo.src} alt={photo.caption || ''} className="album-slide__img" />
+        <img src={publicAssetUrl(photo.src)} alt={photo.caption || ''} className="album-slide__img" />
       </div>
     </div>
   );
@@ -64,7 +65,7 @@ function ExitingSlide({ photo, side }) {
     <div
       className={`album-slide album-slide--exit-${side} ${gone ? 'album-slide--exit-active' : ''}`}>
       <div className="album-slide__frame">
-        <img src={photo.src} alt="" className="album-slide__img" />
+        <img src={publicAssetUrl(photo.src)} alt="" className="album-slide__img" />
       </div>
     </div>
   );
@@ -170,7 +171,7 @@ export default function AlbumPage({ slug, breadcrumb }) {
             {album.documents.map((doc) => (
               <a
                 key={doc.src}
-                href={doc.src}
+                href={publicAssetUrl(doc.src)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="album-page__document">
