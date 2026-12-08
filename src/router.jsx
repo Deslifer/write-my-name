@@ -1,20 +1,28 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 const RouterContext = createContext(null);
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+function currentPath() {
+  const { pathname } = window.location;
+  const path = pathname.startsWith(basePath + '/') ? pathname.slice(basePath.length) : pathname;
+  return path.replace(/\/+$/, '') || '/';
+}
 
 export function RouterProvider({ children }) {
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(currentPath);
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => setPath(currentPath());
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const navigate = useCallback((to) => {
-    if (to !== window.location.pathname) {
-      window.history.pushState({}, '', to);
-      setPath(to);
+    const href = basePath + to;
+    if (href !== window.location.pathname) {
+      window.history.pushState({}, '', href);
+      setPath(currentPath());
       window.scrollTo(0, 0);
     }
   }, []);
@@ -40,7 +48,7 @@ export function Link({ to, className, children, onClick, ...rest }) {
     navigate(to);
   };
   return (
-    <a href={to} className={className} onClick={handleClick} {...rest}>
+    <a href={basePath + to} className={className} onClick={handleClick} {...rest}>
       {children}
     </a>
   );

@@ -118,7 +118,7 @@ function TerritoryModal({ territory, onClose }) {
         )}
         {territory.info?.doc && (
           <a
-            href={territory.info.doc.href}
+            href={import.meta.env.BASE_URL + territory.info.doc.href.slice(1)}
             className="territory-modal__doc"
             target="_blank"
             rel="noreferrer">
@@ -765,7 +765,7 @@ export default function AtlasPage() {
               onClickCapture={handleMapClickCapture}>
               {view.svgUrl ? (
                 <ExternalSvgMap
-                  url={view.svgUrl}
+                  url={import.meta.env.BASE_URL + view.svgUrl.slice(1)}
                   zoom={zoom}
                   pan={pan}
                   noTransition={isDragging}
